@@ -1,6 +1,6 @@
 # Privacy notice
 
-Last updated 26 November 2026.
+Last updated 5 December 2026.
 
 ## Who we are
 
@@ -84,6 +84,7 @@ Our index ranks only what is already public, and keeps no account of who searche
 - **Places** (places.forest.foundation) turns a typed town or area into a point on the map, from a public file it holds itself. It asks no one else and stores nothing.
 - **AI apps.** If you connect an AI app (Claude or ChatGPT, say), you hand it access keys from your Forest app. Our connector (mcp.forest.foundation) acts with those keys only while the AI app asks, and keeps nothing of yours between calls. What you tell the AI app is between you and its maker, under its own privacy notice.
 - **The app and the site** keep your seed, keys and stamps on your device. They use no cookies or trackers for ads or analytics, so there is nothing to accept.
+- **Updates by email, if you ask for them:** the email box on this site sends your address to Resend, which keeps it on our updates list. We use it only to write to you about Forest. Every email has a link to unsubscribe, and you can ask us to delete your address at any time. Lawful basis: your consent.
 
 ## Who else handles data, and where
 
@@ -95,7 +96,7 @@ Six companies handle data for us, each under a contract that limits what they ma
 | [Stripe](https://stripe.com/privacy) | Payments for ID checks and credits | How you pay, email, name, country, network address | United States and elsewhere |
 | [Railway](https://railway.com) | Runs the verifier, host, index, places and connector | Everything those services handle. Its request logs keep each request's network address, time and page address (search words and places included) for 90 days | United States |
 | [Vercel](https://vercel.com) | Serves the app and the site | Your network address and the page you ask for | United States, and servers near you |
-| [Resend](https://resend.com) | Sends the morning email; receives mail to support@forest.foundation | Your email address and the email itself | United States |
+| [Resend](https://resend.com) | Sends the morning email and our updates; keeps the updates list; receives mail to support@forest.foundation | Your email address and the email itself | United States |
 | [GitHub](https://github.com) | Holds Forest's open code | Only what you post there yourself, under GitHub's terms | United States |
 
 - **Outside the UK:** for the EU, the UK's adequacy rules cover the transfer. For the US, the UK-US data bridge where the company is certified, or the UK's standard transfer clauses otherwise.
@@ -121,6 +122,7 @@ Didit erases a check within about an hour of your stamp and keeps a face templat
 | Your entries, listings, photos and reviews | Our host | Until you delete them, or we stop running the host |
 | Older versions of entries, and messages | Our host | 30 days |
 | Morning email details | Our host | Until you turn it off |
+| Your address, if you asked for updates | Resend | Until you ask us to delete it. After you unsubscribe, it stays only to keep you off the list |
 | Request logs: network address, time, page address | Railway | 90 days |
 | Request logs | Vercel | Up to a day |
 | Emails you send us | Our inbox, at Resend | Two years after your matter is closed |

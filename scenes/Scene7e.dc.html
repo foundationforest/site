@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 7: questions, version 4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
+<style>
+body{margin:0}
+/* The questions, all one size, set loosely across the screen like lines on a poster. "What's the catch?" types big in the middle, the way
+   the other scenes open, then settles into its place at the top as the rest come in quickly around it. Pointing at one turns it mint;
+   choosing one brings it to the middle with its answer while the rest fade; a click anywhere goes back. On a phone: a plain list, answers
+   opening in place. The page ends under them with a slim footer: updates by email, GitHub, privacy and terms. */
+.s7-q{all:unset;cursor:pointer;display:block;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#f7f3e8;transition:color .25s ease}
+.s7-q:hover,.s7-q:focus-visible{color:#a9dcbc}
+.s7-rest{opacity:0}
+.s7-cr{position:relative}.s7-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s7-cr.on::after{opacity:1}.s7-cr.bl::after{animation:s7-bl 1.06s step-end infinite}
+@keyframes s7-bl{50%{opacity:0}}
+.s7-list{margin:0;padding:0;list-style:none}
+.s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:22cqw;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
+.s7-it.v{opacity:1;transform:translate(-50%,-50%)}
+.s7-it .s7-q{font-size:2cqw}
+.s7-it.intro{left:50%;top:45%;max-width:none;transform:translate(-50%,-50%) scale(2.6)}
+.s7-ia{display:none}
+.s7-root.open .s7-it{opacity:.1}
+.s7-pop{position:absolute;left:0;right:0;top:0;bottom:11cqh;background:rgba(18,59,43,.82);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s ease;cursor:pointer}
+.s7-pop.on{opacity:1;pointer-events:auto}
+.s7-card{max-width:50cqw;transform:translateY(1.2em) scale(.98);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.s7-pop.on .s7-card{transform:none}
+.s7-pq{margin:0 0 1.2cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.08;font-size:3.3cqw}
+.s7-pa{margin:0;font-size:1.6cqw;line-height:1.5;font-weight:500;color:#e9e6d8}
+/* the footer: one quiet line. The mark and the two small links at left, the email signup at right */
+.s7-foot{position:absolute;left:6cqw;right:6cqw;bottom:0;height:11cqh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw;border-top:1px solid rgba(169,220,188,.14);opacity:0;transition:opacity 1s ease}
+.s7-foot.v{opacity:1}
+.s7-mark{height:1.45cqw;width:auto;color:#f7f3e8;flex-shrink:0;margin-right:.4cqw}
+.s7-links{display:flex;align-items:center;gap:2.2cqw;font-size:1.05cqw;font-weight:500}
+.s7-links a{color:rgba(233,230,216,.78);text-decoration:none;display:flex;align-items:center;transition:color .25s ease}
+.s7-links a:hover{color:#a9dcbc}
+.s7-sub{justify-self:end;display:flex;align-items:center;gap:.6cqw;margin:0}
+.s7-in{width:15cqw;box-sizing:border-box;font:500 1.0cqw 'Figtree',system-ui,sans-serif;color:#f7f3e8;background:rgba(247,243,232,.06);border:1px solid rgba(169,220,188,.2);border-radius:999px;padding:.72em 1.1em;outline:none;transition:border-color .25s ease}
+.s7-in::placeholder{color:rgba(233,230,216,.5)}
+.s7-in:focus{border-color:#a9dcbc}
+.s7-btn{all:unset;cursor:pointer;font:700 1.0cqw 'Figtree',system-ui,sans-serif;color:#123b2b;background:#f7f3e8;border-radius:999px;padding:.78em 1.3em;white-space:nowrap;transition:translate .25s ease}
+.s7-btn:hover{translate:0 -1px}
+@container (max-width:700px){
+.s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
+.s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(169,220,188,.16)}
+.s7-it:first-child{border-top:0}
+.s7-it .s7-q{font-size:4.7cqw;padding:3.2cqw 0}
+.s7-ia{display:block;max-height:0;overflow:hidden;opacity:0;font-size:3.7cqw;line-height:1.5;font-weight:500;color:#e9e6d8;transition:max-height .5s ease,opacity .4s ease,padding .5s ease}
+.s7-it.op .s7-ia{max-height:60cqw;opacity:1;padding:0 0 3.6cqw}
+.s7-it.op .s7-q{color:#a9dcbc}
+.s7-root.open .s7-it{opacity:1}
+.s7-pop{display:none}
+.s7-foot{left:7cqw;right:7cqw;height:auto;bottom:4cqh;padding-top:5cqw;grid-template-columns:minmax(0,1fr);grid-template-areas:"sub" "links";row-gap:6cqw}
+.s7-sub{grid-area:sub;justify-self:stretch;gap:2.4cqw}
+.s7-in{flex:1;min-width:0;width:auto;font-size:3.7cqw}
+.s7-btn{font-size:3.7cqw}
+.s7-mark{height:5cqw;margin-right:1cqw}
+.s7-links{grid-area:links;gap:5cqw;font-size:3.5cqw}
+}
+</style>
+</helmet>
+<div class="s7-root {{open}}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+<ul class="s7-list">
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="9">
+<li class="s7-it {{q.c}}" style="--x: {{q.x}}; --y: {{q.y}}">
+<button class="s7-q" onClick="{{ q.open }}" aria-label="{{q.q}}"><span>{{q.ta}}</span><span class="s7-cr {{q.k}}"></span><span class="s7-rest">{{q.tb}}</span></button>
+<span class="s7-ia">{{q.a}}</span>
+</li>
+</sc-for>
+</ul>
+
+<div class="s7-pop {{popOn}}" onClick="{{ close }}" role="dialog" aria-label="{{popQ}}">
+<div class="s7-card">
+<p class="s7-pq">{{popQ}}</p>
+<p class="s7-pa">{{popA}}</p>
+</div>
+</div>
+
+<footer class="s7-foot {{foot}}">
+<nav class="s7-links">
+<svg class="s7-mark" viewBox="6 1 28 39" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="8,12 20,3 32,12"></polyline><polyline points="8,22 20,13 32,22"></polyline><polyline points="8,32 20,23 32,32"></polyline><line x1="20" y1="24" x2="20" y2="38"></line></g></svg>
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+</nav>
+<form class="s7-sub" onSubmit="{{ sub }}">
+<input class="s7-in" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email, for updates">
+<button class="s7-btn" type="submit">{{subLabel}}</button>
+</form>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+faq() {
+// where each one sits on a laptop: three loose rows, the first at the top in the middle
+return [
+{ q: 'What’s the catch?', a: 'There isn’t a hidden one. Forest is a non-profit: nobody owns shares or takes profits, and its finances are public. Starting is free, and a small fee on some optional services keeps it running.', x: '50cqw', y: '23cqh' },
+{ q: 'How does Forest pay for itself?', a: 'Starting is free. The ID check costs $5, once. Each post or message costs a tiny fraction of a cent, covered by the free credits you get for verifying. Small fees on some optional services pay for the rest.', x: '19cqw', y: '27cqh' },
+{ q: 'Who can see my data? Can Forest?', a: 'What you post is public, like any listing. Nothing public links your profiles to each other, and anything private stays locked with a key only you hold.', x: '81cqw', y: '28cqh' },
+{ q: 'What if Forest shuts down?', a: 'Everything is open source and your profiles are yours. Anyone can keep running the services, so your listings and reviews don’t disappear with us.', x: '24cqw', y: '48cqh' },
+{ q: 'Who’s on it yet?', a: 'Honestly, not many people yet. This is a first version. Every person who joins and every market someone adds makes it more useful.', x: '52cqw', y: '45cqh' },
+{ q: 'How is this different from a marketplace?', a: 'A marketplace owns your profile, your reviews and the rules. Here you own your profiles, the rules are open standards, and every service can be swapped for a better one.', x: '79cqw', y: '49cqh' },
+{ q: 'Do I have to use AI?', a: 'No. The app does everything on its own. Connecting your AI is optional, for when you’d rather just ask in your own words.', x: '18cqw', y: '68cqh' },
+{ q: 'Why do I need to get verified?', a: 'So everyone you meet is a real person, and nobody can fake a crowd of reviews. You do it once, in a few minutes.', x: '49cqw', y: '70cqh' },
+{ q: 'How do I build a service or add a category?', a: 'Start with the code on GitHub. Propose a new category as one small file in Markets, or run your own service and compete with ours.', x: '80cqw', y: '68cqh' }
+];
+}
+componentDidMount() {
+var self = this;
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.vt = still ? 5 : 0; this.last = performance.now();
+setTimeout(function () { self.setState({ T: self.vt }); }, 40);
+this.onKey = function (e) { var o = (self.state || {}).open; if (e.key === 'Escape' && o !== undefined && o !== null) self.setState({ open: null }); };
+window.addEventListener('keydown', this.onKey);
+if (still) return;
+// it plays once: the first question types big, settles at the top, and the rest come in quickly around it
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 5) clearInterval(self.timer); }, 40);
+}
+componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('keydown', this.onKey); }
+renderVals() {
+var self = this, s = this.state || {}, T = s.T === undefined ? 5 : s.T, F = this.faq(), open = (s.open === undefined ? null : s.open);
+function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
+var H = F[0].q, hs = 0.3, hn = typed(H, hs, 0.05), SETTLE = 1.9;
+// one opens at a time; choosing the open one again closes it
+function toggle(i) { return function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); self.setState({ open: open === i ? null : i }); }; }
+if (!this.onClose) this.onClose = function () { self.setState({ open: null }); };
+// the email box: the site hands the address to its email list (window.ForestSubscribe); with nowhere to send it, it just says thanks
+if (!this.onSub) this.onSub = function (ev) {
+if (ev && ev.preventDefault) ev.preventDefault();
+var f = ev && ev.target, inp = f && f.querySelector && f.querySelector('input'), mail = inp ? inp.value.trim() : '';
+if (!mail || self.state.sub === 'sending') return;
+if (!window.ForestSubscribe) return self.setState({ sub: 'done' });
+self.setState({ sub: 'sending' });
+window.ForestSubscribe(mail).then(function (ok) { self.setState({ sub: ok ? 'done' : 'again' }); if (ok && inp) inp.value = ''; });
+};
+var o = open === null ? null : F[open];
+return {
+open: open === null ? '' : 'open',
+qs: F.map(function (f, i) {
+var first = i === 0, c = first ? (T >= hs - 0.1 ? 'v' : '') + (T < SETTLE ? ' intro' : '') : (T >= SETTLE + 0.35 + (i - 1) * 0.09 ? 'v' : '');
+if (open === i) c += ' op';
+return { q: f.q, a: f.a, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
+}),
+popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', close: this.onClose,
+foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+};
+}
+}
+</script>
+</body>
+</html>

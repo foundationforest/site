@@ -1,0 +1,20 @@
+/* The landing page around the boards: the fonts, one screen per scene, and scrolling a screen at a time.
+   build.mjs adds each board's own styles after this, kept to its screen. */
+
+@font-face { font-family: 'Figtree'; src: url(/fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+html { background: #123b2b; scroll-snap-type: y mandatory; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* One scene per screen. On a very wide screen the scene keeps a 1.9 to 1 shape in the middle, on the same green. */
+.scene { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.mount { position: relative; height: 100%; max-width: calc(100svh * 1.9); margin: 0 auto; }
+.scene-root { width: 100%; height: 100%; }
+
+/* A board's first frames are drawn hidden and without transitions (assets/js/dc.js). */
+.dc-boot { visibility: hidden; }
+.dc-boot *, .dc-boot *::before, .dc-boot *::after { transition: none !important; }
+
+.noscript { max-width: 34em; margin: 30vh auto 0; padding: 0 1.5em; font-size: 1.1rem; line-height: 1.5; }
+.noscript a { color: #a9dcbc; }

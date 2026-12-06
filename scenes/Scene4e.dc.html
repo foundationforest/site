@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 4: start, version 7</title>
+<script src="./support.js"></script>
+<script src="/_blob/e2561a943b292f1ed6fed82a8fd01903"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
+<style>
+body{margin:0}
+.s4-left{position:absolute;left:50%;top:28.5cqh;width:max-content;transform-origin:50% 0;transform:translate(-50%,-11.6cqh) scale(1.5);z-index:2;transition:left 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1)}
+.s4-left.aside{left:4.6cqw;transform:none}
+.s4-h{margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;font-size:3.6cqw}
+.s4-ln{display:block;width:max-content}
+.s4-c{transform:translateX(var(--o,0px));transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.s4-left.aside .s4-c{transform:none}
+.s4-bw{width:max-content}
+.s4-rest{opacity:0}
+.s4-cr{position:relative}.s4-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s4-cr.on::after{opacity:1}.s4-cr.bl::after{animation:s4-bl 1.06s step-end infinite}
+@keyframes s4-bl{50%{opacity:0}}
+.s4-cta{margin-top:2.6cqw}
+.s4-btn{display:inline-block;text-decoration:none;cursor:pointer;padding:.85em 2.1em;border-radius:999px;background:#f7f3e8;color:#123b2b;font-weight:700;font-size:1.5cqw;box-shadow:0 1.2em 2em -1em rgba(0,0,0,.5);opacity:0;transform:translateY(.5em);transition:opacity .6s ease,transform .6s cubic-bezier(.3,.9,.3,1)}
+.s4-btn.v{opacity:1;transform:none}
+.s4-btn.v:hover{transform:translateY(-2px)}
+.s4-pr{margin:0 0 2.8cqw;display:grid;width:max-content;gap:.62em;font-size:1.55cqw;font-weight:500;color:#e9e6d8}
+.s4-pi{display:flex;align-items:center;gap:.55em;opacity:0;transform:translateY(.4em) scale(1.08);transform-origin:0 50%;transition:opacity .45s ease,transform .55s cubic-bezier(.3,.9,.3,1)}
+.s4-pi.v{opacity:1;transform:none}
+.s4-pi svg{width:1.05em;height:1.05em;flex-shrink:0}
+.s4-cv{position:absolute;left:38cqw;top:0;width:62cqw;height:100cqh;display:block;opacity:0;transition:opacity .8s ease}
+.s4-cv.on{opacity:1}
+.s4-cap{position:absolute;left:38cqw;width:62cqw;bottom:8.4cqh;margin:0;text-align:center;white-space:nowrap;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;font-size:2.6cqw;letter-spacing:-.02em;line-height:1.1;z-index:2;transition:opacity .35s ease}
+.s4-cap.off{opacity:0}
+.s4-dots{position:absolute;left:38cqw;width:62cqw;bottom:5.2cqh;display:flex;justify-content:center;gap:.7cqw;z-index:2;transition:opacity .5s ease}
+.s4-dots.off{opacity:0}
+.s4-dot{width:.55cqw;height:.55cqw;border-radius:50%;background:#f7f3e8;opacity:.25;transition:opacity .4s ease}
+.s4-dot.on{opacity:1}
+@container (max-width:700px){
+.s4-left{left:50%;top:auto;bottom:3cqh;transform-origin:50% 100%;transform:translate(-50%,-29.4cqh) scale(1.22)}
+.s4-left.aside{left:50%;transform:translate(-50%,0)}
+.s4-h{font-size:8.6cqw}
+.s4-cta{margin-top:4cqw}
+.s4-btn{font-size:4.4cqw}
+.s4-pr{margin:0 0 4.6cqw;gap:1.6cqw;font-size:3.9cqw}
+.s4-cv{left:0;top:2cqh;width:100cqw;height:57cqh}
+.s4-cap{left:0;width:100cqw;bottom:36.5cqh;font-size:6.2cqw}
+.s4-dots{left:0;width:100cqw;bottom:34.6cqh;gap:1.8cqw}
+.s4-dot{width:1.4cqw;height:1.4cqw}
+}
+</style>
+</helmet>
+<div class="s4-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+<canvas class="s4-cv {{cvOn}}" ref="{{ cv }}" aria-hidden="true"></canvas>
+
+<div class="s4-left {{aside}}" ref="{{ left }}">
+<h2 class="s4-h" aria-label="Start for free in under 5 minutes."><span class="s4-ln s4-c"><span>{{l1a}}</span><span class="s4-cr {{k1}}"></span><span class="s4-rest">{{l1b}}</span></span><span class="s4-ln s4-c"><span>{{l2a}}</span><span class="s4-cr {{k2}}"></span><span class="s4-rest">{{l2b}}</span></span></h2>
+<div class="s4-cta">
+<div class="s4-pr s4-c">
+<sc-for list="{{promises}}" as="x" hint-placeholder-count="4">
+<div class="s4-pi {{x.c}}"><svg viewBox="0 0 24 24" fill="none" stroke="#a9dcbc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5 10-10"></path></svg><span>{{x.t}}</span></div>
+</sc-for>
+</div>
+<div class="s4-bw s4-c"><a class="s4-btn {{btn}}" href="https://app.forest.foundation">Get started</a></div>
+</div>
+</div>
+
+<p class="s4-cap {{cap}}" aria-hidden="true"><span>{{ca}}</span><span class="s4-cr {{ck}}"></span><span class="s4-rest">{{cb}}</span></p>
+<div class="s4-dots {{dotsC}}" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span class="s4-dot {{d.c}}"></span></sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+componentDidMount() {
+var self = this;
+function center() {
+var el = self.leftEl; if (!el) return;
+var W = el.offsetWidth;
+el.querySelectorAll('.s4-c').forEach(function (p) { p.style.setProperty('--o', ((W - p.offsetWidth) / 2) + 'px'); });
+}
+function watchLeft() {
+if (!self.leftEl) { self.leftT = setTimeout(watchLeft, 60); return; }
+center();
+if (window.ResizeObserver) { self.ro = new ResizeObserver(center); self.ro.observe(self.leftEl); self.leftEl.querySelectorAll('.s4-c').forEach(function (p) { self.ro.observe(p); }); }
+}
+watchLeft();
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the invitation lands first and stays; then the picture loops: verified, profiles, your AI, your asks
+var T0 = 8.1, LP = 17.6;
+this.vt = still ? 21.1 : 0; this.last = performance.now();
+setTimeout(function () { self.setState({ T: self.vt }); }, 40);
+if (!still) this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); }, 40);
+
+// the film's motion curves
+var cl = function (x) { return Math.min(1, Math.max(0, x)); };
+var seg = function (t, a, b) { return cl((t - a) / (b - a)); };
+var io = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+var outc = function (x) { return 1 - Math.pow(1 - x, 3); };
+var back = function (x) { var c1 = 1.25, c3 = c1 + 1; return x <= 0 ? 0 : x >= 1 ? 1 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+var bump = function (t, a, d) { d = d || 0.5; var x = (t - a) / d; return x <= 0 || x >= 1 ? 0 : Math.sin(x * Math.PI); };
+var bob = function (t, i, a) { return (a === undefined ? 0.045 : a) * Math.sin(t * 1.6 + i * 1.9); };
+function hopAt(t, a, d) { d = d || 0.55; var x = (t - a) / d, y = x > 0 && x < 1 ? 4 * x * (1 - x) : 0; return [y, 1 - 0.13 * (bump(x, -0.18, 0.3) + bump(x, 0.88, 0.3)) + 0.07 * bump(x, 0.12, 0.76)]; }
+var mix = function (a, b, m) { return a + (b - a) * m; };
+var tiny = function (x) { return Math.max(0.0001, x); };
+
+// the same line icons the posts wear in the scenes above
+var ICON = {
+phone: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM10.5 18h3',
+wrench: 'M15 4.5a4.5 4.5 0 0 0-5.8 5.8L4 15.5 8.5 20l5.2-5.2A4.5 4.5 0 0 0 19.5 9l-2.8 2.8-3-.7-.7-3z',
+ball: 'M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M6 5.9c2.7 3.6 2.7 8.6 0 12.2M18 5.9c-2.7 3.6-2.7 8.6 0 12.2'
+};
+var TURN = 0.45;
+// where things stand: "wide" is the laptop picture, "tall" the phone one (you stand at x 0, feet at y 0)
+var LAY = {
+wide: { ps: 1.25, slotY: 4.75, slotX: 2.0, ds: 1.2, cs: 1.3, bh: 0.56, bfont: 0.2, two: false, bub: [[1, 2.6], [-1, 1.9], [1, 1.2]], anchor: 0.95, ai: [3.45, 0.34], box: [-4.15, 4.15, -1.15, 6.15] },
+tall: { ps: 1.0, slotY: 3.95, slotX: 1.42, ds: 0.9, cs: 1.0, bh: 0.68, bfont: 0.19, two: true, bub: [[1, 2.05], [-1, 1.45], [1, 0.85]], anchor: 0.42, ai: [2.82, 0.3], box: [-2.4, 2.4, -0.95, 5.15] }
+};
+var ASKS = [['Find me a tennis coach', 'Find me a', 'tennis coach', 2], ['Sell my old phone', 'Sell my', 'old phone', 0], ['Find me a plumber', 'Find me a', 'plumber', 1]];
+// each profile keeps its market's color, and its post keeps it too
+var POSTS = [{ icon: 'phone', col: '#aacaf0' }, { icon: 'wrench', col: '#f0c47e' }, { icon: 'ball', col: '#cdbde9' }];
+var LABELS = ['Claude', 'ChatGPT', 'Gemini'];
+var EMERGE = [3.6, 3.85, 4.1], LAB_AT = [6.2, 7.0, 7.8], LAB_END = 8.65, ASK_AT = [9.9, 11.4, 12.9], END = 16.2;
+
+function boot() {
+var THREE = window.THREE, cv = self.cvEl;
+if (!THREE || !cv) { self.bootT = setTimeout(boot, 60); return; }
+THREE.ColorManagement.legacyMode = false;
+var R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+R.outputEncoding = THREE.sRGBEncoding;
+var S = new THREE.Scene();
+var CAM = new THREE.PerspectiveCamera(24, 1, 0.1, 200);
+// soft room light for the matte objects, like the film
+var pmg = new THREE.PMREMGenerator(R), env = new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 14, 24), new THREE.MeshBasicMaterial({ color: 0x5a5a5a, side: THREE.BackSide })));
+[[0, 6.9, 0, 10, 10, 2.2], [-11.9, 2, 3, 6, 6, 1.6], [11.9, 1, -2, 6, 5, 0.9], [0, 1, 11.9, 9, 5, 1.0]].forEach(function (q) { var m = new THREE.Mesh(new THREE.PlaneGeometry(q[3], q[4]), new THREE.MeshBasicMaterial({ color: new THREE.Color(q[5], q[5], q[5]), side: THREE.DoubleSide })); m.position.set(q[0], q[1], q[2]); m.lookAt(0, 0, 0); env.add(m); });
+S.environment = pmg.fromScene(env, 0.04).texture;
+S.add(new THREE.HemisphereLight(0xffffff, 0x1d5a43, 0.55));
+var sun = new THREE.DirectionalLight(0xffffff, 0.95); sun.position.set(-9, 20, 13); S.add(sun);
+var fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(9, 5, 12); S.add(fill);
+
+function matte(hex) { return new THREE.MeshStandardMaterial({ color: hex, roughness: 0.68, metalness: 0, envMapIntensity: 0.45 }); }
+// white for you and what you say, and the green of the film's trees for Forest's check
+var WHITE = matte(0xfdfaf1), LEAF = matte(0x3fad7c);
+
+function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); draw(g, w, h); var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
+function flat(w, h, tex) { return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); }
+function icon(g, name, cx, cy, size, col, lw) { g.save(); g.translate(cx - size / 2, cy - size / 2); g.scale(size / 24, size / 24); g.strokeStyle = col; g.lineWidth = lw || 1.7; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(new Path2D(ICON[name])); g.restore(); }
+function bar(g, x, y, w, h) { var r = h / 2; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); g.fill(); }
+function rr(x, y, w, h, r) { var s = new THREE.Shape(); s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function slab(shapes, depth) { var g = new THREE.ExtrudeGeometry(shapes, { depth: depth, bevelEnabled: true, bevelThickness: depth * 0.18, bevelSize: depth * 0.18, bevelSegments: 3, curveSegments: 10 }); g.translate(0, 0, -depth / 2); return g; }
+// every object faces you, then turns a little so you see its edge (the film's rule)
+function turned(turn) { var outer = new THREE.Group(), inner = new THREE.Group(); inner.rotation.y = turn; outer.add(inner); outer.inner = inner; S.add(outer); return outer; }
+
+// the check seal: a green scalloped badge with a raised white check
+function seal(size) {
+var g = new THREE.Group(), s = new THREE.Shape(), u = size / 224, n = 128;
+for (var i = 0; i <= n; i++) { var th = i / n * Math.PI * 2, r = (101 + 11 * Math.pow(Math.abs(Math.cos(4 * th)), 0.6)) * u; if (i) s.lineTo(Math.cos(th) * r, Math.sin(th) * r); else s.moveTo(Math.cos(th) * r, Math.sin(th) * r); }
+var d = size * 0.2; g.add(new THREE.Mesh(slab(s, d), LEAF));
+var pts = [[88, 136], [112, 160], [168, 104]].map(function (p) { return new THREE.Vector3((p[0] - 128) * u, (128 - p[1]) * u, d * 0.75); });
+var cp = new THREE.CurvePath(); cp.add(new THREE.LineCurve3(pts[0], pts[1])); cp.add(new THREE.LineCurve3(pts[1], pts[2]));
+g.add(new THREE.Mesh(new THREE.TubeGeometry(cp, 16, 9 * u, 8, false), WHITE));
+pts.forEach(function (p) { var b = new THREE.Mesh(new THREE.SphereGeometry(9 * u, 10, 8), WHITE); b.position.copy(p); g.add(b); });
+return g;
+}
+
+// you: a soft dome and a round head. The dome's outline is stepped evenly along the curve, so the shoulders stay smooth
+var prof = [[0, 0], [0.5, 0], [0.565, 0.012], [0.594, 0.045], [0.6, 0.1]];
+var th0 = Math.asin(Math.pow(0.08, 1.5)), NP = 56;
+for (var k = 1; k <= NP; k++) { var th = th0 + (Math.PI / 2 - th0) * k / NP, uu = Math.pow(Math.sin(th), 2 / 3); prof.push([k === NP ? 0 : 0.6 * Math.pow(Math.cos(th), 2 / 3), 0.1 + (uu - 0.08) / 0.92 * 1.2]); }
+var you = new THREE.Group(); S.add(you);
+you.add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 96), WHITE));
+var head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 56, 40), WHITE); head.position.y = 1.83; you.add(head);
+var blob = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map: canvasTex(128, 128, function (g) { var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(4,22,14,0.55)'); gr.addColorStop(1, 'rgba(4,22,14,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }));
+blob.rotation.x = -Math.PI / 2; blob.position.y = 0.01; you.add(blob);
+
+var ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.03, 10, 96), new THREE.MeshBasicMaterial({ color: 0xfdfaf1, transparent: true, opacity: 0 })); ring.rotation.x = Math.PI / 2; S.add(ring);
+var chest = turned(-TURN); chest.inner.add(seal(0.6));
+
+// the three profiles: a coin in its market's color that flips into a post shaped like the cards above
+var CW = 1.14, CH = 1.0;
+var slots = POSTS.map(function (p) {
+var o = turned(-TURN), inn = o.inner;
+var disc = new THREE.Group(); inn.add(disc);
+var dg = new THREE.CylinderGeometry(0.5, 0.5, 0.1, 64); dg.rotateX(Math.PI / 2); disc.add(new THREE.Mesh(dg, matte(p.col)));
+var fc = flat(0.94, 0.94, canvasTex(256, 256, function (g) { icon(g, p.icon, 128, 128, 150, '#123b2b', 1.6); })); fc.position.z = 0.056; disc.add(fc);
+var card = new THREE.Group(); inn.add(card);
+card.add(new THREE.Mesh(slab(rr(-CW / 2, -CH / 2, CW, CH, 0.1), 0.1), WHITE));
+// a post without its words: the color top with its icon, then quiet bars where the title, rating and price go
+var cf = flat(CW, CH, canvasTex(570, 500, function (g, w, h) {
+g.save(); g.beginPath(); g.moveTo(50, 0); g.arcTo(w, 0, w, h, 50); g.arcTo(w, h, 0, h, 50); g.arcTo(0, h, 0, 0, 50); g.arcTo(0, 0, w, 0, 50); g.closePath(); g.clip(); g.fillStyle = p.col; g.fillRect(0, 0, w, 138); g.restore();
+icon(g, p.icon, 82, 69, 84, '#123b2b', 1.7);
+g.fillStyle = 'rgba(18,59,43,0.5)'; bar(g, 140, 56, 170, 26);
+g.fillStyle = '#d6cfba'; bar(g, 46, 196, 400, 36); bar(g, 46, 250, 270, 36);
+g.fillStyle = '#e3ddcb'; bar(g, 46, 322, 210, 22);
+g.fillStyle = '#1e5e43'; bar(g, 46, 408, 120, 40);
+})); cf.position.z = 0.075; card.add(cf);
+var sl = seal(0.54); inn.add(sl);
+return { o: o, disc: disc, card: card, seal: sl };
+});
+
+// bubbles and the AI's name tag depend on the screen shape, so they are made per layout
+var bubbles = [], aiG = null, aiLabs = [], built = null;
+function textW(txt, px) { var c = document.createElement('canvas').getContext('2d'); c.font = '600 ' + px + 'px Figtree, system-ui, sans-serif'; return c.measureText(txt).width; }
+function build(L) {
+bubbles.forEach(function (b) { S.remove(b.o); }); bubbles = [];
+if (aiG) S.remove(aiG); aiLabs = [];
+ASKS.forEach(function (a, i) {
+var side = L.bub[i][0], lines = L.two ? [a[1], a[2]] : [a[0]], h = L.bh, f = L.bfont, px = 200;
+var tw = Math.max.apply(null, lines.map(function (s) { return textW(s, px); })) / px * f, w = tw + Math.min(h * 0.9, 0.52), r = Math.min(h / 2, 0.3), tl = 0.2;
+var body = rr(-w / 2, -h / 2, w, h, r), tail = new THREE.Shape();
+var ex = side > 0 ? -w / 2 : w / 2, dir = side > 0 ? -1 : 1;
+tail.moveTo(ex - dir * 0.12, 0.13); tail.lineTo(ex + dir * tl, -0.02); tail.lineTo(ex - dir * 0.12, -0.13); tail.lineTo(ex - dir * 0.12, 0.13);
+var o = turned(-TURN * side); o.inner.add(new THREE.Mesh(slab([body, tail], 0.1), WHITE));
+var scale = 256, tex = canvasTex(Math.ceil(w * scale), Math.ceil(h * scale), function (g, cw, ch) { g.fillStyle = '#0f3a2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 ' + Math.round(f * scale) + 'px Figtree, system-ui, sans-serif'; var lh = f * scale * 1.18, y0 = ch / 2 - (lines.length - 1) * lh / 2; lines.forEach(function (s, j) { g.fillText(s, cw / 2, y0 + j * lh); }); });
+var tp = flat(w, h, tex); tp.position.z = 0.075; o.inner.add(tp);
+bubbles.push({ o: o, w: w, side: side });
+});
+// your AI: ONE tag between you and your profiles. Its name rolls through the ones you can use, then it is simply yours
+var a = L.ai, af = a[1], ah = af * 1.6;
+aiG = turned(-TURN * 0.4);
+LABELS.forEach(function (n) {
+var aw = textW(n, 200) / 200 * af * (700 / 600) + af;
+var sc = 256, t = canvasTex(Math.ceil(aw * sc), Math.ceil(ah * sc), function (g, cw, ch) { g.fillStyle = '#fdfaf1'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + Math.round(af * sc) + 'px Figtree, system-ui, sans-serif'; g.fillText(n, cw / 2, ch / 2 + af * sc * 0.04); });
+var pl = flat(aw, ah, t); pl.position.z = 0.075; pl.material.opacity = 0; aiG.inner.add(pl); aiLabs.push(pl);
+});
+}
+
+var lastW = 0, lastH = 0, L = LAY.wide, ready = false;
+function fit(w, h) {
+R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.setSize(w, h, false);
+L = w < 560 ? LAY.tall : LAY.wide; CAM.aspect = w / h;
+var b = L.box, tn = Math.tan(12 * Math.PI / 180), cx = (b[0] + b[1]) / 2, cy = (b[2] + b[3]) / 2, hw = (b[1] - b[0]) / 2 * 1.04, hh = (b[3] - b[2]) / 2 * 1.04;
+var d = Math.max(hh / tn, hw / (tn * CAM.aspect)); CAM.position.set(cx, cy + d * 0.045, d); CAM.lookAt(cx, cy, 0); CAM.updateProjectionMatrix();
+if (ready) build(L); built = L;
+}
+var fontsOk = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 54px Figtree'), document.fonts.load('600 40px Figtree')]) : Promise.resolve();
+var go = function () { if (ready) return; ready = true; if (lastW) build(L); };
+fontsOk.then(go, go); setTimeout(go, 1500);
+
+function frame() {
+self.raf = requestAnimationFrame(frame);
+var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+if (w !== lastW || h !== lastH) { lastW = w; lastH = h; fit(w, h); }
+if (!ready || built !== L || !bubbles.length) { R.render(S, CAM); return; }
+var tt = self.vt, t = tt < T0 ? 0 : (tt - T0) % LP, q = CAM.quaternion;
+var ps = L.ps, k0 = ps / 1.25, gone = io(seg(t, END, END + 0.5));
+you.scale.setScalar(tiny(ps * (tt < T0 + 0.8 ? back(seg(tt, T0 + 0.05, T0 + 0.6)) : 1)));
+// 1. a ring passes over you, and where it crosses your chest it leaves your check
+var rp = io(seg(t, 0.8, 1.8)); ring.position.y = mix(3.3 * k0, 0.2, rp); ring.scale.setScalar(k0 * 1.04); ring.material.opacity = 0.9 * bump(t, 0.75, 1.15);
+var chestP = new THREE.Vector3(0.43 * k0, 1.3 * k0, 0.72 * k0);
+chest.position.copy(chestP); chest.quaternion.copy(q); chest.scale.setScalar(tiny(k0 * back(seg(t, 1.75, 2.15)) * (1 + 0.12 * bump(t, 2.15, 0.4)) * (1 - io(seg(t, END + 0.3, END + 0.8)))));
+// 2. your profiles come out of that check, each in its market's color, already carrying the check
+slots.forEach(function (sl, k) {
+var a = EMERGE[k], m = outc(seg(t, a, a + 0.6)), tx = (k - 1) * L.slotX, ty = L.slotY, ai = 0;
+for (var j = 0; j < ASKS.length; j++) if (ASKS[j][3] === k) ai = j;
+var b0 = ASK_AT[ai], hp = hopAt(t, b0 + 0.25, 0.62);
+sl.o.position.set(mix(chestP.x, tx, m), mix(chestP.y, ty, m) + (m >= 1 ? bob(tt, k, 0.03) : 0) + 0.5 * hp[0], mix(chestP.z, 0, m));
+sl.o.quaternion.copy(q);
+var grow = back(seg(t, a, a + 0.45)) * (1 - gone);
+// 4. when you ask, it turns over like a coin into your post, the check moving to its corner
+var u = seg(t, b0 + 0.45, b0 + 0.9), sx = Math.max(0, 1 - 2 * u), cx2 = Math.max(0, 2 * u - 1), ds = L.ds, cs = L.cs;
+sl.disc.scale.set(tiny(ds * grow * sx), tiny(ds * grow * hp[1]), tiny(ds * grow)); sl.disc.visible = sx > 0.001 && grow > 0.001;
+sl.card.scale.set(tiny(cs * cx2 * (1 - gone)), tiny(cs * (1 - gone) * hp[1]), tiny(cs * (1 - gone))); sl.card.visible = cx2 > 0.001 && gone < 0.999;
+var sk = seg(u, 0.4, 1);
+sl.seal.position.set(mix(0.4 * ds, 0.5 * cs, sk), mix(-0.36 * ds, 0.42 * cs, sk), mix(0.12, 0.2, sk));
+sl.seal.scale.setScalar(tiny(mix(0.95 * ds, 0.42 * cs, sk) * back(seg(t, a + 0.25, a + 0.6)) * (1 - gone)));
+});
+// 3. your AI: one tag, between you and all your profiles
+if (aiG) {
+var a2 = L.ai;
+aiG.position.set(0, a2[0] + bob(tt, 9, 0.02), 0.2); aiG.quaternion.copy(q); aiG.scale.setScalar(1);
+aiLabs.forEach(function (pl, i) { var s0 = LAB_AT[i], e0 = i < LAB_AT.length - 1 ? LAB_AT[i + 1] : LAB_END, inn = seg(t, s0, s0 + 0.24), outp = seg(t, e0 - 0.04, e0 + 0.2); pl.material.opacity = io(inn) * (1 - io(outp)); pl.position.y = mix(-0.45 * a2[1], 0, outc(inn)) + mix(0, 0.45 * a2[1], io(outp)); });
+}
+// 4. the asks: each pops up beside you, one step lower, on alternating sides, and stays
+bubbles.forEach(function (b, i) {
+var side = L.bub[i][0], y = L.bub[i][1], a = ASK_AT[i];
+b.o.position.set(side * (L.anchor + 0.2 + b.w / 2), y + bob(tt, 5 + i, 0.025), 0.2);
+b.o.quaternion.copy(q); b.o.scale.setScalar(tiny(back(seg(t, a, a + 0.42)) * (1 - gone)));
+});
+R.render(S, CAM);
+}
+self.raf = requestAnimationFrame(frame);
+}
+boot();
+}
+componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.bootT); clearTimeout(this.leftT); if (this.ro) this.ro.disconnect(); cancelAnimationFrame(this.raf); }
+renderVals() {
+var self = this, s = this.state || {}, T = s.T === undefined ? 21.1 : s.T, T0 = 8.1, LP = 17.6;
+if (!this.setCv) this.setCv = function (e) { if (e) self.cvEl = e; };
+if (!this.setLeft) this.setLeft = function (e) { if (e) self.leftEl = e; };
+function typed(text, start, sp, t) { var tt = start, n = 0; for (var q = 0; q < text.length; q++) { tt += sp; if (t < tt) break; n = q + 1; } return n; }
+var L1 = 'Start for free in', L2 = 'under 5 minutes.', H = L1 + '\n' + L2, hn = typed(H, 0.4, 0.05, T);
+var n1 = Math.min(hn, L1.length), n2 = Math.max(0, hn - L1.length - 1), hk = T < 0.3 || T >= 3.5 ? '' : (hn < H.length ? 'on' : 'on bl');
+// each step is the caption of the picture it belongs to
+var STEPS = [['Get verified.', 0], ['Make your profiles.', 3.1], ['Connect your AI.', 5.9], ['Just ask.', 9.3]];
+var run = T >= T0, tl = run ? (T - T0) % LP : 0, cur = 0;
+for (var i = 0; i < STEPS.length; i++) if (tl >= STEPS[i][1]) cur = i;
+var C = STEPS[cur][0], cn = run ? typed(C, STEPS[cur][1] + 0.15, 0.045, tl) : 0, on = run && tl < 16.2;
+var out = {
+cv: this.setCv,
+l1a: L1.slice(0, n1), l1b: L1.slice(n1), k1: hn <= L1.length ? hk : '', l2a: L2.slice(0, n2), l2b: L2.slice(n2), k2: hn > L1.length ? hk : '',
+left: this.setLeft,
+btn: T >= 5.9 ? 'v' : '', aside: T >= 7.1 ? 'aside' : '', cvOn: T >= T0 - 0.3 ? 'on' : '',
+promises: ['Nothing to download', 'Never locked in', 'Private by design', 'Non-profit and open source'].map(function (t, k) { return { t: t, c: T >= 2.7 + k * 0.8 ? 'v' : '' }; }),
+cap: on ? '' : 'off', ca: C.slice(0, cn), cb: C.slice(cn), ck: !on ? '' : (cn < C.length ? 'on' : 'on bl'),
+dotsC: run ? '' : 'off', dots: STEPS.map(function (x, k) { return { c: on && k === cur ? 'on' : '' }; })
+};
+return out;
+}
+}
+</script>
+</body>
+</html>

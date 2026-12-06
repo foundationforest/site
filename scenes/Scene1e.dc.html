@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 1: the story, version 9</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&amp;display=swap">
+<style>
+body{margin:0}
+.k-root{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+.k-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.k-list{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:41cqw}
+.k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.9cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.k-line.cur{opacity:1;transition:opacity .15s ease}.k-line.prev,.k-line.old{opacity:.32}
+.k-rest{opacity:0}
+.k-t.on{border-right:.06em solid currentColor;margin-right:-.06em}
+.k-t.on.bl{animation:kb 1.06s step-end infinite}
+@keyframes kb{50%{border-right-color:transparent}}
+.k-line.gold{color:#e4c47e}
+.k-line.dim{opacity:.3;transition:opacity .9s ease}.k-line.lit{opacity:1;transition:opacity .9s ease}
+@container (max-width:700px){
+.k-list{left:6cqw;right:6cqw;top:4.2cqh;width:auto;transform:none}
+.k-line{font-size:6.1cqw;margin:.4em 0 0}
+}
+</style>
+</helmet>
+<div class="k-root" onPointerDown="{{ pdown }}" onPointerUp="{{ pup }}" onPointerCancel="{{ pcancel }}" onPointerMove="{{ pmove }}" onPointerLeave="{{ pcancel }}" onContextMenu="{{ ctx }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+<canvas class="k-cv" ref="{{ cv }}" aria-hidden="true"></canvas>
+
+<div class="k-list {{all}}">
+<div class="k-track" ref="{{ tr }}">
+<p class="k-line {{c0}}" aria-label="The web was meant to be open."><span class="k-t {{k0}}">{{a0}}</span><span class="k-rest">{{b0}}</span></p>
+<p class="k-line {{c1}}" aria-label="But strangers couldn't find and trust each other."><span class="k-t {{k1}}">{{a1}}</span><span class="k-rest">{{b1}}</span></p>
+<p class="k-line {{c2}}" aria-label="So platforms solved it,"><span class="k-t {{k2}}">{{a2}}</span><span class="k-rest">{{b2}}</span></p>
+<p class="k-line {{c3}}" aria-label="locking us in along the way."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
+<p class="k-line {{c4}}" aria-label="Forest returns the web to its roots,"><span class="k-t {{k4}}">{{a4}}</span><span class="k-rest">{{b4}}</span></p>
+<p class="k-line {{c5}}" aria-label="allowing strangers to find and trust each other directly."><span class="k-t {{k5}}">{{a5}}</span><span class="k-rest">{{b5}}</span></p>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+componentDidMount() {
+var self = this;
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the story types once; after that every line stays, and the globe keeps telling it while its line lights up
+var DUR = [2.9, 3.1, 3.2, 3.1, 2.8, 3.8];
+this.prev = null; this.step = still ? 5 : 0; this.loop = still; this.since = performance.now(); this.sid = 0; this.paused = false; this.pausedAt = 0;
+this.clock = function () { return self.paused ? self.pausedAt : performance.now(); };
+this.go = function (n) { self.paused = false; self.prev = self.step; if (n > 5) { n = 0; self.loop = true; } self.step = n; self.sid++; self.since = performance.now(); self.setState({ step: n, el: 0, loop: self.loop, paused: false }); };
+// press and hold: everything waits; let go and it carries on
+this.pause = function () { if (self.paused) return; self.paused = true; self.pausedAt = performance.now(); self.setState({ paused: true }); };
+this.resume = function () { if (!self.paused) return; self.since += performance.now() - self.pausedAt; self.paused = false; self.setState({ paused: false }); };
+if (still) { this.setState({ step: 5, el: 99, loop: true }); }
+else this.ticker = setInterval(function () {
+if (self.paused) return;
+var el = (performance.now() - self.since) / 1000;
+if (el > DUR[self.step]) { self.go(self.step + 1); return; }
+self.setState({ step: self.step, el: el, loop: self.loop });
+}, 33);
+
+var i, j, k, seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function d2(a, b) { var x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
+function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+function ease(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function mix(a, b, m) { return a + (b - a) * m; }
+
+// people, spread evenly on a sphere
+var N = 240, P = [], ga = Math.PI * (3 - Math.sqrt(5));
+for (i = 0; i < N; i++) { var y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = ga * i; P.push([Math.cos(th) * r, y, Math.sin(th) * r]); }
+// the surface: each person linked to their neighbours
+var E = [], seen = {};
+for (i = 0; i < N; i++) { var near = []; for (j = 0; j < N; j++) if (j !== i) near.push([d2(P[i], P[j]), j]); near.sort(function (a, b) { return a[0] - b[0]; });
+for (k = 0; k < 3; k++) { var a = Math.min(i, near[k][1]), b = Math.max(i, near[k][1]); if (!seen[a + '_' + b]) { seen[a + '_' + b] = 1; E.push([a, b]); } } }
+// links across, between strangers
+function pairs(count, minD, sv) { seed = sv; var out = [], guard = 0; while (out.length < count && guard < 20000) { guard++; var u = Math.floor(rnd() * N), v = Math.floor(rnd() * N); if (u !== v && d2(P[u], P[v]) > minD) out.push([u, v, rnd()]); } return out; }
+var WP = pairs(110, 1.5, 11), GP = pairs(72, 1.1, 29);
+// names, riding on the globe
+var NAMES = ['Amazon', 'Uber', 'Airbnb', 'Instagram', 'Google', 'eBay', 'Etsy', 'TikTok', 'YouTube', 'Fiverr', 'Upwork', 'Booking.com', 'Ticketmaster', 'LinkedIn', 'Facebook', 'Tripadvisor'];
+var anch = [], side = [], nmSid = -1;
+// the money sign, made of the same people
+var DT = null, AS = null, DL = [];
+seed = 53; for (i = 0; i < N; i++) DL.push(rnd() * 0.32);
+function buildDollar() {
+var S = 320, c = document.createElement('canvas'); c.width = S; c.height = S; var x = c.getContext('2d');
+x.font = '600 ' + Math.round(S * 0.92) + 'px Fraunces, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+var m = x.measureText('$'), asc = m.actualBoundingBoxAscent || S * 0.7, desc = m.actualBoundingBoxDescent || S * 0.1;
+x.fillText('$', S / 2, S / 2 + (asc - desc) / 2);
+var d = x.getImageData(0, 0, S, S).data, pts = [], kk, rr, cc;
+for (kk = 12; kk >= 2; kk--) { pts = []; for (rr = 0; rr * kk < S; rr++) for (cc = 0; cc * kk + (rr % 2) * kk / 2 < S; cc++) { var px = Math.floor(cc * kk + (rr % 2) * kk / 2), py = rr * kk; if (d[(py * S + px) * 4 + 3] > 150) pts.push([px, py]); } if (pts.length >= N) break; }
+if (pts.length < N) return;
+seed = 71; var outp = [], stp = pts.length / N, q;
+for (q = 0; q < N; q++) { var p = pts[Math.floor(q * stp)]; outp.push([(p[0] - S / 2 + (rnd() - 0.5) * 1.2) / S, (p[1] - S / 2 + (rnd() - 0.5) * 1.2) / S]); }
+var di = [], pi = []; for (q = 0; q < N; q++) { di.push(q); pi.push(q); }
+di.sort(function (a, b) { return P[b][1] - P[a][1]; }); pi.sort(function (a, b) { return outp[a][1] - outp[b][1]; });
+var as = new Array(N); for (q = 0; q < N; q++) as[di[q]] = pi[q];
+DT = outp; AS = as;
+}
+buildDollar();
+if (document.fonts && document.fonts.load) document.fonts.load('600 280px Fraunces').then(function () { buildDollar(); }, function () {});
+
+var pm = { A: still ? 1 : 0, W: still ? 1 : 0, GL: 0, NM: 0, M: 0, L: still ? 1 : 0 };
+function app(key, target, dt, dur) { var v = pm[key]; pm[key] = v < target ? Math.min(target, v + dt / dur) : Math.max(target, v - dt / dur); }
+var t0 = performance.now(), last = t0;
+function frame(now) {
+self.raf = requestAnimationFrame(frame);
+var cv = self.cvEl; if (!cv) return;
+var dt = Math.min(0.05, (now - last) / 1000); last = now;
+var s = self.step, el = (self.clock() - self.since) / 1000;
+var vs = (el < 0.2 && self.prev !== null) ? self.prev : s, lp = !!self.loop;
+if (!still) {
+// every change runs at reading speed, so it lands while the line is read
+app('A', 1, dt, 1.4);
+app('W', (vs === 0 || vs === 5) && !(s === 0 && el < 0.2 && !lp) ? 1 : 0, dt, 1.5);
+app('GL', (vs === 2 || vs === 3) ? 1 : 0, dt, 1.1);
+app('NM', (vs === 2 || vs === 3) ? 1 : 0, dt, 1.0);
+app('M', vs === 3 ? 1 : 0, dt, 1.7);
+app('L', lp ? 1 : 0, dt, 1.4);
+}
+var dpr = Math.min(3, (window.devicePixelRatio || 1) * 1.5);
+var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+var phone = w < 700, lo = 1;
+// on a phone every line types into its final place, and the globe sits where it will stay, so nothing moves when the loop begins
+var cx = phone ? w * 0.5 : w * 0.715, cy = phone ? mix(h * 0.64, h * 0.705, lo) : h * 0.5, R = phone ? mix(Math.min(w * 0.36, h * 0.2), Math.min(w * 0.35, h * 0.18), lo) : Math.min(w * 0.2, h * 0.31);
+var GA = sm(pm.A);
+if (GA < 0.004) return;
+var t = (now - t0) / 1000, ang = still ? 0.6 : t * 0.15, ca = Math.cos(ang), sa = Math.sin(ang), tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
+function pr(p) { var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1] * ct - z * st; z = p[1] * st + z * ct; var q = 3.4 / (3.4 - z); return [cx + x * R * q, cy - y * R * q, z, q]; }
+function dep(z) { return 0.2 + 0.8 * Math.pow((z + 1) / 2, 1.3); }
+var Q = P.map(pr), M = pm.M, sc = Math.max(0.75, Math.min(1.15, R / 280)), D = R * 2.25;
+var X = new Array(N), Y = new Array(N), MP = new Array(N);
+for (i = 0; i < N; i++) {
+var mi = (DT && M > 0) ? ease((M - DL[i]) / 0.68) : 0; MP[i] = mi;
+if (mi > 0) { var tg = DT[AS[i]]; X[i] = mix(Q[i][0], cx + tg[0] * D, mi); Y[i] = mix(Q[i][1], cy + tg[1] * D + Math.sin(t * 1.4 + i) * 0.7, mi); }
+else { X[i] = Q[i][0]; Y[i] = Q[i][1]; }
+}
+g.lineCap = 'round';
+// the surface
+var sa2 = GA * (1 - sm(M * 1.5));
+if (sa2 > 0.003) { g.lineWidth = 0.75;
+for (i = 0; i < E.length; i++) { var e0 = E[i][0], e1 = E[i][1]; g.strokeStyle = 'rgba(247,243,232,' + (sa2 * 0.3 * dep((Q[e0][2] + Q[e1][2]) / 2)).toFixed(3) + ')'; g.beginPath(); g.moveTo(X[e0], Y[e0]); g.lineTo(X[e1], Y[e1]); g.stroke(); } }
+// white links across, forming and fading
+var Wv = sm(pm.W);
+if (Wv > 0.002) { g.lineWidth = 1.15;
+for (k = 0; k < WP.length; k++) { var ph = ((t * 0.19 + WP[k][2]) % 1 + 1) % 1, grow = sm(ph / 0.2) * Wv, life = ph < 0.78 ? 1 : 1 - sm((ph - 0.78) / 0.17);
+if (still) { grow = 1; life = k % 2 ? 1 : 0.4; }
+var qa = Q[WP[k][0]], qb = Q[WP[k][1]]; if (grow < 0.01 || life < 0.01) continue;
+g.strokeStyle = 'rgba(255,255,255,' + (GA * 0.74 * life * (0.3 + 0.7 * Wv) * dep((qa[2] + qb[2]) / 2)).toFixed(3) + ')';
+g.beginPath(); g.moveTo(qa[0], qa[1]); g.lineTo(mix(qa[0], qb[0], grow), mix(qa[1], qb[1], grow)); g.stroke(); } }
+// gold links: the platforms' network, drawn one by one
+var Gv = sm(pm.GL) * (1 - sm(M * 1.4));
+if (Gv > 0.002) { g.lineWidth = 1.1;
+for (k = 0; k < GP.length; k++) { var gr = s === 2 ? sm((el - 0.3 - k * 0.026) / 0.7) : 1; if (gr < 0.01) continue;
+var u = GP[k][0], v = GP[k][1];
+g.strokeStyle = 'rgba(222,190,120,' + (GA * 0.66 * Gv * dep((Q[u][2] + Q[v][2]) / 2)).toFixed(3) + ')';
+g.beginPath(); g.moveTo(X[u], Y[u]); g.lineTo(mix(X[u], X[v], gr), mix(Y[u], Y[v], gr)); g.stroke(); } }
+// soft light behind the money sign
+if (M > 0.01) { var gd = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95); gd.addColorStop(0, 'rgba(222,190,120,' + (0.13 * GA * sm(M)).toFixed(3) + ')'); gd.addColorStop(1, 'rgba(222,190,120,0)'); g.fillStyle = gd; g.beginPath(); g.arc(cx, cy, R * 0.95, 0, 6.283); g.fill(); }
+// people
+for (i = 0; i < N; i++) { var al = dep(Q[i][2]), m2 = MP[i];
+g.fillStyle = 'rgba(' + Math.round(mix(247, 228, m2)) + ',' + Math.round(mix(243, 196, m2)) + ',' + Math.round(mix(232, 126, m2)) + ',' + (GA * mix(al, 0.95, m2)).toFixed(3) + ')';
+g.beginPath(); g.arc(X[i], Y[i], mix((1.1 + 1.3 * al) * Q[i][3] * sc, 2.3 * sc, m2), 0, 6.283); g.fill(); }
+// the names, rising in one by one at a steady rhythm
+if (s === 2 && nmSid !== self.sid) { nmSid = self.sid; anch = []; side = []; }
+var Nv = sm(pm.NM) * (1 - sm(M * 1.4));
+if (Nv > 0.003) { g.textBaseline = 'middle'; var elN = s === 2 ? el : 99;
+for (var n = 0; n < NAMES.length; n++) {
+var tn = 0.45 + n * 0.12;
+if (anch[n] === undefined) { if (s !== 2 || elN < tn) continue;
+var best = -1, bd = -1; for (i = 0; i < N; i++) { if (Q[i][2] < 0.45) continue; var md = 9; for (j = 0; j < anch.length; j++) if (anch[j] !== undefined) md = Math.min(md, d2(P[i], P[anch[j]])); if (md > bd) { bd = md; best = i; } }
+anch[n] = best < 0 ? n * 13 % N : best; side[n] = X[anch[n]] > cx ? 1 : -1; }
+var di2 = anch[n], qq = Q[di2], ap = sm((elN - tn) / 0.5);
+var na = GA * Nv * ap * sm((qq[2] + 0.25) / 0.55) * (n < 4 ? 1 : 0.86); if (na < 0.01) continue;
+var fs = (n < 4 ? 15 : 12) * qq[3] * sc; g.font = (n < 4 ? '600 ' : '500 ') + fs.toFixed(1) + 'px Figtree, system-ui, sans-serif';
+var tw = g.measureText(NAMES[n]).width, lx = (side[n] || (X[di2] > cx ? 1 : -1)) > 0 ? X[di2] + 7 : X[di2] - 7 - tw; lx = Math.max(6, Math.min(w - tw - 6, lx));
+g.fillStyle = 'rgba(240,221,170,' + na.toFixed(3) + ')'; g.fillText(NAMES[n], lx, Y[di2] + (1 - ap) * 5); } }
+}
+this.raf = requestAnimationFrame(frame);
+}
+componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.ticker); clearTimeout(this.holdT); }
+renderVals() {
+var self = this, stt = this.state || {}, s = stt.step || 0, el = stt.el || 0, pz = !!stt.paused, lp = !!stt.loop;
+if (!this.setCv) this.setCv = function (e) { if (e) self.cvEl = e; };
+if (!this.setTr) this.setTr = function (e) { if (e) self.trEl = e; };
+// typing at a reading rhythm, with a short breath after commas and periods
+function typed(text, start, sp) { var t = start, n = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (el < t) break; n = q + 1; } return n; }
+function tdur(text, sp) { var t = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; } return t; }
+var LINES = ['The web was meant to be open.', "But strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
+var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '' };
+for (var i = 0; i < 6; i++) {
+var tx = LINES[i], n = 0, c = '', k = '';
+// once told, all six lines stay; the one the globe is showing lights up
+if (lp) { n = tx.length; c = i === s ? 'lit' : 'dim'; }
+// the first time through: one caret for the whole story, typing line by line
+else if (i < s) { n = tx.length; c = i === s - 1 ? 'prev' : 'old'; }
+else if (i === s) { var sp = Math.min(0.034, 1.7 / tx.length), st0 = 0.3, end = st0 + tdur(tx, sp); n = typed(tx, st0, sp); c = 'cur'; k = (pz || el > end + 0.05) ? 'on bl' : 'on'; }
+out['a' + i] = tx.slice(0, n); out['b' + i] = tx.slice(n); out['c' + i] = c + ((i === 2 || i === 3) ? ' gold' : ''); out['k' + i] = k;
+}
+// press and hold, or a finger resting still: everything waits until you let go
+out.pdown = function (e) { if (!e || e.button) return; self.pd = { y: e.clientY, moved: false };
+clearTimeout(self.holdT); self.holdT = setTimeout(function () { if (self.pd && !self.pd.moved && self.pause) self.pause(); }, 220); };
+out.pmove = function (e) { var d = self.pd; if (!d || !e) return; if (Math.abs(e.clientY - d.y) > 8 && !d.moved) { d.moved = true; clearTimeout(self.holdT); if (self.paused) self.resume(); } };
+out.pup = function () { clearTimeout(self.holdT); if (self.paused) self.resume(); self.pd = null; };
+out.pcancel = out.pup;
+out.ctx = function (e) { if (e && e.preventDefault) e.preventDefault(); };
+return out;
+}
+}
+</script>
+</body>
+</html>

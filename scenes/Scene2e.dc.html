@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 2: you offer something, version 10</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
+<style>
+body{margin:0}
+.o-q{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .3s ease}
+.o-q.v{opacity:1}
+.o-q.gone{opacity:0;transform:translateY(-110%) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.4,0,.2,1)}
+.o-rest{opacity:0}
+.o-cr{position:relative}.o-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.o-cr.on::after{opacity:1}.o-cr.bl::after{animation:o-bl 1.06s step-end infinite}
+@keyframes o-bl{50%{opacity:0}}
+/* the offers: a few words in their category's color, the way you'd say them. One at a time, a tag becomes its post */
+.o-cloud{position:absolute;left:51cqw;width:44cqw;top:10cqh;height:80cqh;--cx:-23cqw;--cy:0px;--dx:45.5%;--dy:34.6%;transform:translate(var(--cx),var(--cy));transition:transform 1s cubic-bezier(.65,0,.25,1);z-index:3}
+.o-cloud.side{transform:none}
+.o-item{position:absolute;left:var(--x);top:var(--y);width:0;height:0;z-index:1;opacity:0;transform:scale(.3);--ease:cubic-bezier(.4,0,.2,1);transition:left .4s var(--ease),top .4s var(--ease),opacity .25s ease,transform .5s cubic-bezier(.3,1.3,.45,1),z-index 0s linear .4s}
+.o-item.v{opacity:1;transform:none}
+.o-item.v.up{left:var(--dx);top:var(--dy);z-index:10;transition:left .45s var(--ease),top .45s var(--ease),opacity .25s ease,transform .3s ease,z-index 0s}
+.o-pill{position:absolute;left:0;top:0;--s:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s));transition:opacity .2s ease .22s,transform .4s ease}
+.o-item.dim .o-pill{opacity:.3;--s:.94}
+.o-item.up .o-pill{opacity:0;--s:1;transition:opacity .16s ease,transform .2s ease}
+.o-tag-in{display:flex;align-items:center;gap:.45em;padding:.5em 1.05em .5em .78em;border-radius:999px;background:var(--col);color:#123b2b;font-weight:600;font-size:1.45cqw;line-height:1.2;white-space:nowrap;box-shadow:0 .14em 0 rgba(0,0,0,.14),0 .9em 1.4em -.8em rgba(0,0,0,.5);animation:o-bob 4.2s ease-in-out infinite;animation-delay:var(--bd)}
+.o-tag-in svg{width:1.15em;height:1.15em;flex-shrink:0}
+@keyframes o-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.2em)}}
+/* the post sits exactly over its tag, cut to the tag's shape (its top is the tag's color), then opens to full size on the way */
+.o-card{position:absolute;left:0;top:0;width:12.4em;height:9.4em;margin:-1.13em 0 0 -6.2em;font-size:2.15cqw;transform-origin:50% 1.13em;opacity:0;transform:rotate(var(--r));filter:drop-shadow(0 0 0 rgba(0,0,0,0));transition:opacity .16s ease .26s,transform .4s var(--ease),filter .15s ease;pointer-events:none}
+.o-card .pc{height:100%;box-sizing:border-box;clip-path:inset(calc(1.13em - var(--ph, 1.5em) / 2) calc(6.2em - var(--pw, 8em) / 2) calc(8.27em - var(--ph, 1.5em) / 2) calc(6.2em - var(--pw, 8em) / 2) round calc(var(--ph, 1.5em) / 2));transition:clip-path .4s var(--ease)}
+.o-card .pc-top>*,.o-card .pc-body{opacity:0;transition:opacity .1s ease}
+.o-item.up .o-card{opacity:1;transform:none;filter:drop-shadow(0 1.1em 1.3em rgba(0,0,0,.42));transition:opacity .14s ease,transform .45s var(--ease),filter .35s ease .2s}
+.o-item.up .o-card .pc{clip-path:inset(0 0 0 0 round .9em);transition:clip-path .45s var(--ease)}
+.o-item.up .o-card .pc-top>*,.o-item.up .o-card .pc-body{opacity:1;transition:opacity .22s ease .2s}
+.pc{display:flex;flex-direction:column;border-radius:.9em;overflow:hidden;background:#f7f3e8;color:#123b2b}
+.pc-top{display:flex;align-items:center;gap:.5em;padding:.48em .8em}
+.pc-top svg{width:1.3em;height:1.3em;flex-shrink:0}
+.pc-cat{font-size:.7em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-body{flex:1;display:flex;flex-direction:column;padding:.65em .8em .75em}
+.pc-t{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.015em;line-height:1.17;font-size:.92em;height:2.34em;overflow:hidden;text-wrap:balance}
+.pc-m{margin-top:.5em;font-size:.78em;line-height:1.5;color:#3d5a4c}.pc-m>div{display:flex;align-items:center;gap:.35em}
+.pc-p{margin-top:auto;padding-top:.45em;font-weight:700;font-size:1.02em}
+.pc-per{font-weight:500;color:#4b6a5b;font-size:.72em}
+.o-words{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:50cqw}
+.o-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.o-row{margin:0 0 1.05em;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;line-height:1.15}
+.o-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
+.o-pain.in{opacity:1;transform:none}.o-pain.struck{background-size:100% .07em;color:#ad9a6c}
+.o-ans{display:block;margin-top:.12em;font-size:2.37cqw;font-weight:600;color:#a9dcbc;letter-spacing:-.02em;opacity:0;transform:translateY(.3em);transition:opacity .55s ease,transform .55s cubic-bezier(.3,.9,.3,1)}.o-ans.v{opacity:1;transform:none}
+@container (max-width:700px){
+.o-q{font-size:10.5cqw;padding:0 6cqw}
+.o-cloud{left:4cqw;width:92cqw;top:5cqh;height:42cqh;--cx:0px;--cy:24cqh;--dx:50%;--dy:30.7%}
+.o-item{left:var(--px);top:var(--py)}
+.o-card{font-size:4.9cqw}
+.o-tag-in{font-size:3.5cqw}
+.o-words{left:6cqw;right:6cqw;width:auto;top:51cqh;transform:none}
+.o-h{font-size:8.8cqw;white-space:normal;text-wrap:balance;margin:0 0 .5em}
+.o-row{margin:0 0 .8em}.o-pain{font-size:4cqw}.o-ans{font-size:5.4cqw;margin-top:.05em}
+}
+</style>
+</helmet>
+<div class="o-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+<p class="o-q {{q}}" aria-label="Offering something?"><span>{{qa}}</span><span class="o-cr {{qk}}"></span><span class="o-rest">{{qb}}</span></p>
+
+<div class="o-cloud {{cl}}" ref="{{ cloud }}">
+<sc-for list="{{items}}" as="g" hint-placeholder-count="8">
+<div class="o-item {{g.c}}" style="--x: {{g.x}}; --y: {{g.y}}; --px: {{g.px}}; --py: {{g.py}}; --r: {{g.r}}">
+<div class="o-pill"><span class="o-tag-in" style="--col: {{g.col}}; --bd: {{g.bd}}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"></path></svg>{{g.tag}}</span></div>
+<div class="o-card" aria-hidden="{{g.hid}}">
+<div class="pc">
+<div class="pc-top" style="background: {{g.col}}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"></path></svg><span class="pc-cat">{{g.cat}}</span></div>
+<div class="pc-body">
+<div class="pc-t">{{g.t}}</div>
+<div class="pc-m">
+<div><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="#1e5e43" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><strong style="color: #123b2b">{{g.rt}}</strong><span aria-hidden="true">·</span><span>{{g.n}}</span></div>
+</div>
+<div class="pc-p">{{g.p}} <span class="pc-per">{{g.per}}</span></div>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="o-words">
+<h2 class="o-h" aria-label="Get found for being good."><span>{{ha}}</span><span class="o-cr {{hk}}"></span><span class="o-rest">{{hb}}</span></h2>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<p class="o-row"><span class="o-pain {{r.pc}}">{{r.pain}}</span><span class="o-ans {{r.ac}}">{{r.ans}}</span></p>
+</sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+offers() {
+// what you'd say, then the post it becomes
+return [
+{ tag: 'Piano lessons', cat: 'Lessons', t: 'Piano lessons for beginners', r: '9.6', n: '48 reviews', p: '$25', per: '/ hour', col: '#cdbde9', d: 'M3 6h18v12H3zM7.5 12v6M12 12v6M16.5 12v6M6.2 6v6h2.6V6M10.7 6v6h2.6V6M15.2 6v6h2.6V6', x: '30%', y: '6%', px: '30%', py: '6%', rot: '-1.5deg' },
+{ tag: 'My old bike', cat: 'Secondhand', t: 'Road bike, barely used', r: '9.7', n: '22 reviews', p: '$180', per: '', col: '#aacaf0', d: 'M3 16a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M14 16a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M6.5 16l3.2-7.5h5.3l2.5 7.5M9.7 8.5l2.8 7.5 2.5-7.5M8.3 6.2h2.8M15 8.5l-.7-2.3h2.2', x: '72%', y: '16%', px: '70%', py: '18%', rot: '1.8deg' },
+{ tag: 'Car repairs', cat: 'Repairs', t: 'Car repairs and tune-ups', r: '9.8', n: '112 reviews', p: '$40', per: '/ hour', col: '#f0c47e', d: 'M15 4.5a4.5 4.5 0 0 0-5.8 5.8L4 15.5 8.5 20l5.2-5.2A4.5 4.5 0 0 0 19.5 9l-2.8 2.8-3-.7-.7-3z', x: '60%', y: '28%', px: '28%', py: '30%', rot: '-1deg' },
+{ tag: 'Haircuts', cat: 'Beauty', t: 'Haircuts and beard trims', r: '9.7', n: '86 reviews', p: '$25', per: '', col: '#d3e49a', d: 'M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12', x: '24%', y: '40%', px: '72%', py: '42%', rot: '1.2deg' },
+{ tag: 'My spare room', cat: 'Stays', t: 'Quiet room near downtown', r: '9.8', n: '57 reviews', p: '$70', per: '/ night', col: '#aedcb6', d: 'M3 18V7M3 13h18v5M21 18v-3.5A2.5 2.5 0 0 0 18.5 12H11v1M5 10.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0', x: '68%', y: '50%', px: '30%', py: '54%', rot: '-1.4deg' },
+{ tag: 'Homemade cakes', cat: 'Bakery', t: 'Homemade birthday cakes', r: '9.9', n: '64 reviews', p: '$50', per: '', col: '#f4b6c8', d: 'M4 20h16M5.5 20v-6h13v6M7.5 14v-3h9v3M12 11V8.5M12 5.2c1 .9 1 2 0 3-1-1-1-2.1 0-3z', x: '30%', y: '62%', px: '70%', py: '66%', rot: '1deg' },
+{ tag: 'Spanish for English', cat: 'Language exchange', t: 'Spanish for your English', r: '9.9', n: '38 reviews', p: 'Free', per: '', col: '#f2d0a0', d: 'M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3', x: '66%', y: '75%', px: '32%', py: '78%', rot: '-.8deg' },
+{ tag: 'Building websites', cat: 'Software', t: 'Websites for small businesses', r: '9.5', n: '31 reviews', p: '$40', per: '/ hour', col: '#ef9a82', d: 'M9 8l-4 4 4 4M15 8l4 4-4 4M13.2 6l-2.4 12', x: '32%', y: '88%', px: '68%', py: '90%', rot: '1.4deg' }
+];
+}
+componentDidMount() {
+var self = this;
+// each post starts as the exact size of its tag: measure the tags, and again whenever they change size
+function fit() {
+var el = self.cloudEl; if (!el) return;
+el.querySelectorAll('.o-item').forEach(function (it) { var tg = it.querySelector('.o-tag-in'); if (!tg) return; it.style.setProperty('--pw', tg.offsetWidth + 'px'); it.style.setProperty('--ph', tg.offsetHeight + 'px'); });
+}
+this.fitTags = fit;
+function watch() {
+if (!self.cloudEl) { self.watchT = setTimeout(watch, 60); return; }
+fit();
+if (window.ResizeObserver) { self.ro = new ResizeObserver(fit); self.ro.observe(self.cloudEl); self.cloudEl.querySelectorAll('.o-tag-in').forEach(function (tg) { self.ro.observe(tg); }); }
+}
+watch();
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.vt = still ? 15.2 : 0; this.last = performance.now();
+setTimeout(function () { self.setState({ T: self.vt }); }, 40);
+if (still) return;
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); }, 40);
+}
+componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.watchT); if (this.ro) this.ro.disconnect(); }
+renderVals() {
+var self = this;
+if (!this.setCloud) this.setCloud = function (e) { if (e) self.cloudEl = e; };
+var s = this.state || {}, T = s.T === undefined ? 15.2 : s.T, O = this.offers(), n = O.length;
+function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
+var Q = 'Offering something?', qn = typed(Q, 0.4, 0.05);
+var H = 'Get found for being good.', hs = 5.5, hn = typed(H, hs, 0.045);
+var ROWS = [['Posting everywhere', 'Post once.'], ['Buying ads, chasing followers', 'Good reviews get you found.'], ['High fees', 'Keep what you earn.']];
+// the words arrive once and stay. The right side loops: the offers float, then one at a time a tag comes forward and becomes its post
+var A = 14.0, P = 2.4, REST = 1.4, CYC = n * P + REST;
+var cyc = T >= A, L = cyc ? (T - A) % CYC : -1;
+var k = cyc ? Math.floor(L / P) : -1, up = (cyc && k < n && L - k * P < P - 0.25) ? k : -1, run = cyc && L < n * P - 0.25;
+var out = {
+cloud: this.setCloud,
+q: T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
+cl: T >= 4.6 ? 'side' : '',
+ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.4 ? '' : (hn < H.length ? 'on' : 'on bl'),
+rows: ROWS.map(function (r, i) { var a = 7.0 + i * 2.4; return { pain: r[0], ans: r[1], pc: (T >= a ? 'in ' : '') + (T >= a + 1.0 ? 'struck' : ''), ac: T >= a + 1.3 ? 'v' : '' }; }),
+items: O.map(function (o, i) {
+var c = (cyc || T >= 2.5 + i * 0.14) ? 'v' : '';
+if (i === up) c += ' up'; else if (run) c += ' dim';
+return { tag: o.tag, cat: o.cat, t: o.t, rt: o.r, n: o.n, p: o.p, per: o.per, col: o.col, d: o.d, x: o.x, y: o.y, px: o.px, py: o.py, r: o.rot, c: c, bd: (-i * 0.55) + 's', hid: i === up ? 'false' : 'true' };
+})
+};
+return out;
+}
+}
+</script>
+</body>
+</html>

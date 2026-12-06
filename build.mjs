@@ -1,42 +1,16 @@
-// Turns content.md (the words) and assets/ (the design) into dist/, the site Vercel serves.
-// No dependencies: run `node build.mjs`.
+// Builds dist/, the site Vercel serves. No dependencies: run `node build.mjs`.
+//
+// - The landing page is the canvas boards in scenes/, one screen each, in the order of BOARDS below.
+//   A board is copied from the design canvas word for word; this file turns it into plain page parts
+//   (its styles, its markup in a <template>, its logic) and assets/js/dc.js runs it.
+// - /privacy and /terms are privacy.md and terms.md.
 
 import { readFileSync, writeFileSync, rmSync, cpSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://forest.foundation';
 const root = new URL('.', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-
-// ---------- content.md ----------
-
-let source = read('content.md').replace(/\r\n?/g, '\n');
-if (source.includes('\u2014')) throw new Error('content.md contains an em dash.');
-
-// An optional header (button: and link: between --- lines) can change the button.
-const meta = {};
-const front = source.match(/^---\n([\s\S]*?)\n---\n/);
-if (front) {
-  for (const line of front[1].split('\n')) {
-    const i = line.indexOf(':');
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
-  }
-  source = source.slice(front[0].length);
-}
-
-// Block level: headings and paragraphs.
-function parseBlocks(text) {
-  const out = [];
-  let para = null;
-  for (const raw of text.split('\n')) {
-    const line = raw.trim();
-    if (!line) { para = null; continue; }
-    const heading = line.match(/^(#{1,3})\s+(.*)$/);
-    if (heading) { para = null; out.push({ type: 'h' + heading[1].length, text: heading[2] }); }
-    else if (para) para.text += ' ' + line;
-    else out.push(para = { type: 'p', text: line });
-  }
-  return out;
-}
+const DASH = '—';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
@@ -70,25 +44,6 @@ function inline(src) {
 const plain = (src) => src.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*+/g, '');
 const slug = (s) => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// "Platforms do X. Now, you do Y." splits at its first "Now,".
-const TURN = /(?<=[.?!])\s+(?=Now, )/;
-
-// A paragraph that opens with a bold label ("**Host.** ...") is an entry. A question in bold on its
-// own line is an entry too, and the paragraph after it is its answer. Returns how many blocks it used.
-function asEntry(list, i) {
-  const m = list[i].type === 'p' && list[i].text.match(/^\*\*(.+?)\*\*\s*(.*)$/);
-  if (!m || !/[.?:]$/.test(m[1])) return null;
-  const label = m[1];
-  if (!m[2]) {
-    if (!label.endsWith('?') || list[i + 1]?.type !== 'p') throw new Error(`"${label}" has no text after it.`);
-    return { label, body: list[i + 1].text, kind: 'faq', used: 2 };
-  }
-  const kind = label.endsWith('?') ? 'faq' : label.startsWith('[') ? 'cards' : TURN.test(m[2]) ? 'turns' : 'plain';
-  return { label, body: m[2], kind, used: 1 };
-}
-
-// ---------- drawings, built from the logo's geometry ----------
-
 // The mark: chevrons 24 wide and 9 tall, 10 apart, with a trunk. Same as the app icon.
 function mark(chevrons = 3, cls = 'mark') {
   const h = 38 + (chevrons - 3) * 10;
@@ -96,99 +51,6 @@ function mark(chevrons = 3, cls = 'mark') {
   for (let i = 0; i < chevrons; i++) d += `M8 ${12 + i * 10}L20 ${3 + i * 10}L32 ${12 + i * 10}`;
   d += `M20 ${4 + (chevrons - 1) * 10}V${h}`;
   return `<svg class="${cls}" viewBox="0 0 40 ${h + 2}" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-}
-
-function random(seed) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// A wide band of marks standing on one ground line, their roots joined underneath.
-function forest(seed, cls) {
-  const W = 2400, H = 400, G = 250;
-  const r = random(seed);
-  const between = (a, b) => a + r() * (b - a);
-  const n = (v) => Math.round(v * 10) / 10;
-  const layers = [
-    { name: 'far', gap: [44, 96], size: [1.5, 2.3] },
-    { name: 'mid', gap: [80, 170], size: [2.1, 3.1] },
-    { name: 'near', gap: [150, 300], size: [2.9, 4.3] },
-  ];
-  const rooted = [];
-  let svg = '';
-  for (const layer of layers) {
-    let d = '';
-    for (let x = between(0, layer.gap[1]); x < W; x += between(...layer.gap)) {
-      const s = between(...layer.size);
-      let k = 2 + Math.floor(r() * 4);
-      const trunk = between(5, 12) * s;
-      while (k > 2 && G - ((k - 1) * 10 + 9) * s - trunk < 12) k--;
-      const top = G - ((k - 1) * 10 + 9) * s - trunk;
-      for (let i = 0; i < k; i++) {
-        const y = top + i * 10 * s;
-        d += `M${n(x - 12 * s)} ${n(y + 9 * s)}L${n(x)} ${n(y)}L${n(x + 12 * s)} ${n(y + 9 * s)}`;
-      }
-      d += `M${n(x)} ${n(top + ((k - 1) * 10 + 1) * s)}V${G}`;
-      if (layer.name !== 'far') rooted.push(x);
-    }
-    svg += `<path class="${layer.name}" d="${d}"/>`;
-  }
-  // Roots: each trunk drops to a knot, and neighboring knots meet in a V, a chevron turned over.
-  rooted.sort((a, b) => a - b);
-  const knots = rooted.map((x) => [x + between(-24, 24), G + between(34, 74)]);
-  let roots = '', dots = '';
-  knots.forEach(([x, y], i) => {
-    roots += `M${n(rooted[i])} ${G}L${n(x)} ${n(y)}`;
-    dots += `<circle cx="${n(x)}" cy="${n(y)}" r="4"/>`;
-    const next = knots[i + 1];
-    if (!next) return;
-    const deep = [n((x + next[0]) / 2 + between(-20, 20)), n(Math.max(y, next[1]) + between(40, 90))];
-    roots += `M${n(x)} ${n(y)}L${deep[0]} ${deep[1]}L${n(next[0])} ${n(next[1])}`;
-    dots += `<circle cx="${deep[0]}" cy="${deep[1]}" r="3"/>`;
-  });
-  return `<svg class="forest ${cls}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-<defs><linearGradient id="fade-${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="under-${seed}" maskUnits="userSpaceOnUse" x="0" y="${G}" width="${W}" height="${H - G}"><rect x="0" y="${G}" width="${W}" height="${H - G}" fill="url(#fade-${seed})"/></mask></defs>
-<g class="trees">${svg}</g><path class="ground" d="M0 ${G}H${W}"/>
-<g class="roots" mask="url(#under-${seed})"><path d="${roots}"/>${dots}</g></svg>`;
-}
-
-// The <head> every page shares: the page's own title, description and address, and the site's look.
-function head(title, description, path) {
-  return `<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edeae0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121a15" media="(prefers-color-scheme: dark)">
-<title>${esc(title)}</title>
-<meta name="description" content="${attr(description)}">
-<link rel="canonical" href="${SITE}${path}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}${path}">
-<meta property="og:title" content="${attr(title)}">
-<meta property="og:description" content="${attr(description)}">
-<meta property="og:image" content="${SITE}/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="preload" href="/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script src="/theme.js"></script>`;
-}
-
-// ---------- privacy.md and terms.md ----------
-
-// The small footer on every page: the links, then the company's details (UK law asks for them on its website).
-const COMPANY = 'Open Forest Foundation Community Interest Company \u00b7 Registered in England and Wales, no. 17604209 \u00b7 128 City Road, London EC1V 2NX';
-function legal() {
-  return `<nav class="legal" aria-label="Privacy, terms and support"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@forest.foundation">support@forest.foundation</a></nav><p class="company">${esc(COMPANY)}</p>`;
 }
 
 // Block level for these pages: headings, paragraphs, "- " bullet lists, "1. " numbered lists and
@@ -260,10 +122,186 @@ function renderDocument(blocks, name) {
   }).join('\n');
 }
 
-// One of these pages: the site's look around the text, with the home link and the switch on top.
+// ---------- the landing page: scenes/ ----------
+
+// The screens in order: the board's file, its id on the page, and what a screen reader hears for it.
+const BOARDS = [
+  ['Scene1e', 's1', 'The story'],
+  ['Scene2e', 's2', 'Offering something'],
+  ['Scene3e', 's3', 'Looking for something'],
+  ['Scene4e', 's4', 'Start'],
+  ['Scene5e', 's5', 'How can this work?'],
+  ['Scene6e', 's6', 'Where we are'],
+  ['Scene7e', 's7', 'Questions'],
+];
+
+// Files the boards load from the canvas (/_blob/...), and where the site keeps the same file.
+// A board that loads one not listed here stops the build: add the file to assets/ and a line here.
+const ASSETS = {
+  e2561a943b292f1ed6fed82a8fd01903: '/js/three.min.js',
+  '5b582570f017b8cad985b1e81e4bf512': '/film/forest-film.js',
+  '6af3d67f3ad1eaf62813ea2c4c9a2cc6': '/film/landing-sound.mp4',
+};
+const blobs = (s, file) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (_, id) => {
+  if (!ASSETS[id]) throw new Error(`${file} loads /_blob/${id}, which build.mjs doesn't know. Add the file to assets/ and to ASSETS.`);
+  return ASSETS[id];
+});
+
+function between(s, a, b, file) {
+  const i = s.indexOf(a);
+  const j = s.indexOf(b, i + a.length);
+  if (i < 0 || j < 0) throw new Error(`${file}: can't find ${a} ... ${b}`);
+  return s.slice(i + a.length, j);
+}
+
+// Splits "a, b:is(c, d)" at the commas that separate selectors.
+function selectors(text) {
+  const out = [];
+  let depth = 0, cur = '';
+  for (const ch of text) {
+    if (ch === '(' || ch === '[') depth++;
+    if (ch === ')' || ch === ']') depth--;
+    if (ch === ',' && depth === 0) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim()).filter(Boolean);
+}
+
+// The end of the block that opens at text[i] ('{').
+function close(text, i) {
+  let depth = 0;
+  for (let k = i; k < text.length; k++) {
+    if (text[k] === '{') depth++;
+    else if (text[k] === '}' && --depth === 0) return k;
+  }
+  throw new Error('A { is never closed.');
+}
+
+// A board's styles, kept to its own screen: every selector starts at the screen (#s2 .pc-t), and its
+// @keyframes are renamed (s2-name) so two boards can't trip over each other. Rules for html or body go.
+function scopeCss(css, id) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const frames = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
+  const rename = (body) => frames.reduce((b, n) => b.replace(new RegExp(`(animation(?:-name)?\\s*:[^;}]*?)\\b${n}\\b`, 'g'), `$1${id}-${n}`), body);
+  const walk = (text) => {
+    let out = '', i = 0;
+    while (i < text.length) {
+      const open = text.indexOf('{', i);
+      if (open < 0) break;
+      const head = text.slice(i, open).trim();
+      const end = close(text, open);
+      const inner = text.slice(open + 1, end);
+      if (head.startsWith('@keyframes')) out += `@keyframes ${id}-${head.split(/\s+/)[1]}{${inner}}\n`;
+      else if (/^@(container|media|supports)/.test(head)) out += `${head}{\n${walk(inner)}}\n`;
+      else if (head.startsWith('@')) out += `${head}{${inner}}\n`;
+      else {
+        const sel = selectors(head).filter((s) => !/^(html|body|:root)\b/.test(s)).map((s) => `#${id} ${s}`);
+        if (sel.length) out += `${sel.join(',')}{${rename(inner)}}\n`;
+      }
+      i = end + 1;
+    }
+    return out;
+  };
+  return walk(css);
+}
+
+// A board's markup for a <template>: hooks become data-dc-* attributes (so nothing runs inline), and the
+// board's outer box loses its fixed size (the screen sets it) and gains the class scene-root.
+function markup(html, file) {
+  html = html
+    .replace(/\s(on[A-Z][A-Za-z]*)="\{\{\s*([\w$.]+)\s*\}\}"/g, (_, ev, p) => ` data-dc-on-${ev.slice(2).toLowerCase()}="${p}"`)
+    .replace(/\sref="\{\{\s*([\w$.]+)\s*\}\}"/g, ' data-dc-ref="$1"')
+    .replace(/\sstyle="([^"]*)"/g, ' data-dc-style="$1"')
+    .replace(/\s(d|points|transform)="([^"]*\{\{[^"]*)"/g, ' data-dc-attr-$1="$2"')
+    .replace(/^<([\w-]+)([^>]*)>/, (_, tag, attrs) => {
+      attrs = attrs
+        .replace(/data-dc-style="([^"]*)"/, (__, v) => `data-dc-style="${v.split(';').filter((d) => !/^\s*(width|height)\s*:/.test(d)).join(';').trim()}"`)
+        .replace(/class="([^"]*)"/, 'class="$1 scene-root"');
+      return `<${tag}${attrs}>`;
+    });
+  if (/\son[a-z]+\s*=/i.test(html)) throw new Error(`${file}: an event hook this build doesn't understand.`);
+  if (!html.includes('scene-root')) throw new Error(`${file}: its outer box has no class.`);
+  return html;
+}
+
+function board([file, id, label]) {
+  const name = `scenes/${file}.dc.html`;
+  const src = read(name).replace(/\r\n?/g, '\n');
+  if (src.includes(DASH)) throw new Error(`${name} contains an em dash.`);
+  const script = between(src, 'data-dc-script', '</script>', name).replace(/^[^>]*>/, '').trim();
+  if (!script.startsWith('class Component extends DCLogic')) throw new Error(`${name}: its script should be one class Component extends DCLogic.`);
+  const needs = [...between(src, '<head>', '</head>', name).matchAll(/<script src="(\/_blob\/[^"]+)"/g)].map((m) => blobs(m[1], name));
+  return {
+    id, label,
+    css: scopeCss(between(src, '<style>', '</style>', name), id),
+    html: markup(blobs(between(src, '</helmet>', '</x-dc>', name).trim(), name), name),
+    js: `DC.define('${id}', ${blobs(script, name)});\n`,
+    needs,
+  };
+}
+
+const boards = BOARDS.map(board);
+
+// The <head> every page shares.
+function head(title, description, path, css) {
+  return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#123b2b">
+<title>${esc(title)}</title>
+<meta name="description" content="${attr(description)}">
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:title" content="${attr(title)}">
+<meta property="og:description" content="${attr(description)}">
+<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/${css}">`;
+}
+
+const DESCRIPTION = 'Forest returns the web to its roots, allowing strangers to find and trust each other directly.';
+
+const page = `<!doctype html>
+<html lang="en">
+<head>
+${head('Forest', DESCRIPTION, '/', 'landing.css')}
+</head>
+<body class="landing">
+<main>
+${boards.map((b) => `<section class="scene" id="${b.id}" data-board="${b.id}"${b.needs.length ? ` data-needs="${b.needs.join(' ')}"` : ''} aria-label="${attr(b.label)}">
+<div class="mount"></div>
+<template id="t-${b.id}">
+${b.html}
+</template>
+</section>`).join('\n')}
+</main>
+<noscript><p class="noscript">This page plays its scenes with JavaScript. You can still <a href="https://app.forest.foundation">open the Forest app</a>, read the <a href="/privacy">privacy notice</a> or the <a href="/terms">terms</a>.</p></noscript>
+<script src="/js/dc.js"></script>
+<script src="/js/scenes.js"></script>
+<script src="/js/page.js"></script>
+</body>
+</html>
+`;
+
+// ---------- privacy.md and terms.md ----------
+
+// The footer of these pages: the links, then the company's details (UK law asks for them on its website).
+const COMPANY = 'Open Forest Foundation Community Interest Company · Registered in England and Wales, no. 17604209 · 128 City Road, London EC1V 2NX';
+function legal() {
+  return `<nav class="legal" aria-label="Privacy, terms and support"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@forest.foundation">support@forest.foundation</a></nav><p class="company">${esc(COMPANY)}</p>`;
+}
+
+// One of these pages: the text on the page's green, with the mark leading home.
 function documentPage(file, path) {
   const text = read(file).replace(/\r\n?/g, '\n');
-  if (text.includes('—')) throw new Error(`${file} contains an em dash.`);
+  if (text.includes(DASH)) throw new Error(`${file} contains an em dash.`);
   const blocks = parseDocument(text, file);
   if (blocks[0]?.type !== 'h1' || blocks.filter((b) => b.type === 'h1').length !== 1) throw new Error(`${file} must open with one # title.`);
   const title = plain(blocks[0].text);
@@ -272,140 +310,43 @@ function documentPage(file, path) {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head(`${title} | Forest`, description, path)}
+${head(`${title} | Forest`, description, path, 'doc.css')}
 </head>
-<body>
-<main class="doc">
-<header class="bar"><a class="home" href="/">${mark(3, 'home-mark')}<span>Forest</span></a><button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>${SUN}${MOON}</button></header>
+<body class="doc">
+<header class="bar"><a class="home" href="/" aria-label="Forest, home">${mark(3, 'home-mark')}</a></header>
+<main>
 <article>
 ${renderDocument(blocks, file)}
 </article>
 </main>
-<footer class="end">${legal()}${forest(23, 'bottom')}</footer>
+<footer class="end">${legal()}</footer>
 </body>
 </html>
 `;
 }
 
-// ---------- page ----------
-
-const blocks = parseBlocks(source);
-const title = plain(blocks.find((b) => b.type === 'h1')?.text ?? 'Forest');
-const firstPara = blocks.find((b) => b.type === 'p')?.text ?? '';
-const description = plain(firstPara).split(/(?<=[.?!])\s+/).slice(0, 2).join(' ');
-
-const intro = [];
-const sections = [];
-for (const b of blocks) {
-  if (b.type === 'h1') continue;
-  if (b.type === 'h2') sections.push({ title: b.text, blocks: [] });
-  else (sections.at(-1)?.blocks ?? intro).push(b);
-}
-
-const ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 10L10 2M3.5 2H10V8.5"/></svg>';
-
-// The light/dark switch: a sun in light mode, a moon in dark, drawn like the forest's trees.
-// style.css sets its size and place. assets/theme.js runs it.
-const SUN = '<svg class="sun" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="10"/><path d="M32 4V14M32 50V60M4 32H14M50 32H60M12.2 12.2L19.27 19.27M44.73 44.73L51.8 51.8M12.2 51.8L19.27 44.73M44.73 19.27L51.8 12.2"/></svg>';
-const MOON = '<svg class="moon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M31.68 9.33A22.67 22.67 0 1 0 54.51 34.72A17.33 17.33 0 0 1 31.68 9.33Z"/></svg>';
-
-function renderEntry(e, h) {
-  const label = inline(e.label);
-  if (e.kind === 'faq') return `<details><summary>${label}</summary><p>${inline(e.body)}</p></details>`;
-  if (e.kind === 'cards') return `<li class="card"><${h}>${label}</${h}><p>${inline(e.body)}</p>${ARROW}</li>`;
-  if (e.kind === 'turns') {
-    const at = e.body.search(TURN);
-    const then = e.body.slice(0, at), now = e.body.slice(at).trim();
-    return `<li class="turn"><${h}>${label}</${h}><p class="then">${inline(then)}</p><p class="now">${inline(now)}</p></li>`;
-  }
-  return `<li class="point"><${h}>${label}</${h}><p>${inline(e.body)}</p></li>`;
-}
-
-// Paragraphs and entries. Entries of one kind in a row form a group; h is their heading tag.
-function renderBlocks(list, h, lede) {
-  let html = '';
-  let group = null;
-  const flush = () => {
-    if (!group) return;
-    const tag = group.kind === 'faq' ? 'div' : 'ul';
-    html += `<${tag} class="entries ${group.kind}">${group.items.map((e) => renderEntry(e, h)).join('')}</${tag}>`;
-    group = null;
-  };
-  for (let i = 0; i < list.length; i++) {
-    const e = asEntry(list, i);
-    if (e) {
-      if (group?.kind !== e.kind) { flush(); group = { kind: e.kind, items: [] }; }
-      group.items.push(e);
-      i += e.used - 1;
-      continue;
-    }
-    flush();
-    html += `<p${lede && i === 0 ? ' class="lede"' : ''}>${inline(list[i].text)}</p>`;
-  }
-  flush();
-  return html;
-}
-
-// A section: its opening, then its parts. A ### heading starts a part; a number before it ("1. ")
-// is set apart so it can be drawn as the part's numeral.
-function renderSection(list) {
-  const at = list.findIndex((b) => b.type === 'h3');
-  const head = at < 0 ? list : list.slice(0, at);
-  const parts = [];
-  for (const b of list.slice(head.length)) {
-    if (b.type === 'h3') parts.push({ title: b.text, blocks: [] });
-    else parts.at(-1).blocks.push(b);
-  }
-  return renderBlocks(head, 'h3', true) + parts.map((p) => {
-    const n = p.title.match(/^(\d+\.)\s+(.*)$/);
-    const title = n ? `<span class="num">${n[1]}</span> <span>${inline(n[2])}</span>` : inline(p.title);
-    return `<div class="part"><h3>${title}</h3>${renderBlocks(p.blocks, 'h4', false)}</div>`;
-  }).join('');
-}
-
-const body = sections.map((s) => `
-<section id="${slug(s.title)}" class="section">
-  <h2>${inline(s.title)}</h2>
-  <div class="section-body">${renderSection(s.blocks)}</div>
-</section>`).join('');
-
-const link = meta.link || 'https://app.forest.foundation';
-const button = meta.button || 'Try Forest';
-
-const html = `<!doctype html>
-<html lang="en">
-<head>
-${head(title, description, '/')}
-</head>
-<body>
-<main>
-<header class="hero">
-  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>${SUN}${MOON}</button>
-  <h1>${inline(title)}</h1>
-  ${forest(7, 'top')}
-  <div class="intro">${renderBlocks(intro, 'h3', true)}</div>
-</header>
-${body}
-<div class="dock"><a class="go" href="${attr(link)}">${mark(3, 'go-mark')}<span>${esc(button)}</span></a></div>
-</main>
-<footer class="end">${legal()}${forest(23, 'bottom')}</footer>
-</body>
-</html>
-`;
-
-if (html.includes('\u2014')) throw new Error('The page contains an em dash.');
+// ---------- write dist/ ----------
 
 const dist = new URL('dist/', root);
 rmSync(dist, { recursive: true, force: true });
 cpSync(new URL('assets/', root), dist, { recursive: true });
-writeFileSync(new URL('index.html', dist), html);
-console.log(`Built dist/index.html (${(html.length / 1024).toFixed(1)} KB)`);
+rmSync(new URL('site.css', dist));
+
+const out = (path, text) => {
+  if (text.includes(DASH)) throw new Error(`${path} contains an em dash.`);
+  writeFileSync(new URL(path, dist), text);
+  console.log(`Built dist/${path} (${(text.length / 1024).toFixed(1)} KB)`);
+};
+out('index.html', page);
+out('landing.css', read('assets/site.css') + '\n/* ---------- the boards, each kept to its own screen ---------- */\n' + boards.map((b) => `/* ${b.id}: ${b.label} */\n${b.css}`).join('\n'));
+out('js/scenes.js', '// The boards\' logic, from scenes/*.dc.html. Built by build.mjs: edit the boards, not this file.\n' + boards.map((b) => b.js).join('\n'));
+
+// The film bundles three.js, which asks that its notice travel with it.
+const film = new URL('film/forest-film.js', dist);
+writeFileSync(film, '/* The Forest film. Includes three.js, Copyright 2010-2023 Three.js Authors, MIT License. */\n' + readFileSync(film, 'utf8'));
 
 // /privacy and /terms are folders with an index.html, which Vercel serves at the plain address.
 for (const [file, path] of [['privacy.md', '/privacy'], ['terms.md', '/terms']]) {
-  const page = documentPage(file, path);
-  if (page.includes('\u2014')) throw new Error(`The ${path} page contains an em dash.`);
   mkdirSync(new URL(`.${path}/`, dist));
-  writeFileSync(new URL(`.${path}/index.html`, dist), page);
-  console.log(`Built dist${path}/index.html (${(page.length / 1024).toFixed(1)} KB)`);
+  out(`.${path}/index.html`.slice(2), documentPage(file, path));
 }

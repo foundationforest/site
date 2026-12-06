@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 3: you look for something, version 12</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
+<style>
+body{margin:0}
+.l-q{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .3s ease}
+.l-q.v{opacity:1}
+.l-q.gone{opacity:0;transform:translateY(-110%) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.4,0,.2,1)}
+.l-rest{opacity:0}
+.l-cr{position:relative}.l-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.l-cr.on::after{opacity:1}.l-cr.bl::after{animation:l-bl 1.06s step-end infinite}
+@keyframes l-bl{50%{opacity:0}}
+.l-cloud{position:absolute;left:50.5cqw;width:45cqw;top:10cqh;height:80cqh;--cx:-23cqw;--cy:0px;transform:translate(var(--cx),var(--cy));transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.l-cloud.side{transform:none}
+.l-ask{position:absolute;left:var(--x);top:var(--y);margin:0;padding:.62em 1.15em;border-radius:1.3em;background:#f7f3e8;color:#123b2b;font-weight:600;font-size:1.5cqw;line-height:1.2;white-space:nowrap;box-shadow:0 .14em 0 #ddd5c3,0 .9em 1.4em -.8em rgba(0,0,0,.45);opacity:0;transform:rotate(var(--r)) scale(.3);transition:opacity .2s ease,transform .5s cubic-bezier(.3,1.3,.45,1)}
+.l-ask.big{font-size:1.75cqw}
+.l-ask.v{opacity:1;transform:rotate(var(--r))}
+.l-ask.v.out{opacity:0;transform:rotate(var(--r)) translateY(-1.4em) scale(.92);transition:opacity .4s ease,transform .55s ease}
+.l-words{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:42cqw}
+.l-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.l-row{margin:0 0 1.05em;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;line-height:1.15}
+.l-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
+.l-pain.in{opacity:1;transform:none}.l-pain.struck{background-size:100% .07em;color:#ad9a6c}
+.l-ans{display:block;margin-top:.12em;font-size:2.37cqw;font-weight:600;color:#a9dcbc;letter-spacing:-.02em;opacity:0;transform:translateY(.3em);transition:opacity .55s ease,transform .55s cubic-bezier(.3,.9,.3,1)}.l-ans.v{opacity:1;transform:none}
+.l-r{position:absolute;left:50cqw;width:46cqw;top:50%;transform:translateY(-50%);font-size:1.21cqw;display:flex;flex-direction:column;gap:1.1em;transition:opacity .55s ease}.l-r.out{opacity:0}
+.l-slot{position:relative}
+.l-pill{--py:0px;display:flex;align-items:center;gap:.8em;padding:.5em .5em .5em 1.3em;border-radius:999px;background:#f7f3e8;color:#123b2b;font-size:1.45em;box-shadow:0 1.1em 2.2em -1em rgba(0,0,0,.45);position:relative;z-index:6;opacity:0;transform:translateY(var(--py)) scale(1.04);transition:opacity .35s ease,transform .5s cubic-bezier(.3,.9,.3,1)}
+.l-pill.big{opacity:1;transform:translateY(var(--py)) scale(1.07)}
+.l-pill.top{opacity:1;transform:none;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.l-pill.gone{opacity:0;transform:none;transition:none}
+.l-pill.b{position:absolute;left:0;right:0;top:0;z-index:9;transform:translateY(var(--py)) scale(1.4);transition:none}
+.l-pill.b.slam{opacity:1;transform:translateY(var(--py)) scale(1.09);box-shadow:0 1.6em 3.2em -.8em rgba(0,0,0,.7);transition:opacity .1s linear,transform .28s cubic-bezier(.2,1.7,.4,1)}
+.l-pill.b.top{opacity:1;transform:none;box-shadow:0 1.1em 2.2em -1em rgba(0,0,0,.45);transition:transform .75s cubic-bezier(.65,0,.25,1),box-shadow .75s ease}
+.l-in{flex:1;min-width:0;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.l-go{flex-shrink:0;width:1.9em;height:1.9em;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .3s ease,transform .25s ease}.l-go.hit{transform:scale(.8)}
+.l-cr2{display:inline-block;width:.06em;height:1em;margin-left:.04em;vertical-align:-.15em;background:#123b2b;opacity:0}.l-cr2.on{opacity:1}.l-cr2.bl{animation:l-bl 1.06s step-end infinite}
+.l-st{display:grid;align-items:center;min-height:2.3em}
+.l-st>div{grid-area:1/1;display:flex;align-items:baseline;column-gap:.9em}
+.l-ai{font-size:1.5em;font-weight:500;line-height:1.3;letter-spacing:-.005em;white-space:nowrap;color:#f7f3e8;opacity:0;transform:scale(1.7);transform-origin:0 60%;transition:opacity .25s ease}
+.l-ai.big{opacity:1}
+.l-ai.v{opacity:1;transform:none;transition:opacity .4s ease,transform .5s cubic-bezier(.3,.9,.3,1)}
+.l-ai.v.off{opacity:0}
+.l-think{font-size:1em;color:#a9c7b6;white-space:nowrap;opacity:0;transition:opacity .35s ease}.l-think.v{opacity:1}
+.l-dots i{display:inline-block;width:.32em;height:.32em;margin-left:.24em;border-radius:50%;background:#a9dcbc;animation:l-pu 1s ease-in-out infinite}.l-dots i:nth-child(2){animation-delay:.15s}.l-dots i:nth-child(3){animation-delay:.3s}
+@keyframes l-pu{0%,100%{opacity:.25}50%{opacity:1}}
+.l-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.l-cell{display:grid}
+.pc{display:flex;flex-direction:column;border-radius:.9em;overflow:hidden;background:#f7f3e8;color:#123b2b}
+.pc-top{display:flex;align-items:center;gap:.5em;padding:.48em .8em}
+.pc-top svg{width:1.3em;height:1.3em;flex-shrink:0}
+.pc-cat{font-size:.7em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-body{flex:1;display:flex;flex-direction:column;padding:.65em .8em .75em}
+.pc-t{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.015em;line-height:1.17;font-size:.92em;height:2.34em;overflow:hidden;text-wrap:balance;white-space:pre-line}
+.pc-m{margin-top:.5em;font-size:.78em;line-height:1.5;color:#3d5a4c}.pc-m>div{display:flex;align-items:center;gap:.35em}
+.pc-p{margin-top:.45em;font-weight:700;font-size:1.02em}
+.l-c{grid-area:1/1;transform-origin:50% 0;opacity:0;transform:scale(1.36) rotate(-2deg);transition:opacity .2s ease,transform .3s cubic-bezier(.3,.9,.3,1)}
+.l-c.sp{opacity:1;z-index:5;transform:scale(1.26) rotate(-1.5deg);box-shadow:0 1.5em 3em -1em rgba(0,0,0,.6)}
+.l-c.in{opacity:1;transform:none;box-shadow:0 0 0 rgba(0,0,0,0);transition:opacity .2s ease,transform .5s cubic-bezier(.3,.9,.3,1),box-shadow .5s ease}
+.l-c.dim{opacity:.26;transition:opacity .25s ease}
+.l-c.swept{opacity:0;transform:translateY(2.6em) rotate(var(--sw)) scale(.92);transition:opacity .4s ease-in var(--sd),transform .45s cubic-bezier(.5,0,.9,.4) var(--sd)}
+.l-end{min-height:2em}
+.l-fin{font-size:1.45em;font-weight:500;line-height:1.3;color:#f7f3e8}
+.l-w{opacity:0;transition:opacity .35s ease}.l-w.v{opacity:1}
+@container (max-width:700px){
+.l-q{font-size:10.5cqw;padding:0 6cqw}
+.l-cloud{left:4cqw;width:92cqw;top:4cqh;height:50cqh;--cx:0px;--cy:21cqh}
+.l-ask{left:var(--px);top:var(--pyy);font-size:3.5cqw}.l-ask.big{font-size:4cqw}
+.l-words{left:6cqw;right:6cqw;width:auto;top:auto;bottom:4.5cqh;transform:none}
+.l-h{font-size:8.8cqw;white-space:normal;text-wrap:balance;margin:0 0 .45em}
+.l-row{margin:0 0 .65em}.l-pain{font-size:4cqw}.l-ans{font-size:5.4cqw;margin-top:.04em}
+.l-r{left:6cqw;right:6cqw;width:auto;top:3.5cqh;transform:none;font-size:3.3cqw;gap:.7em}
+.l-pill{font-size:1.25em;padding:.45em .45em .45em 1.1em}
+.l-st{min-height:1.9em}
+.l-ai{font-size:1.3em;transform:scale(1.5)}
+.l-fin{font-size:1.03em;white-space:nowrap}
+.l-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.l-c.sp{transform:scale(1.16) rotate(-1.5deg)}
+.pc-t{font-size:.98em}
+}
+</style>
+</helmet>
+<div class="l-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+<p class="l-q {{q}}" aria-label="Looking for something?"><span>{{qa}}</span><span class="l-cr {{qk}}"></span><span class="l-rest">{{qb}}</span></p>
+
+<div class="l-cloud {{cl}}">
+<sc-for list="{{asks}}" as="a" hint-placeholder-count="7">
+<p class="l-ask {{a.c}}" style="--x: {{a.x}}; --y: {{a.y}}; --px: {{a.px}}; --pyy: {{a.py}}; --r: {{a.r}}">{{a.t}}</p>
+</sc-for>
+</div>
+
+<div class="l-words">
+<h2 class="l-h" aria-label="Find who's actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<p class="l-row"><span class="l-pain {{r.pc}}">{{r.pain}}</span><span class="l-ans {{r.ac}}">{{r.ans}}</span></p>
+</sc-for>
+</div>
+
+<div class="l-r {{out}}" ref="{{ st }}">
+
+<div class="l-slot">
+<div class="l-pill {{pill}}" style="--py: {{py}}">
+<span class="l-in" style="color: {{inCol}}">{{inText}}<span class="l-cr2 {{cr}}"></span></span>
+<span class="l-go {{hit}}" style="background: {{goBg}}"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="{{goFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+</div>
+<div class="l-pill b {{pillB}}" style="--py: {{py}}">
+<span class="l-in" style="color: #123b2b">{{inB}}<span class="l-cr2 {{crB}}"></span></span>
+<span class="l-go {{hitB}}" style="background: #123b2b"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#f7f3e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+</div>
+</div>
+
+<div class="l-st">
+<div><span class="l-ai {{r1}}">No problemo!</span><span class="l-think {{k1}}">Searching Forest<span class="l-dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
+<div><span class="l-ai {{r2}}">Arre pues.</span><span class="l-think {{k2}}">Searching again<span class="l-dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
+</div>
+
+<div class="l-grid">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="6">
+<div class="l-cell">
+<div class="pc l-c {{c.fc}}" style="--sw: {{c.sw}}; --sd: {{c.sd}}">
+<div class="pc-top" style="background: {{c.f.col}}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.f.d}}"></path></svg><span class="pc-cat">{{c.f.tag}}</span></div>
+<div class="pc-body">
+<div class="pc-t">{{c.f.t}}</div>
+<div class="pc-m">
+<div><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="#1e5e43" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><strong style="color: #123b2b">{{c.f.r}}</strong><span aria-hidden="true">·</span><span>{{c.f.n}}</span></div>
+</div>
+<div class="pc-p">{{c.f.p}}</div>
+</div>
+</div>
+<div class="pc l-c {{c.rc}}">
+<div class="pc-top" style="background: {{c.r.col}}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.r.d}}"></path></svg><span class="pc-cat">{{c.r.tag}}</span></div>
+<div class="pc-body">
+<div class="pc-t">{{c.r.t}}</div>
+<div class="pc-m">
+<div><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="#1e5e43" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><strong style="color: #123b2b">{{c.r.r}}</strong><span aria-hidden="true">·</span><span>{{c.r.n}}</span></div>
+</div>
+<div class="pc-p">{{c.r.p}}</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="l-end">
+<div class="l-fin"><sc-for list="{{x1}}" as="x"><span class="l-w {{x.v}}">{{x.t}}</span></sc-for></div>
+</div>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+componentDidMount() {
+var self = this;
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.vt = still ? 34 : 0; this.last = performance.now();
+// where an ask sits while it is typed: the middle of the stage
+function measure() {
+var st = self.stEl; if (!st) return;
+var slot = st.querySelector('.l-slot'); if (!slot) return;
+self.setState({ py: Math.round(st.clientHeight / 2 - (slot.offsetTop + slot.offsetHeight / 2)) });
+}
+setTimeout(measure, 60); setTimeout(measure, 700);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(measure, 30); });
+setTimeout(function () { self.setState({ T: self.vt }); }, 40);
+if (still) return;
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); }, 40);
+}
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+var self = this, s = this.state || {}, T = s.T === undefined ? 34 : s.T;
+if (!this.setSt) this.setSt = function (e) { if (e) self.stEl = e; };
+// the words arrive once and stay; after that only the right side loops: the asks, then the party
+var DEMO0 = 14.3, DLEN = 22.8, FIRST = DEMO0 + DLEN, CL = 2.4, LOOP = CL + DLEN;
+var looped = T >= FIRST, L = looped ? (T - FIRST) % LOOP : 0;
+var d = looped ? L - CL : T - DEMO0, ct = looped ? L : T;
+var ASKS = [
+{ t: 'A dog sitter this weekend', x: '3%', y: '5%', px: '2%', py: '3%', r: '-1.5deg' },
+{ t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '15%', r: '1.8deg' },
+{ t: 'Someone to fix my AC today', x: '11%', y: '27%', px: '8%', py: '28%', r: '1deg' },
+{ t: 'A photographer for Saturday', x: '44%', y: '40%', px: '38%', py: '41%', r: '-1.2deg' },
+{ t: 'A math tutor for my son', x: '2%', y: '53%', px: '1%', py: '54%', r: '-.8deg' },
+{ t: 'A used bike under $200', x: '48%', y: '65%', px: '44%', py: '67%', r: '1.4deg' },
+{ t: 'Plan a week in Japan for two', x: '13%', y: '79%', px: '6%', py: '81%', r: '-1deg', big: 1 }
+];
+// what the AI first comes back with: real offers, wrong taste
+var ONE = [
+{ tag: 'Catering', t: 'Chimichangas for 50', r: '9.4', n: '38 reviews', p: '$500', col: '#ef9a82', d: 'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4.5 3.5 4.5' },
+{ tag: 'Live music', t: 'DJ Latino Cha Cha', r: '9.2', n: '57 reviews', p: '$350', col: '#aacaf0', d: 'M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+{ tag: 'Party supplies', t: 'Sombreros, mustaches,\nyellow-tinted glasses', r: '9.4', n: '19 reviews', p: '$250', col: '#d3e49a', d: 'M2 15.6c1.6 2.1 5.5 3 10 3s8.4-.9 10-3c-1.7.6-3.6.9-5.6.9M2 15.6c1.7.6 3.6.9 5.6.9M7.6 16.5c0-5.1 1.9-10 4.4-10s4.4 4.9 4.4 10M8 13.6c2.6.6 5.4.6 8 0' },
+{ tag: 'Entertainment', t: 'Burro rides', r: '9.6', n: '27 reviews', p: '$500', col: '#f2d0a0', d: 'M9 9.2C7.8 6.4 7.8 3 8.8 2.4c1.4.4 2.1 3.4 1.9 6.4M15 9.2c1.2-2.8 1.2-6.2.2-6.8-1.4.4-2.1 3.4-1.9 6.4M8.6 9.6c-.9 1-1.2 2.5-1 4l.8 4.4c.3 1.8 1.8 3 3.6 3s3.3-1.2 3.6-3l.8-4.4c.2-1.5-.1-3-1-4-1-.9-2.1-1.3-3.4-1.3s-2.4.4-3.4 1.3zM9.6 17.4h4.8M10.6 19.1h.01M13.4 19.1h.01M10 12.8h.01M14 12.8h.01' },
+null, null
+];
+// and what it finds once you say what you meant
+var REAL = [
+{ tag: 'Catering', t: 'Tacos al pastor Don Pepe', r: '9.8', n: '128 reviews', p: '$550', col: '#ef9a82', d: 'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4.5 3.5 4.5' },
+{ tag: 'Drinks', t: 'Michelada bar', r: '9.6', n: '44 reviews', p: '$300', col: '#9fd5d1', d: 'M6 7h10v13H6zM16 10h2.3a1.7 1.7 0 0 1 1.7 1.7v3.6a1.7 1.7 0 0 1-1.7 1.7H16M6 11h10M8 4.5l1 2.5M11 3.5v3.5M14 4.5l-1 2.5' },
+{ tag: 'Live music', t: 'Mariachi Los Juanes\n(1 hour)', r: '9.8', n: '52 reviews', p: '$400', col: '#aacaf0', d: 'M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+{ tag: 'Event rentals', t: 'Tables and chairs for 50', r: '9.7', n: '87 reviews', p: '$350', col: '#cdbde9', d: 'M8 3v8M16 3v8M8 6.5h8M6 11h12v2.2H6zM7 13.2V21M17 13.2V21' },
+{ tag: 'Catering', t: 'Elotes El Güero', r: '9.7', n: '64 reviews', p: '$300', col: '#ef9a82', d: 'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4.5 3.5 4.5' },
+{ tag: 'Bakery', t: 'Homemade cake\n(safe for face shoving)', r: '9.9', n: '96 reviews', p: '$50', col: '#f4b6c8', d: 'M4 20h16M5.5 20v-6h13v6M7.5 14v-3h9v3M12 11V8.5M12 5.2c1 .9 1 2 0 3-1-1-1-2.1 0-3z' }
+];
+function typed(text, start, sp, t) { var tt = start, n = 0; for (var q = 0; q < text.length; q++) { tt += sp; if (q > 0 && /[,.?]/.test(text[q - 1])) tt += 0.14; if (t < tt) break; n = q + 1; } return n; }
+// the AI's last line arrives word by word, the way an answer streams in
+function words(text, start, per) { return text.split(' ').map(function (w, i, a) { return { t: w + (i < a.length - 1 ? ' ' : ''), v: d >= start + i * per ? 'v' : '' }; }); }
+var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T);
+var H = "Find who's actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T);
+var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'Everything in one place.']];
+// the party: typed big, sent, answered, interrupted, answered again
+var P1 = 'Plan me a Mexican party for 50', P2a = 'Bro?', P2b = ' A real Mexican party.';
+var placeholder = d < 1.0, n1 = typed(P1, 1.0, 0.05, d);
+var inText = placeholder ? 'Ask your AI anything' : P1.slice(0, n1);
+var n2a = typed(P2a, 8.25, 0.08, d), n2b = typed(P2b, 9.0, 0.05, d);
+function oneAt(i) { return 5.3 + i * 0.8; }
+function realAt(i) { return 12.9 + i * 0.62; }
+function askAt(i) { return looped ? 0.05 + i * 0.14 : 2.5 + i * 0.16; }
+var out = {
+st: this.setSt,
+q: looped || T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
+cl: (looped || T >= 4.6) ? 'side' : '',
+asks: ASKS.map(function (a, i) { return { t: a.t, x: a.x, y: a.y, px: a.px, py: a.py, r: a.r, c: (a.big ? 'big ' : '') + (ct >= askAt(i) ? 'v' : '') + (d >= i * 0.05 ? ' out' : '') }; }),
+ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.2 ? '' : (hn < H.length ? 'on' : 'on bl'),
+rows: ROWS.map(function (r, i) { var a = 7.0 + i * 2.4; return { pain: r[0], ans: r[1], pc: (T >= a ? 'in ' : '') + (T >= a + 1.0 ? 'struck' : ''), ac: T >= a + 1.3 ? 'v' : '' }; }),
+out: (d < 0.5 || d >= 22.0) ? 'out' : '', py: (s.py || 0) + 'px',
+pill: d < 0.6 ? '' : (d < 3.0 ? 'big' : (d < 11.3 ? 'top' : 'gone')),
+inText: inText, inCol: placeholder ? '#7d8f85' : '#123b2b', cr: d < 0.9 || d >= 2.8 ? '' : (n1 < P1.length ? 'on' : 'on bl'),
+hit: (d >= 2.8 && d < 3.05) ? 'hit' : '', goBg: !placeholder && n1 > 0 ? '#123b2b' : '#d9d4c6', goFg: !placeholder && n1 > 0 ? '#f7f3e8' : '#8a948d',
+pillB: d < 8.1 ? '' : (d < 10.6 ? 'slam' : 'top'), inB: P2a.slice(0, n2a) + P2b.slice(0, n2b), crB: d < 8.1 || d >= 10.4 ? '' : ((n2a < P2a.length || (d >= 9.0 && n2b < P2b.length)) ? 'on' : 'on bl'), hitB: (d >= 10.4 && d < 10.65) ? 'hit' : '',
+r1: d < 3.8 ? '' : (d < 4.5 ? 'big' : (d < 10.6 ? 'v' : 'v off')), k1: (d >= 4.9 && d < 8.1) ? 'v' : '',
+r2: d < 11.45 ? '' : (d < 12.15 ? 'big' : 'v'), k2: (d >= 12.55 && d < 16.3) ? 'v' : '',
+x1: words('6 people near you. $1,950. Want me to reach out?', 17.0, 0.11),
+cells: REAL.map(function (rl, i) {
+var f = ONE[i] || REAL[i], fa = oneAt(i), ra = realAt(i), last = i === 3;
+var fc = !ONE[i] || d < fa ? '' : (d >= 10.6 ? 'swept' : ((last || d < fa + 0.45 ? 'sp' : 'in') + (d >= 8.1 ? ' dim' : '')));
+var rc = d < ra ? '' : (d < ra + 0.36 ? 'sp' : 'in');
+return { f: f, r: rl, fc: fc, rc: rc, sw: i % 2 ? '6deg' : '-5deg', sd: (i * 0.05) + 's' };
+})
+};
+return out;
+}
+}
+</script>
+</body>
+</html>
