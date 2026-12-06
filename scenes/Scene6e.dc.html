@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 6: where we are, version 2</title>
+<title>Scene 6: where we are, version 3</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,7 +13,7 @@
 body{margin:0}
 /* it plays like scene 4: the note types and fills big in the center, glides aside, then the four repositories ripple in like scene 7's questions */
 .s6-wrap{position:absolute;inset:0}
-.s6-left{position:absolute;left:50%;top:50%;width:max-content;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(1.4);z-index:2;transition:left 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1)}
+.s6-left{position:absolute;left:50%;top:50%;width:37cqw;transform-origin:50% 50%;transform:translate(-50%,calc(-50% + var(--cy,0px))) scale(1.4);z-index:2;transition:left 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1)}
 .s6-left.aside{left:6.5cqw;transform:translate(0,-50%)}
 .s6-ln{display:block;width:max-content;transform:translateX(var(--o,0px));transition:transform 1s cubic-bezier(.65,0,.25,1)}
 .s6-left.aside .s6-ln{transform:none}
@@ -22,14 +22,18 @@ body{margin:0}
 .s6-cr{position:relative}.s6-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s6-cr.on::after{opacity:1}.s6-cr.bl::after{animation:s6-bl 1.06s step-end infinite}
 @keyframes s6-bl{50%{opacity:0}}
 /* each line lands the way scene 4's check marks do: a quick fade while it settles from a touch bigger */
-.s6-p{margin:0 0 1em;font-size:1.65cqw;line-height:1.45;font-weight:500;color:#e9e6d8;opacity:0;transform:translateY(.4em) scale(1.08);transform-origin:50% 50%;transition:opacity .45s ease,transform .55s cubic-bezier(.3,.9,.3,1)}
-.s6-p.v{opacity:1;transform:none}
+/* each line's bold phrase arrives first, the way scene 4's check marks do, stacked under the headline; as the note glides aside each one slides into its sentence, and the rest of the words fill in around it */
+.s6-p{margin:0 0 1em;font-size:1.65cqw;line-height:1.45;font-weight:500;color:transparent;text-wrap:pretty;transition:color .8s ease}
+.s6-left.full .s6-p{color:#e9e6d8}
+.s6-b{display:inline-block;font-weight:700;color:#f7f3e8;opacity:0;transform:translate(var(--bx,0px),var(--by,0px)) scale(1.08);transform-origin:50% 50%;transition:opacity .45s ease,transform .55s cubic-bezier(.3,.9,.3,1)}
+.s6-b.v{opacity:1;transform:translate(var(--bx,0px),var(--by,0px))}
+.s6-left.aside .s6-b{transform:none;transition:opacity .45s ease,transform 1s cubic-bezier(.65,0,.25,1)}
 .s6-p:last-child{margin-bottom:0}
 .s6-grid{position:absolute;left:48.5cqw;top:50%;transform:translateY(-50%);width:45cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
 .s6-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:.9cqw;box-sizing:border-box;padding:1.6cqw 1.7cqw 1.45cqw;border-radius:1.25cqw;background:#1a4a36;border:1px solid rgba(169,220,188,.13);color:#f7f3e8;text-decoration:none;opacity:0;transform:translateY(1.2cqw);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),translate .3s ease,background .3s ease,border-color .3s ease}
 .s6-card.v{opacity:1;transform:none}
 .s6-card.v:hover{background:#215a42;border-color:rgba(169,220,188,.32);translate:0 -3px}
-.s6-ic{grid-column:1;grid-row:1;align-self:center;width:2.45cqw;height:2.45cqw;border-radius:.65cqw;display:flex;align-items:center;justify-content:center;background:#3fad7c}
+.s6-ic{grid-column:1;grid-row:1;align-self:center;width:2.45cqw;height:2.45cqw;border-radius:.65cqw;display:flex;align-items:center;justify-content:center;background:#f7f3e8;color:#123b2b}
 .s6-ic svg{width:1.5cqw;height:1.5cqw}
 .s6-tx{display:contents}
 .s6-n{grid-column:2;grid-row:1;align-self:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;font-size:1.85cqw;line-height:1.1}
@@ -44,36 +48,39 @@ body{margin:0}
 .s6-left,.s6-left.aside{position:static;width:auto;transform:translateY(var(--dy,0px))}
 .s6-left.aside{transform:none}
 .s6-ln,.s6-left.aside .s6-ln{display:inline;transform:none}
-.s6-h{font-size:8.6cqw;margin-bottom:4.4cqw}
-.s6-p{font-size:4.4cqw;margin-bottom:.75em;transform-origin:0 50%;text-wrap:pretty}
+.s6-h{font-size:min(8.6cqw,4.19cqh);margin-bottom:4.4cqw}
+.s6-p{font-size:min(4.4cqw,2.15cqh);margin-bottom:.75em}
+.s6-b,.s6-b.v,.s6-left.aside .s6-b{display:inline;transform:none}
 .s6-grid{position:static;width:auto;transform:none;grid-template-columns:1fr;gap:2.4cqw}
 .s6-card{grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:3.4cqw;row-gap:.6cqw;padding:3.4cqw 3.8cqw;border-radius:3.6cqw;transform:translateY(3.5cqw)}
 .s6-ic{grid-row:1 / span 2;width:10.5cqw;height:10.5cqw;border-radius:2.6cqw}
 .s6-ic svg{width:6.2cqw;height:6.2cqw}
-.s6-n{font-size:4.9cqw;align-self:end}
-.s6-d{grid-column:2;grid-row:2;margin:0;font-size:3.35cqw;line-height:1.38}
-.s6-go{display:none}
+.s6-n{font-size:min(4.9cqw,2.39cqh);align-self:end}
+.s6-d{grid-column:2;grid-row:2;margin:0;padding-right:2cqw;font-size:min(3.35cqw,1.63cqh);line-height:1.38}
+.s6-card{position:relative}
+.s6-go{position:absolute;grid-area:auto;top:3.6cqw;right:4cqw;margin:0;font-size:3.6cqw;gap:1.2cqw}
+.s6-gw{display:none}
 }
 </style>
 </helmet>
 <div class="s6-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
 
 <div class="s6-wrap">
-<div class="s6-left {{aside}}" ref="{{ left }}">
+<div class="s6-left {{aside}} {{full}}" ref="{{ left }}">
 <h2 class="s6-h" aria-label="Where we are."><span class="s6-ln"><span>{{ha}}</span><span class="s6-cr {{hk}}"></span><span class="s6-rest">{{hb}}</span></span></h2>
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
-<p class="s6-p {{l.c}}"><span class="s6-ln">{{l.a}}</span> <span class="s6-ln">{{l.b}}</span></p>
+<p class="s6-p"><sc-for list="{{l.parts}}" as="w"><span class="{{w.k}}">{{w.t}}</span></sc-for></p>
 </sc-for>
 </div>
 
 <div class="s6-grid">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
 <a class="s6-card {{c.c}}" href="{{c.url}}" target="_blank" rel="noopener">
-<span class="s6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f7f3e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></span>
+<span class="s6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></span>
 <span class="s6-tx">
 <span class="s6-n">{{c.n}}</span>
 <span class="s6-d">{{c.t}}</span>
-<span class="s6-go"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z" fill="currentColor"></path></svg>GitHub<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+<span class="s6-go"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z" fill="currentColor"></path></svg><span class="s6-gw">GitHub</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
 </span>
 </a>
 </sc-for>
@@ -86,37 +93,43 @@ body{margin:0}
 class Component extends DCLogic {
 componentDidMount() {
 var self = this;
-// center each line under the next (scene 4's way), and on a phone, how far the note sits below the middle of the screen
+// center the headline over the column; on a laptop, stack the bold phrases under it (each one's way back to its sentence
+// is --bx and --by) and center that group on the screen (--cy); on a phone, how far the note sits below the middle (--dy)
 function place() {
 var el = self.leftEl; if (!el) return;
-var W = el.offsetWidth;
+var W = el.offsetWidth, wrap = el.parentNode, h = el.querySelector('.s6-h');
 el.querySelectorAll('.s6-ln').forEach(function (p) { p.style.setProperty('--o', ((W - p.offsetWidth) / 2) + 'px'); });
-var wrap = el.parentNode; if (wrap) el.style.setProperty('--dy', (wrap.offsetHeight / 2 - (el.offsetTop + el.offsetHeight / 2)) + 'px');
+if (wrap && wrap.offsetWidth <= 700) { el.style.setProperty('--dy', (wrap.offsetHeight / 2 - (el.offsetTop + el.offsetHeight / 2)) + 'px'); return; }
+var bs = el.querySelectorAll('.s6-b'); if (!h || !bs.length) return;
+var step = bs[0].offsetHeight * 1.3, y = h.offsetTop + h.offsetHeight + step * 0.35;
+bs.forEach(function (b, i) { b.style.setProperty('--bx', ((W - b.offsetWidth) / 2 - b.offsetLeft) + 'px'); b.style.setProperty('--by', (y + i * step - b.offsetTop) + 'px'); });
+el.style.setProperty('--cy', ((el.offsetHeight / 2 - (h.offsetTop + y + bs.length * step) / 2) * 1.4) + 'px');
 }
 function watch() {
 if (!self.leftEl) { self.leftT = setTimeout(watch, 60); return; }
 place();
-if (window.ResizeObserver) { self.ro = new ResizeObserver(place); self.ro.observe(self.leftEl); if (self.leftEl.parentNode) self.ro.observe(self.leftEl.parentNode); self.leftEl.querySelectorAll('.s6-ln').forEach(function (p) { self.ro.observe(p); }); }
+if (window.ResizeObserver) { self.ro = new ResizeObserver(place); self.ro.observe(self.leftEl); if (self.leftEl.parentNode) self.ro.observe(self.leftEl.parentNode); self.leftEl.querySelectorAll('.s6-ln, .s6-b').forEach(function (p) { self.ro.observe(p); }); }
 }
 watch();
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-this.vt = still ? 8 : 0; this.last = performance.now();
+this.vt = still ? 9 : 0; this.last = performance.now();
 setTimeout(function () { self.setState({ T: self.vt }); }, 40);
 if (still) return;
-this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 8) clearInterval(self.timer); }, 40);
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 9) clearInterval(self.timer); }, 40);
 }
 componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.leftT); if (this.ro) this.ro.disconnect(); }
 renderVals() {
-var self = this, s = this.state || {}, T = s.T === undefined ? 8 : s.T;
+var self = this, s = this.state || {}, T = s.T === undefined ? 9 : s.T;
 if (!this.setLeft) this.setLeft = function (e) { if (e) self.leftEl = e; };
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
 var H = 'Where we are.', hs = 0.3, hn = typed(H, hs, 0.05);
-// the headline types, the three lines land 0.8 s apart, the note glides aside, then the cards ripple in 0.09 s apart
-var LINE_AT = 1.6, ASIDE = 4.8, CARDS_AT = 5.5;
+// the headline types, the three bold phrases land 0.8 s apart, the note glides aside as they slide into their sentences,
+// the rest of the words fill in, then the cards ripple in 0.09 s apart
+var BOLD_AT = 1.5, ASIDE = 4.7, FULL = 5.15, CARDS_AT = 5.75;
 var LINES = [
-['This is a first version. We built what it takes', 'to work today, all of it open source.'],
-['It gets better with everyone who joins:', 'more people to find, more reviews to trust.'],
-['Forest is a non-profit with no marketing budget,', 'so the best way to help is to share it.']
+['', 'This is a first version', ', built to work today, all of it open source.'],
+['', 'It gets better with everyone who joins', ': more people to find, more reviews to trust.'],
+['Forest is a non-profit with no marketing budget. ', 'The best way to help is to share it.', '']
 ];
 var GH = 'https://github.com/foundationforest/';
 var CARDS = [
@@ -128,7 +141,8 @@ var CARDS = [
 return {
 left: this.setLeft, aside: T >= ASIDE ? 'aside' : '',
 ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.2 || T >= 3.5 ? '' : (hn < H.length ? 'on' : 'on bl'),
-lines: LINES.map(function (l, i) { return { a: l[0], b: l[1], c: T >= LINE_AT + i * 0.8 ? 'v' : '' }; }),
+lines: LINES.map(function (l, i) { var v = T >= BOLD_AT + i * 0.8 ? ' v' : ''; return { parts: [{ t: l[0], k: '' }, { t: l[1], k: 's6-b' + v }, { t: l[2], k: '' }] }; }),
+full: T >= FULL ? 'full' : '',
 cards: CARDS.map(function (c, i) { return { n: c.n, t: c.t, url: c.url, d: c.d, c: T >= CARDS_AT + i * 0.09 ? 'v' : '' }; })
 };
 }

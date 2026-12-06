@@ -1,8 +1,60 @@
-// The landing page: each scene starts the first time half of it is on screen, the first one at once.
-// The 3D files (three.js for scene 4, the film for scene 5) load only once their scene is a screen away.
+// The landing page around the boards.
+//
+// Each scene is drawn on a stage, like a slide: 390 wide on a tall screen (a phone, an upright tablet) and 1440 wide
+// on a wide one (a laptop, a tablet on its side). The stage's height follows the screen's shape within the range the
+// boards are made for, and the whole stage is scaled to fit. So a scene fills any common screen, and nothing in it
+// can ever slide into anything else.
+//
+// Each scene starts the first time half of it is on screen, the first one once the fonts are in. Turning the phone
+// keeps the same scene on screen. The 3D files load early, while the first scenes play, so no scene waits on them.
 (function () {
   'use strict';
 
+  var root = document.documentElement;
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene[data-board]'));
+  if (!scenes.length) return;
+
+  // ---------- the stage ----------
+  var TALL = { w: 390, min: 680, max: 860 };
+  var WIDE = { w: 1440, min: 760, max: 960 };
+  var scale = 1;
+
+  // A stage drawn bigger than its size would blur its pictures, so the boards are told the screen is that much sharper.
+  var desc = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || Object.getOwnPropertyDescriptor(Object.getPrototypeOf(window), 'devicePixelRatio');
+  var realDpr = function () { return (desc && desc.get ? desc.get.call(window) : 1) || 1; };
+  try {
+    Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return Math.min(3, realDpr() * Math.max(1, scale)); } });
+  } catch (e) { /* keep the real one */ }
+
+  function stage() {
+    var W = scenes[0].clientWidth, H = scenes[0].clientHeight;
+    if (!W || !H) return;
+    var s = H / W > 1.15 ? TALL : WIDE;
+    var h = Math.round(Math.min(s.max, Math.max(s.min, s.w * H / W)));
+    scale = Math.min(W / s.w, H / h);
+    root.style.setProperty('--sw', s.w);
+    root.style.setProperty('--sh', h);
+    root.style.setProperty('--sc', scale.toFixed(4));
+  }
+  stage();
+
+  // ---------- which scene is on screen, kept when the screen turns ----------
+  var current = 0, settling = 0;
+  function settle() {
+    settling = Date.now();
+    var go = function () { scenes[current].scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    requestAnimationFrame(go);
+    setTimeout(go, 250);
+    setTimeout(go, 600);
+  }
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    stage();
+    if (window.innerWidth !== lastW) { lastW = window.innerWidth; settle(); }
+  });
+  window.addEventListener('orientationchange', function () { stage(); settle(); });
+
+  // ---------- loading and starting the scenes ----------
   var loaded = {};
   function need(src) {
     if (!src || loaded[src]) return;
@@ -12,37 +64,39 @@
     s.async = true;
     document.body.appendChild(s);
   }
+  function needs(sec) { (sec.getAttribute('data-needs') || '').split(' ').forEach(need); }
 
-  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene[data-board]'));
   var started = {};
   function start(sec) {
     var id = sec.getAttribute('data-board');
     if (started[id]) return;
     started[id] = true;
-    (sec.getAttribute('data-needs') || '').split(' ').forEach(need);
+    needs(sec);
     window.DC.mount(id, sec.querySelector('.mount'));
   }
 
-  if (!('IntersectionObserver' in window)) { scenes.forEach(start); return; }
+  function go() {
+    start(scenes[0]);
+    // the heavy files for later scenes, once the first one is playing
+    setTimeout(function () { scenes.forEach(needs); }, 1500);
+    if (!('IntersectionObserver' in window)) { scenes.forEach(start); return; }
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = scenes.indexOf(e.target);
+        if (e.intersectionRatio >= 0.6 && Date.now() - settling > 900) current = i;
+        if (e.intersectionRatio >= 0.5) start(e.target);
+      });
+    }, { threshold: [0, 0.5, 0.6, 1] });
+    scenes.forEach(function (sec) { seen.observe(sec); });
+  }
 
-  var near = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      (e.target.getAttribute('data-needs') || '').split(' ').forEach(need);
-      near.unobserve(e.target);
-    });
-  }, { rootMargin: '100% 0px' });
-
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting && e.intersectionRatio >= 0.5) { start(e.target); seen.unobserve(e.target); }
-    });
-  }, { threshold: [0, 0.5, 1] });
-
-  scenes.forEach(function (sec, i) {
-    if (i === 0) start(sec);
-    else { near.observe(sec); seen.observe(sec); }
-  });
+  // Start once the fonts are in (at most a second and a half), so no scene is first drawn in a stand-in font.
+  var begun = false;
+  function begin() { if (!begun) { begun = true; go(); } }
+  if (document.fonts && document.fonts.ready) {
+    Promise.all([document.fonts.load('600 1em Fraunces'), document.fonts.load('500 1em Figtree')]).then(begin, begin);
+    setTimeout(begin, 1500);
+  } else begin();
 })();
 
 // The email box in the last scene: the board calls this with the address and shows what comes back.

@@ -7,13 +7,13 @@
 html { background: #123b2b; scroll-snap-type: y mandatory; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
-/* One scene per screen. On a very wide screen the scene keeps a 1.9 to 1 shape in the middle, on the same green. */
+/* One scene per screen. Each scene sits on a stage (assets/js/page.js sets its size and scale), centered on the same green. */
 .scene { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-.mount { position: relative; height: 100%; max-width: calc(100svh * 1.9); margin: 0 auto; }
+.mount { position: absolute; left: 50%; top: 50%; width: calc(var(--sw, 1440) * 1px); height: calc(var(--sh, 900) * 1px); transform: translate(-50%, -50%) scale(var(--sc, 1)); transform-origin: 50% 50%; transition: opacity 0.35s ease; }
 .scene-root { width: 100%; height: 100%; }
 
-/* A board's first frames are drawn hidden and without transitions (assets/js/dc.js). */
-.dc-boot { visibility: hidden; }
+/* A board's first frames are drawn unseen and without transitions (assets/js/dc.js), then it fades in. */
+.mount.dc-boot { opacity: 0; transition: none; }
 .dc-boot *, .dc-boot *::before, .dc-boot *::after { transition: none !important; }
 
 .noscript { max-width: 34em; margin: 30vh auto 0; padding: 0 1.5em; font-size: 1.1rem; line-height: 1.5; }
