@@ -30,19 +30,15 @@ body{margin:0}
 .f5-snd.mini span{max-width:0;opacity:0}
 .f5-snd .w{display:none}.f5-snd.on .w{display:inline}.f5-snd.on .x{display:none}
 /* On a phone the film keeps its wide picture across the screen. The question sits above it, typed the way the other scenes open, and the
-   film's own question is left out; the words come out under the picture, big enough to read. While it starts, a phone turns once where the
-   words will be: turned sideways, the screen is wide and the film fills it, as on a laptop. */
-.f5-q,.f5-words,.f5-turn{display:none}
+   film's own question is left out; the words come out under the picture, big enough to read. Turned sideways, the screen is wide and the film fills it, as on a laptop. */
+.f5-q,.f5-words{display:none}
 .f5-cr{position:relative}.f5-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.f5-cr.on::after{opacity:1}.f5-cr.bl::after{animation:f5-bl 1.06s step-end infinite}
 @keyframes f5-bl{50%{opacity:0}}
 .f5-rest{opacity:0}
-@keyframes f5-turn{0%{opacity:0;transform:rotate(0)}14%{opacity:.7;transform:rotate(0)}36%{transform:rotate(0)}64%{transform:rotate(-90deg)}84%{opacity:.7;transform:rotate(-90deg)}100%{opacity:0;transform:rotate(-90deg)}}
 @container (max-width:700px){
 .f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:24cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8}
 .f5-film{inset:auto;left:0;right:0;top:calc(24cqh + 20cqw);aspect-ratio:16/9}
 .f5-words{display:block;position:absolute;left:6cqw;right:6cqw;top:calc(24cqh + 82.5cqw);margin:0;text-align:center;font-weight:500;font-size:4.9cqw;line-height:1.35;text-wrap:balance;color:#f2efe4;opacity:0}
-.f5-turn{display:block;position:absolute;left:50%;top:calc(24cqh + 82cqw);width:10cqw;height:10cqw;margin-left:-5cqw;opacity:0}
-.f5-turn.go{animation:f5-turn 2.5s ease .5s 1 both}
 .f5-play{font-size:4.6cqw;top:calc(24cqh + 48.1cqw)}
 .f5-replay{font-size:4.2cqw;bottom:auto;top:calc(24cqh + 88cqw)}
 .f5-snd{font-size:3.3cqw;right:2.4cqw;bottom:auto;top:calc(24cqh + 76.25cqw - 2.4cqw);transform:translateY(-100%)}
@@ -53,7 +49,7 @@ body{margin:0}
 <p class="f5-q" aria-label="How can this work?"><span>{{qa}}</span><span class="f5-cr {{qk}}"></span><span class="f5-rest">{{qb}}</span></p>
 <div class="f5-film" ref="{{ film }}" onClick="{{ toggle }}" role="img" aria-label="Forest, a short film: how platforms work, how Forest opens them up, and who it needs next"></div>
 <p class="f5-words" ref="{{ words }}" aria-hidden="true"></p>
-<svg class="f5-turn {{turn}}" viewBox="0 0 24 24" fill="none" stroke="#f2efe4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+
 <button class="f5-snd {{snd}}" onClick="{{ sound }}" aria-label="{{sndLabel}}"><svg viewBox="0 0 24 24" fill="none" stroke="#f2efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="#f2efe4"></path><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"></path><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg><span>Turn on sound</span></button>
 <button class="f5-btn f5-play {{pl}}" onClick="{{ toggle }}"><svg viewBox="0 0 24 24" fill="#123b2b" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg><span>Play</span></button>
 <button class="f5-btn f5-replay {{rp}}" onClick="{{ replay }}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"></path></svg>Replay</button>
@@ -78,13 +74,13 @@ self.p.set({ caption: n ? self.wordsEl : null, labels: n ? 1.8 : 1, question: !n
 };
 self.fit();
 if (window.ResizeObserver) { self.ro = new ResizeObserver(function () { self.fit(); }); self.ro.observe(self.rootEl); }
-// the first time it plays: the question types above the picture and a phone turns once under it
+// the first time it plays: the question types above the picture
 self.go = function () {
 self.p.play();
 if (self.opened) return;
 self.opened = true;
 var n = 0, Q = 'How can this work?';
-self.setState({ turn: 'go', qk: 'on' });
+self.setState({ qk: 'on' });
 self.sndT = setTimeout(function () { self.setState({ mini: true }); }, 3000);          // the words on the sound button fold away after a while
 var step = function () { n++; self.setState({ qn: n }); if (n < Q.length) self.qT = setTimeout(step, 50); else { self.setState({ qk: 'on bl' }); self.qT = setTimeout(function () { self.setState({ qk: '' }); }, 1300); } };
 self.qT = setTimeout(step, 400);
@@ -132,7 +128,7 @@ self.setState({ end: false, paused: false });
 };
 }
 var Q = 'How can this work?', qn = Math.min(Q.length, s.qn || 0);
-return { sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', turn: s.turn || '', film: this.setFilm, root: this.setRoot, words: this.setWords, toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
+return { sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
 }
 }
 </script>

@@ -4,11 +4,16 @@
 @font-face { font-family: 'Figtree'; src: url(/fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 
-html { background: #123b2b; scroll-snap-type: y mandatory; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { height: 100%; background: #123b2b; -webkit-text-size-adjust: 100%; }
+body { height: 100%; margin: 0; overflow: hidden; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* The page scrolls inside a frame that is always exactly the visible screen. The page itself never scrolls, so a
+   phone's browser bars stay put and a scene is always one whole screen, with no next scene peeking in. */
+main { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: none; scrollbar-width: none; outline: none; }
+main::-webkit-scrollbar { display: none; }
 
 /* One scene per screen. Each scene sits on a stage (assets/js/page.js sets its size and scale), centered on the same green. */
-.scene { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.scene { position: relative; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
 .mount { position: absolute; left: 50%; top: 50%; width: calc(var(--sw, 1440) * 1px); height: calc(var(--sh, 900) * 1px); transform: translate(-50%, -50%) scale(var(--sc, 1)); transform-origin: 50% 50%; transition: opacity 0.35s ease; }
 .scene-root { width: 100%; height: 100%; }
 

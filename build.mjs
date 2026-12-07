@@ -274,7 +274,7 @@ const page = `<!doctype html>
 ${head('Forest', DESCRIPTION, '/', 'landing.css')}
 </head>
 <body class="landing">
-<main>
+<main tabindex="-1">
 ${boards.map((b) => `<section class="scene" id="${b.id}" data-board="${b.id}"${b.needs.length ? ` data-needs="${b.needs.join(' ')}"` : ''} aria-label="${attr(b.label)}">
 <div class="mount"></div>
 <template id="t-${b.id}">

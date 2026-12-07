@@ -76,6 +76,9 @@
   }
 
   function go() {
+    // the keys that scroll (arrows, space, page down) reach the frame the page scrolls in
+    var frame = scenes[0].parentNode;
+    if (frame && frame.focus && (!document.activeElement || document.activeElement === document.body)) { try { frame.focus({ preventScroll: true }); } catch (e) {} }
     start(scenes[0]);
     // the heavy files for later scenes, once the first one is playing
     setTimeout(function () { scenes.forEach(needs); }, 1500);
