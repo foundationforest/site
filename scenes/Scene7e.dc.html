@@ -46,8 +46,8 @@ body{margin:0}
 .s7-in:focus{border-color:#a9dcbc}
 .s7-btn{all:unset;cursor:pointer;font:700 1.0cqw 'Figtree',system-ui,sans-serif;color:#123b2b;background:#f7f3e8;border-radius:999px;padding:.78em 1.3em;white-space:nowrap;transition:translate .25s ease}
 .s7-btn:hover{translate:0 -1px}
-/* on a phone: a small "Keep me posted" over the email box, the arrow inside it sends */
-.s7-lab{display:none}
+/* on a phone the footer is one line: the email box says "Keep me posted" until you tap it, and the arrow inside it sends */
+.s7-ph{display:none}
 .s7-ba{display:none}
 @container (max-width:700px){
 .s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
@@ -59,19 +59,21 @@ body{margin:0}
 .s7-it.op .s7-q{color:#a9dcbc}
 .s7-root.open .s7-it{opacity:1}
 .s7-pop{display:none}
-.s7-foot{left:7cqw;right:7cqw;height:auto;bottom:4cqh;padding-top:4.2cqw;grid-template-columns:minmax(0,1fr);grid-template-areas:"lab" "sub" "links";row-gap:0}
-.s7-lab{display:block;grid-area:lab;margin:0 0 2cqw 1cqw;font-size:3.4cqw;font-weight:600;color:rgba(233,230,216,.78)}
-.s7-sub{grid-area:sub;justify-self:stretch;gap:2cqw;padding:1.3cqw 1.3cqw 1.3cqw 4.6cqw;border-radius:999px;background:rgba(247,243,232,.07);border:1px solid rgba(169,220,188,.22);transition:border-color .25s ease}
+.s7-foot{left:6cqw;right:6cqw;height:auto;bottom:4.5cqh;padding-top:4cqw;display:flex;align-items:center;gap:4.2cqw}
+.s7-links{flex-shrink:0}
+.s7-sub{flex:1;min-width:0;position:relative;gap:1.4cqw;padding:1.1cqw 1.1cqw 1.1cqw 3.8cqw;border-radius:999px;background:rgba(247,243,232,.07);border:1px solid rgba(169,220,188,.22);transition:border-color .25s ease}
 .s7-sub:focus-within{border-color:#a9dcbc}
-.s7-sub .s7-in{flex:1;min-width:0;width:auto;padding:0;border:0;background:none;border-radius:0;font-size:3.9cqw}
-.s7-btn{flex-shrink:0;width:10.5cqw;height:10.5cqw;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.s7-sub .s7-in{flex:1;min-width:0;width:auto;padding:0;border:0;background:none;border-radius:0;font-size:3.6cqw}
+.s7-sub .s7-in:not(:focus)::placeholder{color:transparent}
+.s7-ph{display:block;position:absolute;left:3.8cqw;top:50%;transform:translateY(-50%);font-size:3.6cqw;font-weight:600;color:rgba(233,230,216,.88);pointer-events:none;white-space:nowrap;transition:opacity .2s ease}
+.s7-in:focus ~ .s7-ph,.s7-in:not(:placeholder-shown) ~ .s7-ph{opacity:0}
+.s7-btn{flex-shrink:0;width:8.6cqw;height:8.6cqw;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .s7-bl{display:none}
-.s7-ba{display:block;width:5.2cqw;height:5.2cqw}
-.s7-links{grid-area:links;margin-top:4.6cqw}
+.s7-ba{display:block;width:4.4cqw;height:4.4cqw}
 .s7-in{flex:1;min-width:0;width:auto;font-size:3.7cqw}
 .s7-btn{font-size:3.7cqw}
 .s7-mark{height:5cqw;margin-right:1cqw}
-.s7-links{gap:5cqw;font-size:3.5cqw}
+.s7-links{gap:4.4cqw;font-size:3.5cqw}
 }
 </style>
 </helmet>
@@ -99,10 +101,10 @@ body{margin:0}
 <a href="/privacy">Privacy</a>
 <a href="/terms">Terms</a>
 </nav>
-<label class="s7-lab" for="s7-mail">{{labText}}</label>
 <form class="s7-sub" onSubmit="{{ sub }}">
 <input class="s7-in" id="s7-mail" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email, for updates">
 <button class="s7-btn" type="submit" aria-label="{{subLabel}}"><span class="s7-bl">{{subLabel}}</span><svg class="s7-ba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{arrow}}"></path></svg></button>
+<span class="s7-ph" aria-hidden="true">{{phText}}</span>
 </form>
 </footer>
 
@@ -150,7 +152,7 @@ var f = ev && ev.target, inp = f && f.querySelector && f.querySelector('input'),
 if (!mail || self.state.sub === 'sending') return;
 if (!window.ForestSubscribe) return self.setState({ sub: 'done' });
 self.setState({ sub: 'sending' });
-window.ForestSubscribe(mail).then(function (ok) { self.setState({ sub: ok ? 'done' : 'again' }); if (ok && inp) inp.value = ''; });
+window.ForestSubscribe(mail).then(function (ok) { self.setState({ sub: ok ? 'done' : 'again' }); if (ok && inp) { inp.value = ''; inp.blur(); } });
 };
 var o = open === null ? null : F[open];
 return {
@@ -161,7 +163,7 @@ if (open === i) c += ' op';
 return { q: f.q, a: f.a, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', close: this.onClose,
-foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, labText: s.sub === 'done' ? 'Thanks! You\'re on the list.' : s.sub === 'again' ? 'That didn\'t go through. Try again?' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M5 12h14M13 6l6 6-6 6', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M5 12h14M13 6l6 6-6 6', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
 }

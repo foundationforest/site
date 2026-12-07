@@ -16,18 +16,18 @@ body{margin:0}
    The three lines then fade in together, bold already in them, and the four cards ripple in after. */
 .s6-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw;padding:0 6.5cqw;box-sizing:border-box}
 .s6-left{width:34cqw;flex-shrink:0}
-.s6-h{margin:0 0 2.1cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;font-size:3.6cqw;width:max-content;position:relative;z-index:2;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--ts,1.5));transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.s6-h{margin:0 0 2.1cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;font-size:3.6cqw;width:max-content;position:relative;z-index:2;transform-origin:50% 50%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--ts,1.5));transition:transform 1.4s cubic-bezier(.5,0,.15,1)}
 .s6-h.set{transform:none}
 .s6-rest{opacity:0}
 .s6-cr{position:relative}.s6-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s6-cr.on::after{opacity:1}.s6-cr.bl::after{animation:s6-bl 1.06s step-end infinite}
 @keyframes s6-bl{50%{opacity:0}}
-.s6-p{margin:0 0 1em;font-size:1.65cqw;line-height:1.45;font-weight:500;color:#e9e6d8;text-wrap:pretty;opacity:0;transform:translateY(.5em);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.s6-p{margin:0 0 1em;font-size:1.65cqw;line-height:1.45;font-weight:500;color:#e9e6d8;text-wrap:pretty;opacity:0;transform:translateY(.7em);transition:opacity 1.6s ease,transform 1.8s cubic-bezier(.22,1,.36,1)}
 .s6-p:last-child{margin-bottom:0}
 .s6-p.v{opacity:1;transform:none}
 .s6-p b{font-weight:700;color:#f7f3e8}
 /* the cards: the icon on white, the name, what it is, and where it lives, with the arrow that says it opens */
 .s6-grid{width:44cqw;flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw}
-.s6-card{display:flex;flex-direction:column;box-sizing:border-box;padding:1.55cqw 1.6cqw 1.25cqw;border-radius:1.15cqw;background:#1a4a36;border:1px solid rgba(169,220,188,.13);color:#f7f3e8;text-decoration:none;opacity:0;transform:translateY(1.2cqw);transition:opacity .5s ease,transform .9s cubic-bezier(.3,.9,.3,1),translate .3s ease,background .3s ease,border-color .3s ease}
+.s6-card{display:flex;flex-direction:column;box-sizing:border-box;padding:1.55cqw 1.6cqw 1.25cqw;border-radius:1.15cqw;background:#1a4a36;border:1px solid rgba(169,220,188,.13);color:#f7f3e8;text-decoration:none;opacity:0;transform:translateY(2cqw);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.22,1,.36,1),translate .3s ease,background .3s ease,border-color .3s ease}
 .s6-card.v{opacity:1;transform:none}
 .s6-card.v:hover{background:#1f533d;border-color:rgba(169,220,188,.3);translate:0 -3px}
 .s6-top{display:flex;align-items:center;gap:.9cqw}
@@ -39,23 +39,25 @@ body{margin:0}
 .s6-foot{margin-top:auto;border-top:1px solid rgba(169,220,188,.12)}
 .s6-go .gh{width:1.15em;height:1.15em;flex-shrink:0}
 .s6-go .ar{width:1.1em;height:1.1em;margin-left:auto;color:#a9dcbc;transition:transform .3s ease}
+.s6-ghw{display:none}
 .s6-card.v:hover .s6-go{color:#e9e6d8}
 .s6-card.v:hover .s6-go .ar{transform:translate(2px,-2px)}
-/* phone: one column; the text shrinks with a short screen so it all fits */
+/* phone: one column of text, then the same cards as on a laptop, two by two; the text shrinks with a short screen */
 @container (max-width:700px){
-.s6-wrap{flex-direction:column;align-items:stretch;gap:5.5cqw;padding:0 7cqw}
+.s6-wrap{flex-direction:column;align-items:stretch;gap:min(6cqw,2.9cqh);padding:0 6cqw}
 .s6-left{width:auto}
 .s6-h{font-size:min(8.6cqw,4.19cqh);margin-bottom:min(4.2cqw,2cqh);--ts:1.25}
-.s6-p{font-size:min(4.3cqw,2.1cqh);margin-bottom:.7em}
-.s6-grid{width:auto;grid-template-columns:1fr;gap:min(2.4cqw,1.15cqh)}
-.s6-card{display:grid;grid-template-columns:auto 1fr;column-gap:3.4cqw;padding:min(3.4cqw,1.65cqh) 3.8cqw;border-radius:3.6cqw;transform:translateY(3.5cqw)}
-.s6-card .s6-top{display:contents}
-.s6-ic{grid-column:1;grid-row:1 / span 3;align-self:start;width:10cqw;height:10cqw;border-radius:2.6cqw}
-.s6-ic svg{width:5.8cqw;height:5.8cqw}
-.s6-n{grid-column:2;font-size:min(4.7cqw,2.29cqh)}
-.s6-d{grid-column:2;margin:.25em 0 0;font-size:min(3.35cqw,1.63cqh);line-height:1.38}
-.s6-foot{display:none}
-.s6-go{grid-column:2;margin-top:0;padding-top:min(1.6cqw,.8cqh);font-size:min(3.1cqw,1.5cqh)}
+.s6-p{font-size:min(4.2cqw,2.05cqh);margin-bottom:.7em}
+.s6-grid{width:auto;grid-template-columns:1fr 1fr;gap:min(2.6cqw,1.25cqh)}
+.s6-card{padding:min(3.6cqw,1.75cqh) 3.4cqw min(3cqw,1.45cqh);border-radius:3.6cqw;transform:translateY(5cqw)}
+.s6-top{gap:2.3cqw}
+.s6-ic{width:8.2cqw;height:8.2cqw;border-radius:2.2cqw}
+.s6-ic svg{width:4.7cqw;height:4.7cqw}
+.s6-n{font-size:min(4.5cqw,2.2cqh)}
+.s6-d{margin:.55em 0 .85em;font-size:min(3.05cqw,1.48cqh);line-height:1.38}
+.s6-go{padding-top:min(2.2cqw,1.05cqh);font-size:min(3cqw,1.45cqh)}
+.s6-path{display:none}
+.s6-ghw{display:inline}
 }
 </style>
 </helmet>
@@ -75,7 +77,7 @@ body{margin:0}
 <span class="s6-top"><span class="s6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></span><span class="s6-n">{{c.n}}</span></span>
 <span class="s6-d">{{c.t}}</span>
 <span class="s6-foot"></span>
-<span class="s6-go"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z" fill="currentColor"></path></svg><span>foundationforest/{{c.r}}</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+<span class="s6-go"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true"><path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z" fill="currentColor"></path></svg><span class="s6-path">foundationforest/{{c.r}}</span><span class="s6-ghw">GitHub</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
 </a>
 </sc-for>
 </div>
@@ -103,19 +105,19 @@ if (window.ResizeObserver) { self.ro = new ResizeObserver(place); self.ro.observ
 }
 watch();
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-this.vt = still ? 6 : 0; this.last = performance.now();
+this.vt = still ? 7 : 0; this.last = performance.now();
 setTimeout(function () { self.setState({ T: self.vt }); }, 40);
 if (still) return;
-this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 6) clearInterval(self.timer); }, 40);
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 7) clearInterval(self.timer); }, 40);
 }
 componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.watchT); if (this.ro) this.ro.disconnect(); }
 renderVals() {
-var self = this, s = this.state || {}, T = s.T === undefined ? 6 : s.T;
+var self = this, s = this.state || {}, T = s.T === undefined ? 7 : s.T;
 if (!this.setRoot) { this.setRoot = function (e) { if (e) self.rootEl = e; }; this.setHead = function (e) { if (e) self.headEl = e; }; }
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
-// the headline types big in the middle, glides into place, the lines fade in together, then the cards ripple in
+// the headline types big in the middle and glides gently into place; as it lands the lines fade in together, then the cards follow in a slow wave
 var H = 'Where we are.', hs = 0.3, hn = typed(H, hs, 0.05);
-var SETTLE = 1.7, TEXT = 2.45, CARDS_AT = 3.0;
+var SETTLE = 1.8, TEXT = 2.85, CARDS_AT = 3.5, WAVE = 0.2;
 var GH = 'https://github.com/foundationforest/';
 var CARDS = [
 { n: 'Standards', t: 'How a profile works, so it stays yours wherever you take it.', url: GH + 'standards', d: 'M9 8l-4 4 4 4M15 8l4 4-4 4M13.2 6l-2.4 12' },
@@ -128,7 +130,7 @@ root: this.setRoot, head: this.setHead,
 ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.2 || T >= SETTLE ? '' : (hn < H.length ? 'on' : 'on bl'),
 hset: T >= SETTLE ? 'set' : '',
 tc: T >= TEXT ? 'v' : '',
-cards: CARDS.map(function (c, i) { return { n: c.n, t: c.t, url: c.url, r: c.url.split('/').pop(), d: c.d, c: T >= CARDS_AT + i * 0.09 ? 'v' : '' }; })
+cards: CARDS.map(function (c, i) { return { n: c.n, t: c.t, url: c.url, r: c.url.split('/').pop(), d: c.d, c: T >= CARDS_AT + i * WAVE ? 'v' : '' }; })
 };
 }
 }
