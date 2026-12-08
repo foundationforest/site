@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 4</title>
+<title>Scene 7: questions, version 5</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@ body{margin:0}
 .s7-card{max-width:50cqw;transform:translateY(1.2em) scale(.98);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
 .s7-pop.on .s7-card{transform:none}
 .s7-pq{margin:0 0 1.2cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.08;font-size:3.3cqw}
-.s7-pa{margin:0;font-size:1.6cqw;line-height:1.5;font-weight:500;color:#e9e6d8}
+.s7-pa{margin:0;font-size:1.6cqw;line-height:1.5;font-weight:500;color:#e9e6d8;text-wrap:pretty}
 /* the footer: one quiet line. The mark and the two small links at left, the email signup at right */
 .s7-foot{position:absolute;left:6cqw;right:6cqw;bottom:0;height:11cqh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw;border-top:1px solid rgba(169,220,188,.14);opacity:0;transition:opacity 1s ease}
 .s7-foot.v{opacity:1}
@@ -53,7 +53,7 @@ body{margin:0}
 .s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
 .s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(169,220,188,.16)}
 .s7-it:first-child{border-top:0}
-.s7-it .s7-q{font-size:4.7cqw;padding:3.2cqw 0}
+.s7-it .s7-q{font-size:4.7cqw;padding:3.2cqw 0;text-wrap:pretty}
 .s7-ia{display:block;max-height:0;overflow:hidden;opacity:0;font-size:3.7cqw;line-height:1.5;font-weight:500;color:#e9e6d8;transition:max-height .5s ease,opacity .4s ease,padding .5s ease}
 .s7-it.op .s7-ia{max-height:60cqw;opacity:1;padding:0 0 3.6cqw}
 .s7-it.op .s7-q{color:#a9dcbc}
@@ -115,17 +115,17 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 faq() {
-// where each one sits on a laptop: three loose rows, the first at the top in the middle
+// where each one sits on a laptop: three loose rows, read left to right; the catch first, at the top in the middle
 return [
-{ q: 'What’s the catch?', a: 'There isn’t a hidden one. Forest is a non-profit: nobody owns shares or takes profits, and its finances are public. Starting is free, and a small fee on some optional services keeps it running.', x: '50cqw', y: '23cqh' },
-{ q: 'How does Forest pay for itself?', a: 'Starting is free. The ID check costs $5, once. Each post or message costs a tiny fraction of a cent, covered by the free credits you get for verifying. Small fees on some optional services pay for the rest.', x: '19cqw', y: '27cqh' },
-{ q: 'Who can see my data? Can Forest?', a: 'What you post is public, like any listing. Nothing public links your profiles to each other, and anything private stays locked with a key only you hold.', x: '81cqw', y: '28cqh' },
-{ q: 'What if Forest shuts down?', a: 'Everything is open source and your profiles are yours. Anyone can keep running the services, so your listings and reviews don’t disappear with us.', x: '24cqw', y: '48cqh' },
-{ q: 'Who’s on it yet?', a: 'Honestly, not many people yet. This is a first version. Every person who joins and every market someone adds makes it more useful.', x: '52cqw', y: '45cqh' },
-{ q: 'How is this different from a marketplace?', a: 'A marketplace owns your profile, your reviews and the rules. Here you own your profiles, the rules are open standards, and every service can be swapped for a better one.', x: '79cqw', y: '49cqh' },
-{ q: 'Do I have to use AI?', a: 'No. The app does everything on its own. Connecting your AI is optional, for when you’d rather just ask in your own words.', x: '18cqw', y: '68cqh' },
-{ q: 'Why do I need to get verified?', a: 'So everyone you meet is a real person, and nobody can fake a crowd of reviews. You do it once, in a few minutes.', x: '49cqw', y: '70cqh' },
-{ q: 'How do I build a service or add a category?', a: 'Start with the code on GitHub. Propose a new category as one small file in Markets, or run your own service and compete with ours.', x: '80cqw', y: '68cqh' }
+{ q: 'What’s the catch?', a: 'There isn’t one. The technology costs cents per person. Most of what platforms charge goes to acquiring users, big teams and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '23cqh' },
+{ q: 'Why hasn’t anyone done this before?', a: 'There have been some attempts, but they were too hard to use or too easy to scam. Now both can be solved.', x: '20cqw', y: '27cqh' },
+{ q: 'What information does Forest keep?', a: 'Only what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '80cqw', y: '28cqh' },
+{ q: 'Why a separate profile for each thing I do?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '20cqw', y: '49cqh' },
+{ q: 'Do I have to start from zero in every category?', a: 'Your trust carries across your profiles without linking them, but reviews in each category have to be earned there. To start strong, ask the people you already work with to review you.', x: '50cqw', y: '47cqh' },
+{ q: 'How do I build trust at the start?', a: 'Connect with people you know to build up your trust. Just make sure you’d vouch for them: if one turns out to be a scammer, it counts against you too.', x: '80cqw', y: '48cqh' },
+{ q: 'What if someone scams me?', a: 'Forest can’t get your money back. But you can report them: the report follows that person across all their profiles, and they can’t come back under a new name. That warns everyone else and pushes them to make it right.', x: '21cqw', y: '70cqh' },
+{ q: 'Who’s behind this?', a: 'A non-profit foundation. For now it’s one founder’s idea, and we hope more people join in and make it better.', x: '50cqw', y: '71cqh' },
+{ q: 'What comes next?', a: 'Things like more categories, payments that protect both sides, and a phone app with more features.', x: '80cqw', y: '69cqh' }
 ];
 }
 componentDidMount() {

@@ -32,7 +32,7 @@ body{margin:0}
 .l-r{position:absolute;left:50cqw;width:46cqw;top:50%;transform:translateY(-50%);font-size:1.21cqw;display:flex;flex-direction:column;gap:1.1em;transition:opacity .55s ease}.l-r.out{opacity:0}
 .l-slot{position:relative}
 /* which AI: a small label above the box's place, shown once the first ask has settled there; the second ask lands under it */
-.l-lab{position:absolute;left:1.9em;bottom:calc(100% + .55em);font-size:.8em;font-weight:600;letter-spacing:.01em;color:#a9dcbc;white-space:nowrap;opacity:0;transition:opacity .5s ease}
+.l-lab{position:absolute;left:1.9em;bottom:calc(100% + .55em);font-size:.8em;font-weight:600;letter-spacing:.01em;color:rgba(247,243,232,.72);white-space:nowrap;opacity:0;transition:opacity .5s ease}
 .l-lab.v{opacity:1}
 .l-pill{--py:0px;display:flex;align-items:center;gap:.8em;padding:.5em .5em .5em 1.3em;border-radius:999px;background:#f7f3e8;color:#123b2b;font-size:1.45em;box-shadow:0 1.1em 2.2em -1em rgba(0,0,0,.45);position:relative;z-index:6;opacity:0;transform:translateY(var(--py)) scale(1.04);transition:opacity .35s ease,transform .5s cubic-bezier(.3,.9,.3,1)}
 .l-pill.big{opacity:1;transform:translateY(var(--py)) scale(1.07)}
@@ -111,7 +111,7 @@ body{margin:0}
 <div class="l-r {{out}}" ref="{{ st }}">
 
 <div class="l-slot">
-<div class="l-lab {{lab}}">Your AI (ChatGPT, Claude, Gemini)</div>
+<div class="l-lab {{lab}}">Your AI (Claude, ChatGPT, Gemini)</div>
 <div class="l-pill {{pill}}" style="--py: {{py}}">
 <span class="l-in" style="color: {{inCol}}">{{inText}}<span class="l-cr2 {{cr}}"></span></span>
 <span class="l-go {{hit}}" style="background: {{goBg}}"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="{{goFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>

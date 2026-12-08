@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Scene 5: the film, version 1</title>
 <script src="./support.js"></script>
-<script src="/_blob/5b582570f017b8cad985b1e81e4bf512"></script>
+<script src="/_blob/b6058ae0ffeccabc3f1860dfec6ce8bb"></script>
 </head>
 <body>
 <x-dc>
@@ -62,7 +62,7 @@ var self = this;
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function boot() {
 if (!window.ForestFilm || !self.filmEl || !self.rootEl) { self.bootT = setTimeout(boot, 60); return; }
-self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/6af3d67f3ad1eaf62813ea2c4c9a2cc6', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
+self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/35a2c581082fcfa304a7cf918d48e80f', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
 // on a narrow screen the words go under the picture, the names in it are drawn a little bigger, and the question is the page's; turning a
 // phone sideways switches back to the wide way, and upright again switches to the narrow one
 self.narrow = null;
