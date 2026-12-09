@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 5: the film, version 1</title>
+<title>Scene 5: the film, version 4</title>
 <script src="./support.js"></script>
-<script src="/_blob/b6058ae0ffeccabc3f1860dfec6ce8bb"></script>
+<script src="/_blob/ed922a852883b1f48390f69c74cc184c"></script>
 </head>
 <body>
 <x-dc>
@@ -29,6 +29,15 @@ body{margin:0}
 .f5-snd.mini{gap:0}
 .f5-snd.mini span{max-width:0;opacity:0}
 .f5-snd .w{display:none}.f5-snd.on .w{display:inline}.f5-snd.on .x{display:none}
+/* before the film starts, the sound button waits in the middle of the picture, then glides to its corner, and the film starts as it lands */
+.f5-snd.mid{box-shadow:0 1.2em 2.4em -1em rgba(0,0,0,.55);background:rgba(10,38,28,.9)}
+/* the seek line: a thin line along the picture's bottom edge that fills as the film plays; press or drag it to move through the film */
+.f5-bar{position:absolute;left:0;right:0;bottom:0;height:2.6cqh;cursor:pointer;touch-action:none;opacity:0;transition:opacity .5s ease}
+.f5-bar.v{opacity:1}
+.f5-bar::before,.f5-bar i{content:"";position:absolute;left:0;bottom:0;height:3px;transition:height .2s ease}
+.f5-bar::before{right:0;background:rgba(242,239,228,.16)}
+.f5-bar i{width:0;background:rgba(242,239,228,.72)}
+.f5-bar:hover::before,.f5-bar:hover i,.f5-bar.drag::before,.f5-bar.drag i{height:6px}
 /* On a phone the film keeps its wide picture across the screen. The question sits above it, typed the way the other scenes open, and the
    film's own question is left out; the words come out under the picture, big enough to read. Turned sideways, the screen is wide and the film fills it, as on a laptop. */
 .f5-q,.f5-words{display:none}
@@ -36,12 +45,13 @@ body{margin:0}
 @keyframes f5-bl{50%{opacity:0}}
 .f5-rest{opacity:0}
 @container (max-width:700px){
-.f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:24cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8}
-.f5-film{inset:auto;left:0;right:0;top:calc(24cqh + 20cqw);aspect-ratio:16/9}
-.f5-words{display:block;position:absolute;left:6cqw;right:6cqw;top:calc(24cqh + 82.5cqw);margin:0;text-align:center;font-weight:500;font-size:4.9cqw;line-height:1.35;text-wrap:balance;color:#f2efe4;opacity:0}
-.f5-play{font-size:4.6cqw;top:calc(24cqh + 48.1cqw)}
-.f5-replay{font-size:4.2cqw;bottom:auto;top:calc(24cqh + 88cqw)}
-.f5-snd{font-size:3.3cqw;right:2.4cqw;bottom:auto;top:calc(24cqh + 76.25cqw - 2.4cqw);transform:translateY(-100%)}
+.f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:22cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8}
+.f5-film{inset:auto;left:0;right:0;top:calc(22cqh + 20cqw);aspect-ratio:4/3}
+.f5-words{display:block;position:absolute;left:6cqw;right:6cqw;top:calc(22cqh + 101.25cqw);margin:0;text-align:center;font-weight:500;font-size:4.9cqw;line-height:1.35;text-wrap:balance;color:#f2efe4;opacity:0}
+.f5-play{font-size:4.6cqw;top:calc(22cqh + 57.5cqw)}
+.f5-replay{font-size:4.2cqw;bottom:auto;top:calc(22cqh + 106.75cqw)}
+.f5-snd{font-size:3.3cqw;right:2.4cqw;bottom:calc(78cqh - 92.6cqw)}
+.f5-bar{bottom:auto;top:calc(22cqh + 95cqw - 6cqw);height:6cqw}
 }
 </style>
 </helmet>
@@ -50,7 +60,8 @@ body{margin:0}
 <div class="f5-film" ref="{{ film }}" onClick="{{ toggle }}" role="img" aria-label="Forest, a short film: how platforms work, how Forest opens them up, and who it needs next"></div>
 <p class="f5-words" ref="{{ words }}" aria-hidden="true"></p>
 
-<button class="f5-snd {{snd}}" onClick="{{ sound }}" aria-label="{{sndLabel}}"><svg viewBox="0 0 24 24" fill="none" stroke="#f2efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="#f2efe4"></path><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"></path><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg><span>Turn on sound</span></button>
+<div class="f5-bar {{bar}}" ref="{{ barRef }}" role="slider" aria-label="Move through the film" aria-valuemin="0" aria-valuemax="100"><i ref="{{ fillRef }}"></i></div>
+<button class="f5-snd {{snd}}" ref="{{ sndRef }}" onClick="{{ sound }}" aria-label="{{sndLabel}}"><svg viewBox="0 0 24 24" fill="none" stroke="#f2efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="#f2efe4"></path><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"></path><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"></path></svg><span>Turn on sound</span></button>
 <button class="f5-btn f5-play {{pl}}" onClick="{{ toggle }}"><svg viewBox="0 0 24 24" fill="#123b2b" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg><span>Play</span></button>
 <button class="f5-btn f5-replay {{rp}}" onClick="{{ replay }}"><svg viewBox="0 0 24 24" fill="none" stroke="#123b2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"></path></svg>Replay</button>
 </div>
@@ -61,8 +72,8 @@ componentDidMount() {
 var self = this;
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function boot() {
-if (!window.ForestFilm || !self.filmEl || !self.rootEl) { self.bootT = setTimeout(boot, 60); return; }
-self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/35a2c581082fcfa304a7cf918d48e80f', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
+if (!window.ForestFilm || !self.filmEl || !self.rootEl || !self.sndEl || !self.barEl) { self.bootT = setTimeout(boot, 60); return; }
+self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/55d57e2fae2cc6febdd91b91857da9fd', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
 // on a narrow screen the words go under the picture, the names in it are drawn a little bigger, and the question is the page's; turning a
 // phone sideways switches back to the wide way, and upright again switches to the narrow one
 self.narrow = null;
@@ -71,53 +82,145 @@ var n = self.rootEl.clientWidth < 700;
 if (n === self.narrow) return;
 self.narrow = n;
 self.p.set({ caption: n ? self.wordsEl : null, labels: n ? 1.8 : 1, question: !n });
+if (self.introing && !self.landing) self.center();
 };
 self.fit();
 if (window.ResizeObserver) { self.ro = new ResizeObserver(function () { self.fit(); }); self.ro.observe(self.rootEl); }
-// the first time it plays: the question types above the picture
-self.go = function () {
+// the seek line fills as the film plays
+var tick = function () {
+if (self.p && self.fillEl) {
+var f = Math.min(1, self.p.time / self.p.duration);
+self.fillEl.style.width = (f * 100).toFixed(2) + '%';
+self.barEl.setAttribute('aria-valuenow', Math.round(f * 100));
+}
+self.raf = requestAnimationFrame(tick);
+};
+tick();
+// press or drag the seek line to move through the film; it carries on playing if it was playing
+var to = function (e) {
+var r = self.barEl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+self.p.seek(f * self.p.duration);
+if (self.ended && f < 0.999) { self.ended = false; self.setState({ end: false }); }
+};
+self.onDown = function (e) {
+if (!self.started) return;
+e.preventDefault();
+self.drag = { was: self.p.playing };
+self.p.pause(); to(e);
+self.barEl.classList.add('drag');
+if (self.barEl.setPointerCapture) self.barEl.setPointerCapture(e.pointerId);
+};
+self.onMove = function (e) { if (self.drag) to(e); };
+self.onUp = function () {
+if (!self.drag) return;
+var was = self.drag.was; self.drag = null;
+self.barEl.classList.remove('drag');
+if (was && !self.ended) { self.userPaused = false; self.p.play(); self.setState({ paused: false }); }
+else self.setState({ paused: !self.ended });
+};
+self.barEl.addEventListener('pointerdown', self.onDown);
+self.barEl.addEventListener('pointermove', self.onMove);
+self.barEl.addEventListener('pointerup', self.onUp);
+self.barEl.addEventListener('pointercancel', self.onUp);
+// before it starts: the sound button sits in the middle of the picture, so people see they can turn the sound on
+self.center = function () {
+var b = self.sndEl, f = self.filmEl;
+b.style.transition = 'none';
+b.style.transform = '';
+var dx = f.offsetLeft + f.offsetWidth / 2 - (b.offsetLeft + b.offsetWidth / 2);
+var dy = f.offsetTop + f.offsetHeight / 2 - (b.offsetTop + b.offsetHeight / 2);
+b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (self.narrow ? 1.35 : 1.6) + ')';
+};
+self.intro = function () {
+self.opened = true; self.introing = true;
+self.setState({ mid: true });
+self.center();
+self.inT = setTimeout(self.land, 1800);
+};
+// then it glides to its corner as just the icon, and the film starts as it lands
+self.land = function () {
+clearTimeout(self.inT);
+if (!self.introing || self.landing) return;
+self.landing = true;
+var b = self.sndEl, from = b.style.transform, sp = b.querySelector('span');
+var w0 = sp ? sp.offsetWidth : 0, g0 = getComputedStyle(b).columnGap;
+// its words fold away as it starts to move, so only the icon arrives in the corner. Moved from script, so it glides even where
+// smooth changes made by style rules are switched off
+self.setState({ mini: true });
+b.style.transform = '';
+if (b.animate && from) {
+b.animate([{ transform: from }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.5,0,.2,1)' });
+b.animate([{ columnGap: g0 }, { columnGap: '0px' }], { duration: 450, easing: 'ease' });
+if (sp) sp.animate([{ maxWidth: w0 + 'px', opacity: 1 }, { maxWidth: '0px', opacity: 0 }], { duration: 450, easing: 'ease' });
+} else b.style.transition = 'transform .8s cubic-bezier(.5,0,.2,1),gap .45s ease';
+self.inT = setTimeout(function () {
+self.introing = false; self.landing = false;
+b.style.transition = '';
+self.setState({ mid: false });
+self.start();
+}, 850);
+};
+self.start = function () {
+if (!self.seen || self.userPaused || self.ended) return;
 self.p.play();
-if (self.opened) return;
-self.opened = true;
+self.setState({ paused: false });
+if (self.started) return;
+// the first time it plays: the question types above the picture, the seek line shows, the words on the sound button fold away after a while
+self.started = true;
 var n = 0, Q = 'How can this work?';
-self.setState({ qk: 'on' });
-self.sndT = setTimeout(function () { self.setState({ mini: true }); }, 3000);          // the words on the sound button fold away after a while
+self.setState({ qk: 'on', bar: true });
+self.sndT = setTimeout(function () { self.setState({ mini: true }); }, 3000);
 var step = function () { n++; self.setState({ qn: n }); if (n < Q.length) self.qT = setTimeout(step, 50); else { self.setState({ qk: 'on bl' }); self.qT = setTimeout(function () { self.setState({ qk: '' }); }, 1300); } };
 self.qT = setTimeout(step, 400);
 };
+self.go = function () {
+if (!self.opened) return self.intro();
+if (self.introing) return;
+self.start();
+};
 // with less motion asked for, it waits on its first picture until someone presses Play
-if (still) { self.userPaused = true; self.opened = true; self.setState({ paused: true, qn: 99 }); return; }
+if (still) { self.userPaused = true; self.opened = true; self.started = true; self.seen = true; self.setState({ paused: true, qn: 99, bar: true }); return; }
 // it plays when at least half of it is on screen, and waits when it is not
 if (window.IntersectionObserver) {
 self.io = new IntersectionObserver(function (es) {
-var e = es[es.length - 1], seen = e.isIntersecting && e.intersectionRatio >= 0.5;
-if (seen && !self.userPaused && !self.ended) self.go(); else if (!seen) self.p.pause();
+var e = es[es.length - 1];
+self.seen = e.isIntersecting && e.intersectionRatio >= 0.5;
+if (self.seen && !self.userPaused && !self.ended) self.go(); else if (!self.seen) self.p.pause();
 }, { threshold: [0, 0.5, 1] });
 self.io.observe(self.filmEl);
-} else self.go();
+} else { self.seen = true; self.go(); }
 }
 boot();
 }
-componentWillUnmount() { clearTimeout(this.bootT); clearTimeout(this.qT); clearTimeout(this.sndT); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); if (this.p) this.p.destroy(); }
+componentWillUnmount() {
+clearTimeout(this.bootT); clearTimeout(this.qT); clearTimeout(this.sndT); clearTimeout(this.inT); cancelAnimationFrame(this.raf);
+if (this.barEl && this.onDown) { this.barEl.removeEventListener('pointerdown', this.onDown); this.barEl.removeEventListener('pointermove', this.onMove); this.barEl.removeEventListener('pointerup', this.onUp); this.barEl.removeEventListener('pointercancel', this.onUp); }
+if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); if (this.p) this.p.destroy();
+}
 renderVals() {
 var self = this, s = this.state || {};
 if (!this.setFilm) {
 this.setFilm = function (e) { if (e) self.filmEl = e; };
 this.setRoot = function (e) { if (e) self.rootEl = e; };
 this.setWords = function (e) { if (e) self.wordsEl = e; };
-// a click on the film pauses it or carries on; at the end it starts again
+this.setSnd = function (e) { if (e) self.sndEl = e; };
+this.setBar = function (e) { if (e) self.barEl = e; };
+this.setFill = function (e) { if (e) self.fillEl = e; };
+// a click on the film pauses it or carries on; at the end it starts again; while the sound button waits in the middle, it starts now
 this.onToggle = function () {
 if (!self.p) return;
+if (self.introing) { self.userPaused = false; return self.land(); }
 if (self.ended) return self.onReplay();
-if (self.p.playing) { self.p.pause(); self.userPaused = true; } else { self.userPaused = false; self.go(); }
+if (self.p.playing) { self.p.pause(); self.userPaused = true; } else { self.userPaused = false; self.seen = true; self.go(); }
 self.setState({ paused: !self.p.playing });
 };
-// sound on or off: started from the click itself, so the browser lets it play
+// sound on or off: started from the click itself, so the browser lets it play; pressed in the middle, it glides to its corner and the film starts
 this.onSound = function (ev) {
 if (ev && ev.stopPropagation) ev.stopPropagation();
 if (!self.p) return;
 var on = self.p.sound(!self.p.sounding);
-self.setState({ snd: on, mini: true });
+self.setState({ snd: on, mini: !self.introing });
+if (self.introing) self.land();
 };
 this.onReplay = function (ev) {
 if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -128,7 +231,7 @@ self.setState({ end: false, paused: false });
 };
 }
 var Q = 'How can this work?', qn = Math.min(Q.length, s.qn || 0);
-return { sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
+return { sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mid ? 'mid ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, sndRef: this.setSnd, barRef: this.setBar, fillRef: this.setFill, bar: s.bar ? 'v' : '', toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
 }
 }
 </script>

@@ -7,6 +7,7 @@
 //
 // Each scene starts the first time half of it is on screen, the first one once the fonts are in. Turning the phone
 // keeps the same scene on screen. The 3D files load early, while the first scenes play, so no scene waits on them.
+// A reload comes back to the scene it left (remembered in this tab only); a new visit starts at the top.
 (function () {
   'use strict';
 
@@ -47,6 +48,13 @@
     setTimeout(go, 250);
     setTimeout(go, 600);
   }
+  var KEY = 'forest-scene';
+  function remember(i) { try { sessionStorage.setItem(KEY, String(i)); } catch (e) {} }
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var back = nav && nav.type === 'reload' ? parseInt(sessionStorage.getItem(KEY), 10) || 0 : 0;
+    if (back > 0 && back < scenes.length) { current = back; settle(); }
+  } catch (e) {}
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () {
     stage();
@@ -79,14 +87,14 @@
     // the keys that scroll (arrows, space, page down) reach the frame the page scrolls in
     var frame = scenes[0].parentNode;
     if (frame && frame.focus && (!document.activeElement || document.activeElement === document.body)) { try { frame.focus({ preventScroll: true }); } catch (e) {} }
-    start(scenes[0]);
+    start(scenes[current]);
     // the heavy files for later scenes, once the first one is playing
     setTimeout(function () { scenes.forEach(needs); }, 1500);
     if (!('IntersectionObserver' in window)) { scenes.forEach(start); return; }
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var i = scenes.indexOf(e.target);
-        if (e.intersectionRatio >= 0.6 && Date.now() - settling > 900) current = i;
+        if (e.intersectionRatio >= 0.6 && Date.now() - settling > 900 && current !== i) { current = i; remember(i); }
         if (e.intersectionRatio >= 0.5) start(e.target);
       });
     }, { threshold: [0, 0.5, 0.6, 1] });

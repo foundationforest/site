@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 5</title>
+<title>Scene 7: questions, version 11</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -23,16 +23,20 @@ body{margin:0}
 .s7-list{margin:0;padding:0;list-style:none}
 .s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:22cqw;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
 .s7-it.v{opacity:1;transform:translate(-50%,-50%)}
-.s7-it .s7-q{font-size:2cqw}
-.s7-it.intro{left:50%;top:45%;max-width:none;transform:translate(-50%,-50%) scale(2.6)}
+.s7-it .s7-q{font-size:2.1cqw}
+.s7-it.intro{left:50%;top:45%;max-width:none;white-space:nowrap;transform:translate(-50%,-50%) scale(2.476)}
 .s7-ia{display:none}
 .s7-root.open .s7-it{opacity:.1}
 .s7-pop{position:absolute;left:0;right:0;top:0;bottom:11cqh;background:rgba(18,59,43,.82);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s ease;cursor:pointer}
 .s7-pop.on{opacity:1;pointer-events:auto}
-.s7-card{max-width:50cqw;transform:translateY(1.2em) scale(.98);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.s7-card{max-width:none;transform:translateY(1.2em) scale(.98);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
 .s7-pop.on .s7-card{transform:none}
-.s7-pq{margin:0 0 1.2cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.08;font-size:3.3cqw}
-.s7-pa{margin:0;font-size:1.6cqw;line-height:1.5;font-weight:500;color:#e9e6d8;text-wrap:pretty}
+.s7-pq{margin:0 0 1.2cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.08;font-size:2.85cqw;white-space:nowrap}
+.s7-pa{max-width:50cqw;margin:0;font-size:1.6cqw;line-height:1.5;font-weight:500;color:#e9e6d8;text-wrap:pretty}
+/* a link or a copy action inside an answer, drawn like scene 6's share link */
+.s7-ln{all:unset;color:#f7f3e8;font-weight:700;text-decoration:underline;text-decoration-color:#a9dcbc;text-decoration-thickness:.1em;text-underline-offset:.22em;cursor:pointer;transition:color .25s ease}
+.s7-ln:hover{color:#a9dcbc}
+.s7-ln.n{display:none}
 /* the footer: one quiet line. The mark and the two small links at left, the email signup at right */
 .s7-foot{position:absolute;left:6cqw;right:6cqw;bottom:0;height:11cqh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw;border-top:1px solid rgba(169,220,188,.14);opacity:0;transition:opacity 1s ease}
 .s7-foot.v{opacity:1}
@@ -53,7 +57,7 @@ body{margin:0}
 .s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
 .s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(169,220,188,.16)}
 .s7-it:first-child{border-top:0}
-.s7-it .s7-q{font-size:4.7cqw;padding:3.2cqw 0;text-wrap:pretty}
+.s7-it .s7-q{font-size:4.15cqw;padding:3.4cqw 0;white-space:nowrap}
 .s7-ia{display:block;max-height:0;overflow:hidden;opacity:0;font-size:3.7cqw;line-height:1.5;font-weight:500;color:#e9e6d8;transition:max-height .5s ease,opacity .4s ease,padding .5s ease}
 .s7-it.op .s7-ia{max-height:60cqw;opacity:1;padding:0 0 3.6cqw}
 .s7-it.op .s7-q{color:#a9dcbc}
@@ -85,7 +89,7 @@ body{margin:0}
 <sc-for list="{{qs}}" as="q" hint-placeholder-count="9">
 <li class="s7-it {{q.c}}" style="--x: {{q.x}}; --y: {{q.y}}">
 <button class="s7-q" onClick="{{ q.open }}" aria-label="{{q.q}}"><span>{{q.ta}}</span><span class="s7-cr {{q.k}}"></span><span class="s7-rest">{{q.tb}}</span></button>
-<span class="s7-ia">{{q.a}}</span>
+<span class="s7-ia">{{q.a}}<a class="s7-ln {{q.lc}}" href="{{q.h}}" target="_blank" rel="noopener">{{q.l}}</a>{{q.b}}<button class="s7-ln {{q.cc}}" onClick="{{ q.copy }}">{{q.cp}}</button>{{q.e}}</span>
 </li>
 </sc-for>
 </ul>
@@ -93,7 +97,7 @@ body{margin:0}
 <div class="s7-pop {{popOn}}" onClick="{{ close }}" role="dialog" aria-label="{{popQ}}">
 <div class="s7-card">
 <p class="s7-pq">{{popQ}}</p>
-<p class="s7-pa">{{popA}}</p>
+<p class="s7-pa">{{popA}}<a class="s7-ln {{popLc}}" href="{{popH}}" target="_blank" rel="noopener">{{popL}}</a>{{popB}}<button class="s7-ln {{popCc}}" onClick="{{ copy }}">{{popCp}}</button>{{popE}}</p>
 </div>
 </div>
 
@@ -115,17 +119,18 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 faq() {
-// where each one sits on a laptop: three loose rows, read left to right; the catch first, at the top in the middle
+// where each one sits on a laptop: three rows, every question centered on its spot; the catch first, at the top in the middle
 return [
-{ q: 'What’s the catch?', a: 'There isn’t one. The technology costs cents per person. Most of what platforms charge goes to acquiring users, big teams and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '23cqh' },
-{ q: 'Why hasn’t anyone done this before?', a: 'There have been some attempts, but they were too hard to use or too easy to scam. Now both can be solved.', x: '20cqw', y: '27cqh' },
-{ q: 'What information does Forest keep?', a: 'Only what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '80cqw', y: '28cqh' },
-{ q: 'Why a separate profile for each thing I do?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '20cqw', y: '49cqh' },
-{ q: 'Do I have to start from zero in every category?', a: 'Your trust carries across your profiles without linking them, but reviews in each category have to be earned there. To start strong, ask the people you already work with to review you.', x: '50cqw', y: '47cqh' },
-{ q: 'How do I build trust at the start?', a: 'Connect with people you know to build up your trust. Just make sure you’d vouch for them: if one turns out to be a scammer, it counts against you too.', x: '80cqw', y: '48cqh' },
-{ q: 'What if someone scams me?', a: 'Forest can’t get your money back. But you can report them: the report follows that person across all their profiles, and they can’t come back under a new name. That warns everyone else and pushes them to make it right.', x: '21cqw', y: '70cqh' },
-{ q: 'Who’s behind this?', a: 'A non-profit foundation. For now it’s one founder’s idea, and we hope more people join in and make it better.', x: '50cqw', y: '71cqh' },
-{ q: 'What comes next?', a: 'Things like more categories, payments that protect both sides, and a phone app with more features.', x: '80cqw', y: '69cqh' }
+{ q: 'What’s the catch?', a: 'There isn’t one. The technology costs cents per person. Most of what platforms charge goes to acquiring users, big teams and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
+{ q: 'Why hasn’t anyone done this before?', a: 'Earlier attempts were hard to use, and anyone could make new accounts, so scammers were hard to stop. Now a one-time check keeps everyone accountable, and your AI makes it easy to use.', x: '19cqw', y: '25cqh' },
+{ q: 'Won’t Forest become the next platform?', a: 'It can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
+{ q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '19cqw', y: '48cqh' },
+{ q: 'Do I have to start from zero?', a: 'Only with reviews. Each profile starts with none, so ask people who know your work to review you there. Your trust carries across all your profiles, and you build it by connecting with people you trust.', x: '50cqw', y: '48cqh' },
+{ q: 'What if someone scams me?', a: 'Forest can’t get your money back. But you can report them: the report follows that person across all their profiles, and they can’t come back under a new name. That warns everyone else and pushes them to make it right.', x: '81cqw', y: '48cqh' },
+{ q: 'What information does Forest keep?', a: 'Only Forest’s verification service keeps what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '19cqw', y: '71cqh' },
+{ q: 'Who’s behind this?', a: 'A non-profit foundation with the goal of a more simple, fair and efficient economy. For now it’s one founder’s idea, with the hope that more people join in and make it better.', x: '50cqw', y: '71cqh' },
+// the last one carries a link and a copy action: a is the words before the link, b the words between, e the words after
+{ q: 'Where can I learn more?', a: 'Everything is documented on ', l: 'GitHub', h: 'https://github.com/foundationforest', b: '. Or ', cp: 'copy this', e: ' into your AI and ask it anything about Forest.', x: '81cqw', y: '71cqh' }
 ];
 }
 componentDidMount() {
@@ -139,7 +144,7 @@ if (still) return;
 // it plays once: the first question types big, settles at the top, and the rest come in quickly around it
 this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 5) clearInterval(self.timer); }, 40);
 }
-componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.subT); window.removeEventListener('keydown', this.onKey); }
+componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.subT); clearTimeout(this.cpT); window.removeEventListener('keydown', this.onKey); }
 renderVals() {
 var self = this, s = this.state || {}, T = s.T === undefined ? 5 : s.T, F = this.faq(), open = (s.open === undefined ? null : s.open);
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
@@ -156,15 +161,18 @@ if (!window.ForestSubscribe) return self.setState({ sub: 'done' });
 self.setState({ sub: 'sending' });
 window.ForestSubscribe(mail).then(function (ok) { if (ok && inp) { inp.value = ''; inp.blur(); } self.setState({ sub: ok ? 'done' : 'again' }); clearTimeout(self.subT); self.subT = setTimeout(function () { self.setState({ sub: '' }); }, ok ? 4500 : 3000); });
 };
+// "copy this": what it copies (a prompt, the main README, or both) is not decided yet, so for now it does nothing
+if (!this.onCopy) this.onCopy = function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+var cpWord = function (f) { return f.cp ? f.cp + (s.copied ? ' \u2713' : '') : ''; };
 var o = open === null ? null : F[open];
 return {
 open: open === null ? '' : 'open',
 qs: F.map(function (f, i) {
 var first = i === 0, c = first ? (T >= hs - 0.1 ? 'v' : '') + (T < SETTLE ? ' intro' : '') : (T >= SETTLE + 0.35 + (i - 1) * 0.09 ? 'v' : '');
 if (open === i) c += ' op';
-return { q: f.q, a: f.a, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
+return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
-popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', close: this.onClose,
+popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
 foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M5 12h14M13 6l6 6-6 6', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
