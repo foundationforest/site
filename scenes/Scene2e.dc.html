@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 2: you offer something, version 13</title>
+<title>Scene 2: you offer something, version 14</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -51,6 +51,11 @@ body{margin:0}
 .o-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
 .o-pain.in{opacity:1;transform:none}.o-pain.struck{background-size:100% .07em;color:#ad9a6c}
 .o-ans{display:block;margin-top:.12em;font-size:2.37cqw;font-weight:600;color:#8fd9af;letter-spacing:-.02em;opacity:0;transform:translateY(.3em);transition:opacity .55s ease,transform .55s cubic-bezier(.3,.9,.3,1)}.o-ans.v{opacity:1;transform:none}
+/* a way on: a small arrow at the bottom bobs once the slide has said its piece; tapping it goes to the next slide */
+.o-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease;z-index:30}
+.o-next.v{opacity:.7;pointer-events:auto}.o-next.v:hover{opacity:1}
+.o-next svg{width:100%;height:100%;animation:o-bob 2.4s ease-in-out infinite}
+@keyframes o-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
 .o-q{font-size:10.5cqw;padding:0 6cqw}
 .o-cloud{left:4cqw;width:92cqw;top:5cqh;height:42cqh;--cx:0px;--cy:24cqh;--dx:50%;--dy:30.7%}
@@ -60,6 +65,7 @@ body{margin:0}
 .o-words{left:6cqw;right:6cqw;width:auto;top:51cqh;transform:none}
 .o-h{font-size:8cqw;white-space:nowrap;margin:0 0 .5em}
 .o-row{margin:0 0 .8em}.o-pain{font-size:4cqw}.o-ans{font-size:5.4cqw;margin-top:.05em}
+.o-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
 }
 </style>
 </helmet>
@@ -87,6 +93,7 @@ body{margin:0}
 </sc-for>
 </div>
 
+<button class="o-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="o-words">
 <h2 class="o-h" aria-label="Get found for being good."><span>{{ha}}</span><span class="o-cr {{hk}}"></span><span class="o-rest">{{hb}}</span></h2>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
@@ -143,8 +150,9 @@ var ROWS = [['Building a website, posting everywhere', 'Post once.'], ['Buying a
 var A = 14.0, P = 2.4, REST = 1.4, CYC = n * P + REST;
 var cyc = T >= A, L = cyc ? (T - A) % CYC : -1;
 var k = cyc ? Math.floor(L / P) : -1, up = (cyc && k < n && L - k * P < P - 0.25) ? k : -1, run = cyc && L < n * P - 0.25;
+if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
 var out = {
-cloud: this.setCloud,
+cloud: this.setCloud, nx: T >= 13.6 ? 'v' : '', next: this.goNext,
 q: T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
 cl: T >= 4.6 ? 'side' : '',
 ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.4 ? '' : (hn < H.length ? 'on' : 'on bl'),

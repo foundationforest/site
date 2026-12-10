@@ -139,7 +139,7 @@ const BOARDS = [
 // A board that loads one not listed here stops the build: add the file to assets/ and a line here.
 const ASSETS = {
   e2561a943b292f1ed6fed82a8fd01903: '/js/three.min.js',
-  '1b1f3f9d1b1863cc221b785ea4f3d308': '/film/forest-film.js',
+  'dd822d0b736c5678e765a6935407ca0e': '/film/forest-film.js',
   '55d57e2fae2cc6febdd91b91857da9fd': '/film/landing-sound.mp4',
 };
 const blobs = (s, file) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (_, id) => {

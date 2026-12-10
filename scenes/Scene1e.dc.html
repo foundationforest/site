@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 1: the story, version 11</title>
+<title>Scene 1: the story, version 12</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -14,7 +14,7 @@ body{margin:0}
 .k-root{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 .k-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .k-list{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:41cqw}
-.k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.9cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.67cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
 .k-line.cur{opacity:1;transition:opacity .15s ease}.k-line.prev,.k-line.old{opacity:.32}
 .k-rest{opacity:0}
 .k-t.on{border-right:.06em solid currentColor;margin-right:-.06em}
@@ -27,16 +27,24 @@ body{margin:0}
 .k-line.two{max-width:11em}
 .k-line.k-pair{white-space:nowrap}
 .k-line.dim{opacity:.3;transition:opacity .9s ease}.k-line.lit{opacity:1;transition:opacity .9s ease}
+/* a way on: once the story is told, a small arrow at the bottom bobs; tapping it goes to the next slide */
+.k-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.k-next.v{opacity:.7;pointer-events:auto}.k-next.v:hover{opacity:1}
+.k-next svg{width:100%;height:100%;animation:k-bob 2.4s ease-in-out infinite}
+@keyframes k-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
 .k-list{left:6cqw;right:6cqw;top:6.6cqh;width:auto;transform:none}
-.k-line{font-size:5.5cqw;margin:.72em 0 0}
+.k-line{font-size:5.06cqw;margin:.72em 0 0}
 .k-line.two{max-width:none;white-space:nowrap}
+.k-br.k-lap{display:none}
+.k-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
 }
 </style>
 </helmet>
 <div class="k-root" onPointerDown="{{ pdown }}" onPointerUp="{{ pup }}" onPointerCancel="{{ pcancel }}" onPointerMove="{{ pmove }}" onPointerLeave="{{ pcancel }}" onContextMenu="{{ ctx }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
 
 <canvas class="k-cv" ref="{{ cv }}" aria-hidden="true"></canvas>
+<button class="k-next {{nx}}" onClick="{{ next }}" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="k-list {{all}}">
 <div class="k-track" ref="{{ tr }}">
@@ -44,7 +52,7 @@ body{margin:0}
 <p class="k-line k-pair {{c1}}" aria-label="but strangers couldn't find and trust each other."><span class="k-t {{k1p0}}">{{a1p0}}</span><span class="k-rest">{{b1p0}}</span><br class="k-br"><span class="k-t k-g {{k1p1}}">{{a1p1}}</span><span class="k-rest">{{b1p1}}</span><span class="k-t {{k1p2}}">{{a1p2}}</span><span class="k-rest">{{b1p2}}</span><span class="k-t k-g {{k1p3}}">{{a1p3}}</span><span class="k-rest">{{b1p3}}</span><span class="k-t {{k1p4}}">{{a1p4}}</span><span class="k-rest">{{b1p4}}</span></p>
 <p class="k-line {{c2}}" aria-label="So platforms solved it,"><span class="k-t {{k2}}">{{a2}}</span><span class="k-rest">{{b2}}</span></p>
 <p class="k-line {{c3}}" aria-label="locking us in along the way."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
-<p class="k-line {{c4}}" aria-label="Forest returns the web to its roots,"><span class="k-t {{k4}}">{{a4}}</span><span class="k-rest">{{b4}}</span></p>
+<p class="k-line k-pair {{c4}}" aria-label="Forest returns the web to its roots,"><span class="k-t {{k4p0}}">{{a4p0}}</span><span class="k-rest">{{b4p0}}</span><br class="k-br k-lap"><span class="k-t {{k4p1}}">{{a4p1}}</span><span class="k-rest">{{b4p1}}</span></p>
 <p class="k-line k-pair {{c5}}" aria-label="allowing strangers to find and trust each other directly."><span class="k-t {{k5p0}}">{{a5p0}}</span><span class="k-rest">{{b5p0}}</span><br class="k-br"><span class="k-t k-g {{k5p1}}">{{a5p1}}</span><span class="k-rest">{{b5p1}}</span><span class="k-t {{k5p2}}">{{a5p2}}</span><span class="k-rest">{{b5p2}}</span><span class="k-t k-g {{k5p3}}">{{a5p3}}</span><span class="k-rest">{{b5p3}}</span><span class="k-t {{k5p4}}">{{a5p4}}</span><span class="k-rest">{{b5p4}}</span></p>
 </div>
 </div>
@@ -137,7 +145,7 @@ if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.heigh
 var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
 var phone = w < 700, lo = 1;
 // on a phone every line types into its final place, and the globe sits where it will stay, so nothing moves when the loop begins
-var cx = phone ? w * 0.5 : w * 0.715, cy = phone ? mix(h * 0.64, h * 0.705, lo) : h * 0.5, R = phone ? mix(Math.min(w * 0.36, h * 0.2), Math.min(w * 0.35, h * 0.18), lo) : Math.min(w * 0.2, h * 0.31);
+var cx = phone ? w * 0.5 : w * 0.715, cy = phone ? mix(h * 0.64, h * (h / w > 1.9 ? 0.68 : 0.705), lo) : h * 0.5, R = phone ? mix(Math.min(w * 0.36, h * 0.2), Math.min(w * 0.35, h * 0.18), lo) : Math.min(w * 0.2, h * 0.31);
 var GA = sm(pm.A);
 if (GA < 0.004) return;
 var t = (now - t0) / 1000, ang = still ? 0.6 : t * 0.15, ca = Math.cos(ang), sa = Math.sin(ang), tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
@@ -202,8 +210,9 @@ if (!this.setTr) this.setTr = function (e) { if (e) self.trEl = e; };
 function typed(text, start, sp) { var t = start, n = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (el < t) break; n = q + 1; } return n; }
 function tdur(text, sp) { var t = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; } return t; }
 var LINES = ['The web was meant to be open,', "but strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
-var SEG = { 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
-var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '' };
+var SEG = { 4: ['Forest returns ', 'the web to its roots,'], 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
+if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
+var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '', nx: (lp || (s === 5 && el > 2.6)) ? 'v' : '', next: this.goNext };
 for (var i = 0; i < 6; i++) {
 var tx = LINES[i], n = 0, c = '', k = '';
 // once told, all six lines stay; the one the globe is showing lights up
@@ -212,7 +221,7 @@ if (lp) { n = tx.length; c = i === s ? 'lit' : 'dim'; }
 else if (i < s) { n = tx.length; c = i === s - 1 ? 'prev' : 'old'; }
 else if (i === s) { var sp = Math.min(0.034, 1.7 / tx.length), st0 = 0.3, end = st0 + tdur(tx, sp); n = typed(tx, st0, sp); c = 'cur'; k = (pz || el > end + 0.05) ? 'on bl' : 'on'; }
 out['a' + i] = tx.slice(0, n); out['b' + i] = tx.slice(n); out['c' + i] = c + ((i === 2 || i === 3) ? ' gold' : '') + (i === 0 || i === 4 ? ' two' : ''); out['k' + i] = k;
-// lines 2 and 6 are typed in pieces, so "find" and "trust" can carry their own color; the caret rides on the piece being typed
+// lines 2, 5 and 6 are typed in pieces (5 only to break after "Forest returns" on a laptop), so "find" and "trust" can carry their own color; the caret rides on the piece being typed
 var parts = SEG[i];
 if (parts) { var off = 0, last = 0, j; for (j = 0; j < parts.length; j++) { if (n > off) last = j; off += parts[j].length; }
 for (j = 0, off = 0; j < parts.length; j++) { var m = Math.max(0, Math.min(parts[j].length, n - off)); out['a' + i + 'p' + j] = parts[j].slice(0, m); out['b' + i + 'p' + j] = parts[j].slice(m); out['k' + i + 'p' + j] = j === last ? k : ''; off += parts[j].length; } }

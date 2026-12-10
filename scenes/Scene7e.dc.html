@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 13</title>
+<title>Scene 7: questions, version 19</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@ body{margin:0}
 .s7-ln:hover{color:#8fd9af}
 .s7-ln.n{display:none}
 /* the footer: one quiet line. The mark and the two small links at left, the email signup at right */
-.s7-foot{position:absolute;left:6cqw;right:6cqw;bottom:0;height:11cqh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw;border-top:1px solid rgba(143,217,175,.14);opacity:0;transition:opacity 1s ease}
+.s7-foot{position:absolute;left:6cqw;right:6cqw;bottom:0;height:11cqh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:3cqw;border-top:1px solid rgba(143,217,175,.14);opacity:0;transition:opacity 1s ease}
 .s7-foot.v{opacity:1}
 .s7-mark{height:1.45cqw;width:auto;color:#f7f3e8;flex-shrink:0;margin-right:.4cqw}
 .s7-links{display:flex;align-items:center;gap:2.2cqw;font-size:1.05cqw;font-weight:500}
@@ -50,6 +50,11 @@ body{margin:0}
 .s7-in:focus{border-color:#8fd9af}
 .s7-btn{all:unset;cursor:pointer;font:700 1.0cqw 'Figtree',system-ui,sans-serif;color:#123b2b;background:#f7f3e8;border-radius:999px;padding:.78em 1.3em;white-space:nowrap;transition:translate .25s ease}
 .s7-btn:hover{translate:0 -1px}
+/* the way in again, always there with the footer: slide 4's mint "Get started", in the footer's middle */
+.s7-gs{justify-self:center;display:inline-block;text-decoration:none;padding:.8em 1.7em;border-radius:999px;background:#8fd9af;color:#123b2b;font-weight:700;font-size:1.1cqw;white-space:nowrap;transition:transform .25s ease}
+.s7-gs:hover{transform:translateY(-2px)}
+.s7-gsp{display:none;text-decoration:none;border-radius:999px;background:#8fd9af;color:#123b2b;font-weight:700;white-space:nowrap;opacity:0;transition:opacity 1s ease}
+.s7-gsp.v{opacity:1}
 /* on a phone the footer is one line: the email box says "Keep me posted" until you tap it, and the arrow inside it sends */
 .s7-ph{display:none}
 .s7-ba{display:none}
@@ -63,24 +68,36 @@ body{margin:0}
 .s7-it.op .s7-q{color:#8fd9af}
 .s7-root.open .s7-it{opacity:1}
 .s7-pop{display:none}
-.s7-foot{left:6cqw;right:6cqw;height:auto;bottom:4.5cqh;padding-top:4.4cqw;display:flex;align-items:center;gap:4.6cqw}
+.s7-gs{display:none}
+.s7-gsp{display:inline-block;position:absolute;left:7cqw;top:calc(7cqh + 145.5cqw);font-size:4cqw;padding:.8em 1.9em}
+.s7-foot{left:6cqw;right:6cqw;height:auto;bottom:2cqh;padding-top:4.4cqw;display:flex;align-items:center;gap:4.6cqw}
 .s7-links{flex-shrink:0;gap:4.2cqw;font-size:3.45cqw}
 .s7-links a{color:rgba(233,230,216,.6)}
 .s7-mark{height:4.7cqw;margin-right:0}
 /* the email box: a thin outlined pill. It reads "Keep me posted" until you tap it, then asks for your email; the small
-   round arrow inside sends it, and it says thanks. Its text is 16px so an iPhone never zooms the page when you tap it */
-.s7-sub{flex:1;min-width:0;position:relative;height:8.6cqw;box-sizing:border-box;gap:1.4cqw;padding:0 1.1cqw 0 3.8cqw;border-radius:999px;background:none;border:1px solid rgba(143,217,175,.28);transition:border-color .25s ease}
+   round button inside sends it, and it says thanks. Its text is 16px scaled down, so an iPhone never zooms the page when you tap it */
+.s7-sub{flex:0 1 auto;width:37cqw;margin-left:auto;min-width:0;position:relative;height:8cqw;box-sizing:border-box;gap:0;padding:0 1cqw 0 3.4cqw;border-radius:999px;background:none;border:1px solid rgba(143,217,175,.28);transition:border-color .25s ease,width .45s cubic-bezier(.4,0,.2,1)}
+.s7-sub:focus-within,.s7-sub:has(.s7-in:not(:placeholder-shown)){width:100%}
+.s7-sub{cursor:text}
 .s7-sub:focus-within{border-color:rgba(143,217,175,.7)}
-.s7-sub .s7-in{flex:1;min-width:0;width:auto;height:100%;padding:0;border:0;background:none;border-radius:0;-webkit-appearance:none;appearance:none;font-size:4.1cqw;font-weight:500;transition:opacity .2s ease}
+.s7-sub .s7-in{position:absolute;left:0;top:calc(50% - 50% / .79);width:calc((100% - 7.6cqw) / .79);min-width:0;height:calc(100% / .79);box-sizing:border-box;padding:0 0 0 calc(3.4cqw / .79);border:0;background:none;border-radius:0;-webkit-appearance:none;appearance:none;font-size:max(16px,4.1cqw);font-weight:500;transform:scale(.79);transform-origin:0 50%;transition:opacity .2s ease}
 .s7-sub .s7-in::placeholder{color:rgba(233,230,216,.5)}
 .s7-sub .s7-in:not(:focus)::placeholder{color:transparent}
-.s7-ph{display:block;position:absolute;left:3.8cqw;top:50%;transform:translateY(-50%);font-size:3.45cqw;font-weight:500;color:#f7f3e8;pointer-events:none;white-space:nowrap;transition:opacity .2s ease}
+.s7-ph{display:block;position:absolute;left:3.4cqw;top:50%;transform:translateY(-50%);font-size:calc(max(16px, 4.1cqw) * .79);font-weight:500;color:rgba(233,230,216,.5);pointer-events:none;white-space:nowrap;transition:opacity .2s ease}
 .s7-in:focus ~ .s7-ph,.s7-in:not(:placeholder-shown) ~ .s7-ph{opacity:0}
 .s7-sub.done .s7-in{opacity:0}
 .s7-sub.done .s7-ph{opacity:1;color:#8fd9af}
-.s7-btn{flex-shrink:0;width:6.4cqw;height:6.4cqw;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.s7-btn{flex-shrink:0;margin-left:auto;width:5.8cqw;height:5.8cqw;padding:0;border-radius:50%;display:grid;place-items:center}
 .s7-bl{display:none}
-.s7-ba{display:block;width:3.4cqw;height:3.4cqw;stroke-width:2}
+.s7-ba{display:block;grid-area:1/1;width:3.1cqw;height:3.1cqw;stroke-width:2;transition:opacity .2s ease,transform .25s ease}
+.s7-go{opacity:0;transform:translateX(-.25em)}
+.s7-sub:not(.done):focus-within .s7-env,.s7-sub:has(.s7-in:not(:placeholder-shown)) .s7-env{opacity:0}
+.s7-sub:not(.done):focus-within .s7-go,.s7-sub:has(.s7-in:not(:placeholder-shown)) .s7-go{opacity:1;transform:none}
+}
+@container (max-width:700px) and (min-aspect-ratio: 1/1.9){
+.s7-list{top:4cqh}
+.s7-it .s7-q{padding:2.7cqw 0}
+.s7-gsp{top:calc(4cqh + 132.7cqw)}
 }
 </style>
 </helmet>
@@ -94,6 +111,7 @@ body{margin:0}
 </li>
 </sc-for>
 </ul>
+<a class="s7-gsp {{foot}}" href="https://app.forest.foundation" target="_blank" rel="noopener">Get started</a>
 
 <div class="s7-pop {{popOn}}" onClick="{{ close }}" role="dialog" aria-label="{{popQ}}">
 <div class="s7-card">
@@ -108,9 +126,10 @@ body{margin:0}
 <a href="/privacy">Privacy</a>
 <a href="/terms">Terms</a>
 </nav>
-<form class="s7-sub {{subC}}" onSubmit="{{ sub }}">
-<input class="s7-in" id="s7-mail" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email, for updates">
-<button class="s7-btn" type="submit" aria-label="{{subLabel}}"><span class="s7-bl">{{subLabel}}</span><svg class="s7-ba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{arrow}}"></path></svg></button>
+<a class="s7-gs" href="https://app.forest.foundation" target="_blank" rel="noopener">Get started</a>
+<form class="s7-sub {{subC}}" onSubmit="{{ sub }}" onClick="{{ pillTap }}">
+<input class="s7-in" id="s7-mail" onFocus="{{ inF }}" onBlur="{{ inB }}" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email, for updates">
+<button class="s7-btn" type="submit" onClick="{{ tap }}" aria-label="{{subLabel}}"><span class="s7-bl">{{subLabel}}</span><svg class="s7-ba s7-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{arrow}}"></path></svg><svg class="s7-ba s7-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 <span class="s7-ph" aria-hidden="true">{{phText}}</span>
 </form>
 </footer>
@@ -122,11 +141,11 @@ class Component extends DCLogic {
 faq() {
 // where each one sits on a laptop: three rows, every question centered on its spot; the catch first, at the top in the middle
 return [
-{ q: 'What’s the catch?', a: 'There isn’t one. The technology to run this costs cents per person. Most of what platforms charge today goes to acquiring users, big teams, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
-{ q: 'Why hasn’t anyone done this before?', a: 'Earlier attempts were hard to use, and scammers were hard to stop. Now a one-time check keeps everyone accountable, and your AI makes it easy to use.', x: '19cqw', y: '25cqh' },
-{ q: 'Won’t Forest become the next platform?', a: 'It can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
-{ q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '19cqw', y: '48cqh' },
-{ q: 'Do I have to start from zero?', a: 'Your trust grows as you connect with trustworthy people, and it carries across all your profiles. But reviews start fresh in each one, so ask people who know your work to review you there.', x: '50cqw', y: '48cqh' },
+{ q: 'What’s the catch?', a: 'There isn’t one. The technology to run this costs cents per person. Platforms charge far more to pay for acquiring users, big teams, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
+{ q: 'Has anyone done this before?', a: 'Earlier attempts failed because they were too hard to use, and scammers were hard to stop. Now a one-time check keeps everyone accountable, and your AI makes it easy to use.', x: '19cqw', y: '25cqh' },
+{ q: 'Won’t Forest become the next platform?', a: 'No, it can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
+{ q: 'Do I have to start from zero?', a: 'Your trust grows as you connect with trustworthy people, and it carries across all your profiles. But reviews start fresh in each one, so ask people who know your work to review you there.', x: '19cqw', y: '48cqh' },
+{ q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '50cqw', y: '48cqh' },
 { q: 'What if someone scams me?', a: 'Forest can’t get your money back, but you can report them. Reports follow that person across all their profiles, warning everyone else and pushing them to make it right. Later, guarantee or insurance services could step in to cover this.', x: '81cqw', y: '48cqh' },
 { q: 'What information does Forest keep?', a: 'Only Forest’s verification service keeps what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '19cqw', y: '71cqh' },
 { q: 'Who’s behind this?', a: 'A non-profit foundation with the goal of a more simple, fair and efficient economy. For now it’s one founder, with the hope that more people join in and make it better.', x: '50cqw', y: '71cqh' },
@@ -154,6 +173,12 @@ var H = F[0].q, hs = 0.3, hn = typed(H, hs, 0.05), SETTLE = 1.9;
 function toggle(i) { return function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); self.setState({ open: open === i ? null : i }); }; }
 if (!this.onClose) this.onClose = function () { self.setState({ open: null }); };
 // the email box: the site hands the address to its email list (window.ForestSubscribe); with nowhere to send it, it just says thanks
+// on a phone the first tap anywhere on the pill, its round button too, only opens it for your email
+if (!this.onTap) this.onTap = function (ev) { var b = ev && (ev.currentTarget || ev.target); if (b && b.closest) b = b.closest('button'); var f = b && b.form, inp = f && f.querySelector('.s7-in'), root = b && b.closest ? b.closest('.s7-root') : null;
+if (!inp || !root || root.clientWidth >= 700 || self.armed || inp.value) return; if (ev.preventDefault) ev.preventDefault(); inp.focus(); };
+if (!this.onPill) this.onPill = function (ev) { var t = ev && ev.target; if (!t || !t.closest || t.closest('button') || t.closest('input')) return; var f = t.closest('form'), inp = f && f.querySelector('.s7-in'); if (inp) inp.focus(); };
+if (!this.onInF) this.onInF = function () { self.armed = true; clearTimeout(self.armT); };
+if (!this.onInB) this.onInB = function (ev) { var inp = ev && (ev.currentTarget || ev.target); clearTimeout(self.armT); self.armT = setTimeout(function () { if (!inp || !inp.value) self.armed = false; }, 400); };
 if (!this.onSub) this.onSub = function (ev) {
 if (ev && ev.preventDefault) ev.preventDefault();
 var f = ev && ev.target, inp = f && f.querySelector && f.querySelector('input'), mail = inp ? inp.value.trim() : '';
@@ -174,7 +199,7 @@ if (open === i) c += ' op';
 return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
-foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
 }

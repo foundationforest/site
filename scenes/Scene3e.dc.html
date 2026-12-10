@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 3: you look for something, version 13</title>
+<title>Scene 3: you look for something, version 14</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,8 +32,18 @@ body{margin:0}
 .l-r{position:absolute;left:50cqw;width:46cqw;top:50%;transform:translateY(-50%);font-size:1.21cqw;display:flex;flex-direction:column;gap:1.1em;transition:opacity .55s ease}.l-r.out{opacity:0}
 .l-slot{position:relative}
 /* which AI: a small label above the box's place, shown once the first ask has settled there; the second ask lands under it */
-.l-lab{position:absolute;left:1.9em;bottom:calc(100% + .55em);font-size:.8em;font-weight:600;letter-spacing:.01em;color:rgba(247,243,232,.72);white-space:nowrap;opacity:0;transition:opacity .5s ease}
-.l-lab.v{opacity:1}
+.l-lab{--s:2.7;--o:2.7em;position:absolute;left:1.9em;bottom:calc(100% + .55em);font-size:.8em;font-weight:600;letter-spacing:.01em;color:rgba(247,243,232,.72);white-space:nowrap;opacity:0;transform-origin:50% 100%;transition:opacity .5s ease}
+/* first big and centered on the stage, the names centered under it, rising softly in; then both glide into one line at label
+   size, the names moving up beside "Your AI", above where the box then appears; then the line rides up with the box */
+.l-lab.big{left:50%;opacity:1;color:#f7f3e8;transform:translate(-50%,calc(var(--py) + var(--o))) scale(var(--s));animation:l-lin .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes l-lin{from{opacity:0;transform:translate(-50%,calc(var(--py) + var(--o) + 1em)) scale(calc(var(--s) * .88))}to{opacity:1;transform:translate(-50%,calc(var(--py) + var(--o))) scale(var(--s))}}
+/* the glide from big to label size is played by script (see glide), so it runs the same on the canvas and the page */
+.l-lab.mid{opacity:1;transform:translate(0,var(--py));transition:none}
+.l-lab.v{opacity:1;transform:none;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.l-ex{position:absolute;left:50%;top:100%;margin:.16em 0 0;transform:translateX(-50%);font-size:.56em;font-weight:500;color:rgba(247,243,232,.8);white-space:nowrap}
+.l-lab.mid .l-ex,.l-lab.v .l-ex{left:100%;top:0;margin:0 0 0 .4em;transform:none;font-size:1em;color:rgba(247,243,232,.55)}
+.l-n{opacity:0;transition:opacity .35s ease}.l-n.v{opacity:1}
+
 .l-pill{--py:0px;display:flex;align-items:center;gap:.8em;padding:.5em .5em .5em 1.3em;border-radius:999px;background:#f7f3e8;color:#123b2b;font-size:1.45em;box-shadow:0 1.1em 2.2em -1em rgba(0,0,0,.45);position:relative;z-index:6;opacity:0;transform:translateY(var(--py)) scale(1.04);transition:opacity .35s ease,transform .5s cubic-bezier(.3,.9,.3,1)}
 .l-pill.big{opacity:1;transform:translateY(var(--py)) scale(1.07)}
 .l-pill.top{opacity:1;transform:none;transition:transform .8s cubic-bezier(.65,0,.25,1)}
@@ -71,6 +81,11 @@ body{margin:0}
 .l-end{min-height:2em}
 .l-fin{font-size:1.45em;font-weight:500;line-height:1.3;color:#f7f3e8}
 .l-w{opacity:0;transition:opacity .35s ease}.l-w.v{opacity:1}
+/* a way on: a small arrow at the bottom bobs once the slide has said its piece; tapping it goes to the next slide */
+.l-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease;z-index:30}
+.l-next.v{opacity:.7;pointer-events:auto}.l-next.v:hover{opacity:1}
+.l-next svg{width:100%;height:100%;animation:l-bob 2.4s ease-in-out infinite}
+@keyframes l-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
 /* on a phone shorter than 800, the words and results shrink with the height so they never meet */
 .l-q{font-size:10.5cqw;padding:0 6cqw}
@@ -81,13 +96,14 @@ body{margin:0}
 .l-row{margin:0 0 .65em}.l-pain{font-size:min(4cqw,1.95cqh)}.l-ans{font-size:min(5.4cqw,2.633cqh);margin-top:.04em}
 .l-r{left:6cqw;right:6cqw;width:auto;top:3.5cqh;transform:none;font-size:min(3.3cqw,1.609cqh);gap:.7em}
 .l-pill{font-size:1.25em;padding:.45em .45em .45em 1.1em}
-.l-lab{left:1.4em;font-size:.85em}
+.l-lab{left:1.4em;font-size:.85em;--s:2.8;--o:2.7em}
 .l-st{min-height:1.9em}
 .l-ai{font-size:1.3em;transform:scale(1.5)}
 .l-fin{font-size:1.03em;white-space:nowrap}
 .l-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
 .l-c.sp{transform:scale(1.16) rotate(-1.5deg)}
 .pc-t{font-size:.98em}
+.l-next{width:6cqw;height:6cqw;margin-left:-3cqw;bottom:.6cqh}
 }
 </style>
 </helmet>
@@ -101,6 +117,7 @@ body{margin:0}
 </sc-for>
 </div>
 
+<button class="l-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="l-words">
 <h2 class="l-h" aria-label="Find who's actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
@@ -111,7 +128,7 @@ body{margin:0}
 <div class="l-r {{out}}" ref="{{ st }}">
 
 <div class="l-slot">
-<div class="l-lab {{lab}}">Your AI (Claude, ChatGPT, Gemini)</div>
+<div class="l-lab {{lab}}" ref="{{ labRef }}" style="--py: {{py}}">Your AI<span class="l-ex"><sc-for list="{{ex}}" as="e" hint-placeholder-count="4"><span class="l-n {{e.v}}">{{e.t}}</span></sc-for></span></div>
 <div class="l-pill {{pill}}" style="--py: {{py}}">
 <span class="l-in" style="color: {{inCol}}">{{inText}}<span class="l-cr2 {{cr}}"></span></span>
 <span class="l-go {{hit}}" style="background: {{goBg}}"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="{{goFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
@@ -184,10 +201,20 @@ componentWillUnmount() { clearInterval(this.timer); }
 renderVals() {
 var self = this, s = this.state || {}, T = s.T === undefined ? 34 : s.T;
 if (!this.setSt) this.setSt = function (e) { if (e) self.stEl = e; };
+if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
+if (!this.labRef) this.labRef = function (el) { if (el) self.labEl = el; };
+// the glide: snapshot the label and its names as they stand big, let the new class land, then animate from the snapshot
+if (!this.glide) this.glide = function () { var el = self.labEl; if (!el || !el.animate) return; var ex = el.querySelector('.l-ex');
+function snap(n) { var c = getComputedStyle(n); return { transform: c.transform, left: c.left, top: c.top, marginTop: c.marginTop, marginLeft: c.marginLeft, fontSize: c.fontSize, color: c.color }; }
+var a = snap(el), b = ex ? snap(ex) : null;
+var tries = 0; (function go() { if (!el.classList.contains('mid')) { if (++tries < 30) requestAnimationFrame(go); return; } var o = { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)' }, a2 = snap(el);
+el.animate([{ transform: a.transform, left: a.left, color: a.color }, { transform: a2.transform, left: a2.left, color: a2.color }], o);
+if (ex) { var b2 = snap(ex); ex.animate([b, b2], o); } })(); };
 // the words arrive once and stay; after that only the right side loops: the asks, then the party
-var DEMO0 = 14.3, DLEN = 22.8, FIRST = DEMO0 + DLEN, CL = 2.4, LOOP = CL + DLEN;
+var DEMO0 = 14.3, SH = 3.7, DLEN = 26.5, FIRST = DEMO0 + DLEN, CL = 2.4, LOOP = CL + DLEN;
 var looped = T >= FIRST, L = looped ? (T - FIRST) % LOOP : 0;
-var d = looped ? L - CL : T - DEMO0, ct = looped ? L : T;
+// e runs from the demo's start; d from when the box is ready to type in, after the names
+var e = looped ? L - CL : T - DEMO0, d = e - SH, ct = looped ? L : T;
 var ASKS = [
 { t: 'A dog sitter this weekend', x: '3%', y: '5%', px: '2%', py: '3%', r: '-1.5deg' },
 { t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '15%', r: '1.8deg' },
@@ -228,15 +255,18 @@ var n2a = typed(P2a, 8.25, 0.08, d), n2b = typed(P2b, 9.0, 0.05, d);
 function oneAt(i) { return 5.3 + i * 0.8; }
 function realAt(i) { return 12.9 + i * 0.62; }
 function askAt(i) { return looped ? 0.05 + i * 0.14 : 2.5 + i * 0.16; }
+var labC = e < 0.6 ? '' : (e < 3.3 ? 'big' : (d < 3.0 ? 'mid' : 'v'));
+if (labC !== this.labPrev) { var was = this.labPrev; this.labPrev = labC; if (was === 'big' && labC === 'mid') this.glide(); }
 var out = {
-st: this.setSt,
+st: this.setSt, labRef: this.labRef, nx: T >= 13.6 ? 'v' : '', next: this.goNext,
 q: looped || T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
 cl: (looped || T >= 4.6) ? 'side' : '',
-asks: ASKS.map(function (a, i) { return { t: a.t, x: a.x, y: a.y, px: a.px, py: a.py, r: a.r, c: (a.big ? 'big ' : '') + (ct >= askAt(i) ? 'v' : '') + (d >= i * 0.05 ? ' out' : '') }; }),
+asks: ASKS.map(function (a, i) { return { t: a.t, x: a.x, y: a.y, px: a.px, py: a.py, r: a.r, c: (a.big ? 'big ' : '') + (ct >= askAt(i) ? 'v' : '') + (e >= i * 0.05 ? ' out' : '') }; }),
 ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.2 ? '' : (hn < H.length ? 'on' : 'on bl'),
 rows: ROWS.map(function (r, i) { var a = 7.0 + i * 2.4; return { pain: r[0], ans: r[1], pc: (T >= a ? 'in ' : '') + (T >= a + 1.0 ? 'struck' : ''), ac: T >= a + 1.3 ? 'v' : '' }; }),
-out: (d < 0.5 || d >= 22.0) ? 'out' : '', py: (s.py || 0) + 'px',
-pill: d < 0.6 ? '' : (d < 3.0 ? 'big' : (d < 11.3 ? 'top' : 'gone')), lab: d >= 3.3 ? 'v' : '',
+out: (e < 0.5 || d >= 22.0) ? 'out' : '', py: (s.py || 0) + 'px',
+pill: e < 4.2 ? '' : (d < 3.0 ? 'big' : (d < 11.3 ? 'top' : 'gone')), lab: labC,
+ex: ['(Claude, ', 'ChatGPT, ', 'Gemini, ', 'etc.)'].map(function (t, i) { return { t: t, v: e >= 1.1 + i * 0.35 ? 'v' : '' }; }),
 inText: inText, inCol: placeholder ? '#7d8f85' : '#123b2b', cr: d < 0.9 || d >= 2.8 ? '' : (n1 < P1.length ? 'on' : 'on bl'),
 hit: (d >= 2.8 && d < 3.05) ? 'hit' : '', goBg: !placeholder && n1 > 0 ? '#123b2b' : '#d9d4c6', goFg: !placeholder && n1 > 0 ? '#f7f3e8' : '#8a948d',
 pillB: d < 8.1 ? '' : (d < 10.6 ? 'slam' : 'top'), inB: P2a.slice(0, n2a) + P2b.slice(0, n2b), crB: d < 8.1 || d >= 10.4 ? '' : ((n2a < P2a.length || (d >= 9.0 && n2b < P2b.length)) ? 'on' : 'on bl'), hitB: (d >= 10.4 && d < 10.65) ? 'hit' : '',

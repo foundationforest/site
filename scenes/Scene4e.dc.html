@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 4: start, version 11</title>
+<title>Scene 4: start, version 12</title>
 <script src="./support.js"></script>
 <script src="/_blob/e2561a943b292f1ed6fed82a8fd01903"></script>
 </head>
@@ -23,7 +23,7 @@ body{margin:0}
 .s4-cr{position:relative}.s4-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s4-cr.on::after{opacity:1}.s4-cr.bl::after{animation:s4-bl 1.06s step-end infinite}
 @keyframes s4-bl{50%{opacity:0}}
 .s4-cta{margin-top:2.6cqw}
-.s4-btn{display:inline-block;text-decoration:none;cursor:pointer;padding:.85em 2.1em;border-radius:999px;background:#f7f3e8;color:#123b2b;font-weight:700;font-size:1.5cqw;box-shadow:0 1.2em 2em -1em rgba(0,0,0,.5);opacity:0;transform:translateY(.5em);transition:opacity .6s ease,transform .6s cubic-bezier(.3,.9,.3,1)}
+.s4-btn{display:inline-block;text-decoration:none;cursor:pointer;padding:.85em 2.1em;border-radius:999px;background:#8fd9af;color:#123b2b;font-weight:700;font-size:1.5cqw;box-shadow:0 1.2em 2em -1em rgba(0,0,0,.5);opacity:0;transform:translateY(.5em);transition:opacity .6s ease,transform .6s cubic-bezier(.3,.9,.3,1)}
 .s4-btn.v{opacity:1;transform:none}
 .s4-btn.v:hover{transform:translateY(-2px)}
 .s4-pr{margin:0 0 2.8cqw;display:grid;width:max-content;gap:.62em;font-size:1.55cqw;font-weight:500;color:#e9e6d8}
@@ -38,6 +38,11 @@ body{margin:0}
 .s4-dots.off{opacity:0}
 .s4-dot{width:.55cqw;height:.55cqw;border-radius:50%;background:#f7f3e8;opacity:.25;transition:opacity .4s ease}
 .s4-dot.on{opacity:1}
+/* a way on: a small arrow at the bottom bobs once the slide has said its piece; tapping it goes to the next slide */
+.s4-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease;z-index:30}
+.s4-next.v{opacity:.7;pointer-events:auto}.s4-next.v:hover{opacity:1}
+.s4-next svg{width:100%;height:100%;animation:s4-bob 2.4s ease-in-out infinite}
+@keyframes s4-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
 .s4-left{left:50%;top:auto;bottom:3cqh;transform-origin:50% 100%;transform:translate(-50%,-29.4cqh) scale(1.22)}
 .s4-left.aside{left:50%;transform:translate(-50%,0)}
@@ -49,6 +54,12 @@ body{margin:0}
 .s4-cap{left:0;width:100cqw;bottom:calc(3cqh + 72cqw);font-size:6.2cqw}
 .s4-dots{left:0;width:100cqw;bottom:calc(3cqh + 68cqw);gap:1.8cqw}
 .s4-dot{width:1.4cqw;height:1.4cqw}
+.s4-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
+/* on a phone the words and the steps sit a little higher, so the arrow has room under Get started */
+.s4-left{bottom:7.5cqh}
+.s4-cap{bottom:calc(7.5cqh + 72cqw)}
+.s4-dots{bottom:calc(7.5cqh + 68cqw)}
+.s4-cv{height:calc(90.5cqh - 81cqw)}
 }
 </style>
 </helmet>
@@ -56,6 +67,7 @@ body{margin:0}
 
 <canvas class="s4-cv {{cvOn}}" ref="{{ cv }}" aria-hidden="true"></canvas>
 
+<button class="s4-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="s4-left {{aside}}" ref="{{ left }}">
 <h2 class="s4-h" aria-label="Start for free in under 5 minutes."><span class="s4-ln s4-c"><span>{{l1a}}</span><span class="s4-cr {{k1}}"></span><span class="s4-rest">{{l1b}}</span></span><span class="s4-ln s4-c"><span>{{l2a}}</span><span class="s4-cr {{k2}}"></span><span class="s4-rest">{{l2b}}</span></span></h2>
 <div class="s4-cta">
@@ -124,8 +136,8 @@ tall: { ps: 1.0, slotY: 3.95, slotX: 1.42, ds: 0.9, cs: 1.0, bh: 0.68, bfont: 0.
 var ASKS = [['Find me a tennis coach', 'Find me a', 'tennis coach', 2], ['Sell my old phone', 'Sell my', 'old phone', 0], ['Find me a plumber', 'Find me a', 'plumber', 1]];
 // each profile keeps its market's color, and its post keeps it too
 var POSTS = [{ icon: 'phone', col: '#aacaf0' }, { icon: 'wrench', col: '#ef9a82' }, { icon: 'ball', col: '#cdbde9' }];
-var LABELS = ['Claude', 'ChatGPT', 'Gemini'];
-var EMERGE = [3.6, 3.85, 4.1], LAB_AT = [6.9, 7.55, 8.2], LAB_END = 8.85, ASK_AT = [9.9, 11.4, 12.9], END = 16.2;
+var LABELS = ['Claude', 'ChatGPT', 'Gemini', 'And more'];
+var EMERGE = [3.6, 3.85, 4.1], LAB_AT = [6.9, 7.55, 8.2, 8.85], LAB_END = 9.5, ASK_AT = [9.9, 11.4, 12.9], END = 16.2;
 
 function boot() {
 var THREE = window.THREE, cv = self.cvEl;
@@ -302,7 +314,8 @@ var STEPS = [['Get verified.', 0], ['Make your profiles.', 3.1], ['Connect your 
 var run = T >= T0, tl = run ? (T - T0) % LP : 0, cur = 0;
 for (var i = 0; i < STEPS.length; i++) if (tl >= STEPS[i][1]) cur = i;
 var C = STEPS[cur][0], cn = run ? typed(C, STEPS[cur][1] + 0.15, 0.045, tl) : 0, on = run && tl < 16.2;
-var out = {
+if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
+var out = { nx: T >= 7.1 ? 'v' : '', next: this.goNext,
 cv: this.setCv,
 l1a: L1.slice(0, n1), l1b: L1.slice(n1), k1: hn <= L1.length ? hk : '', l2a: L2.slice(0, n2), l2b: L2.slice(n2), k2: hn > L1.length ? hk : '',
 left: this.setLeft,

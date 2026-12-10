@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 5: the film, version 4</title>
+<title>Scene 5: the film, version 4, with the arrow</title>
 <script src="./support.js"></script>
-<script src="/_blob/1b1f3f9d1b1863cc221b785ea4f3d308"></script>
+<script src="/_blob/dd822d0b736c5678e765a6935407ca0e"></script>
 </head>
 <body>
 <x-dc>
@@ -44,6 +44,11 @@ body{margin:0}
 .f5-cr{position:relative}.f5-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.f5-cr.on::after{opacity:1}.f5-cr.bl::after{animation:f5-bl 1.06s step-end infinite}
 @keyframes f5-bl{50%{opacity:0}}
 .f5-rest{opacity:0}
+/* a way on: the same small arrow as the other slides, here from the start; tapping it goes to the next slide */
+.f5-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease;z-index:30}
+.f5-next.v{opacity:.7;pointer-events:auto}.f5-next.v:hover{opacity:1}
+.f5-next svg{width:100%;height:100%;animation:f5-bob 2.4s ease-in-out infinite}
+@keyframes f5-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
 .f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:22cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8}
 .f5-film{inset:auto;left:0;right:0;top:calc(22cqh + 20cqw);aspect-ratio:4/3}
@@ -52,11 +57,13 @@ body{margin:0}
 .f5-replay{font-size:4.2cqw;bottom:auto;top:calc(22cqh + 106.75cqw)}
 .f5-snd{font-size:3.3cqw;right:2.4cqw;bottom:calc(78cqh - 92.6cqw)}
 .f5-bar{bottom:auto;top:calc(22cqh + 95cqw - 6cqw);height:6cqw}
+.f5-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
 }
 </style>
 </helmet>
 <div class="f5-root" ref="{{ root }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
 <p class="f5-q" aria-label="How can this work?"><span>{{qa}}</span><span class="f5-cr {{qk}}"></span><span class="f5-rest">{{qb}}</span></p>
+<button class="f5-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="f5-film" ref="{{ film }}" onClick="{{ toggle }}" role="img" aria-label="Forest, a short film: how platforms work, how Forest opens them up, and who it needs next"></div>
 <p class="f5-words" ref="{{ words }}" aria-hidden="true"></p>
 
@@ -231,7 +238,8 @@ self.setState({ end: false, paused: false });
 };
 }
 var Q = 'How can this work?', qn = Math.min(Q.length, s.qn || 0);
-return { sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mid ? 'mid ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, sndRef: this.setSnd, barRef: this.setBar, fillRef: this.setFill, bar: s.bar ? 'v' : '', toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
+if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
+return { nx: 'v', next: this.goNext, sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mid ? 'mid ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, sndRef: this.setSnd, barRef: this.setBar, fillRef: this.setFill, bar: s.bar ? 'v' : '', toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
 }
 }
 </script>
