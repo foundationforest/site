@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 19</title>
+<title>Scene 7: questions, version 20</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@ body{margin:0}
 .s7-cr{position:relative}.s7-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s7-cr.on::after{opacity:1}.s7-cr.bl::after{animation:s7-bl 1.06s step-end infinite}
 @keyframes s7-bl{50%{opacity:0}}
 .s7-list{margin:0;padding:0;list-style:none}
-.s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:22cqw;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
+.s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:none;white-space:pre-line;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
 .s7-it.v{opacity:1;transform:translate(-50%,-50%)}
 .s7-it .s7-q{font-size:2.1cqw}
 .s7-it.intro{left:50%;top:45%;max-width:none;white-space:nowrap;transform:translate(-50%,-50%) scale(2.476)}
@@ -60,7 +60,7 @@ body{margin:0}
 .s7-ba{display:none}
 @container (max-width:700px){
 .s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
-.s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(143,217,175,.16)}
+.s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;white-space:normal;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(143,217,175,.16)}
 .s7-it:first-child{border-top:0}
 .s7-it .s7-q{font-size:4.15cqw;padding:3.4cqw 0;white-space:nowrap}
 .s7-ia{display:block;max-height:0;overflow:hidden;opacity:0;font-size:3.7cqw;line-height:1.5;font-weight:500;color:#e9e6d8;transition:max-height .5s ease,opacity .4s ease,padding .5s ease}
@@ -69,7 +69,7 @@ body{margin:0}
 .s7-root.open .s7-it{opacity:1}
 .s7-pop{display:none}
 .s7-gs{display:none}
-.s7-gsp{display:inline-block;position:absolute;left:7cqw;top:calc(7cqh + 145.5cqw);font-size:4cqw;padding:.8em 1.9em}
+.s7-gsp{display:inline-block;position:absolute;left:7cqw;top:calc(7cqh + 151cqw);font-size:4cqw;padding:.8em 1.9em}
 .s7-foot{left:6cqw;right:6cqw;height:auto;bottom:2cqh;padding-top:4.4cqw;display:flex;align-items:center;gap:4.6cqw}
 .s7-links{flex-shrink:0;gap:4.2cqw;font-size:3.45cqw}
 .s7-links a{color:rgba(233,230,216,.6)}
@@ -96,7 +96,7 @@ body{margin:0}
 }
 @container (max-width:700px) and (min-aspect-ratio: 1/1.9){
 .s7-list{top:4cqh}
-.s7-it .s7-q{padding:2.7cqw 0}
+.s7-it .s7-q{padding:2.4cqw 0}
 .s7-gsp{top:calc(4cqh + 132.7cqw)}
 }
 </style>
@@ -146,7 +146,7 @@ return [
 { q: 'Won’t Forest become the next platform?', a: 'No, it can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
 { q: 'Do I have to start from zero?', a: 'Your trust grows as you connect with trustworthy people, and it carries across all your profiles. But reviews start fresh in each one, so ask people who know your work to review you there.', x: '19cqw', y: '48cqh' },
 { q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '50cqw', y: '48cqh' },
-{ q: 'What if someone scams me?', a: 'Forest can’t get your money back, but you can report them. Reports follow that person across all their profiles, warning everyone else and pushing them to make it right. Later, guarantee or insurance services could step in to cover this.', x: '81cqw', y: '48cqh' },
+{ q: 'What if someone scams me?', a: 'Forest can’t get your money back, since it never holds it. But you can report them. Reports follow that person across all their profiles, warning everyone else and pushing them to make it right. Later, guarantee or insurance services could step in to cover this.', x: '81cqw', y: '48cqh' },
 { q: 'What information does Forest keep?', a: 'Only Forest’s verification service keeps what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '19cqw', y: '71cqh' },
 { q: 'Who’s behind this?', a: 'A non-profit foundation with the goal of a more simple, fair and efficient economy. For now it’s one founder, with the hope that more people join in and make it better.', x: '50cqw', y: '71cqh' },
 // the last one carries a link and a copy action: a is the words before the link, b the words between, e the words after
@@ -168,6 +168,9 @@ componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.subT); cle
 renderVals() {
 var self = this, s = this.state || {}, T = s.T === undefined ? 5 : s.T, F = this.faq(), open = (s.open === undefined ? null : s.open);
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
+// where each question breaks on a laptop: after these words, always (a phone shows each on one line)
+var LN1 = ['Has anyone done', 'Won’t Forest become', 'Do I have to', 'Why a separate', 'What if someone', 'What information', 'Where can I'];
+function brk(q) { for (var j = 0; j < LN1.length; j++) if (q.indexOf(LN1[j] + ' ') === 0) return LN1[j] + '\n' + q.slice(LN1[j].length + 1); return q; }
 var H = F[0].q, hs = 0.3, hn = typed(H, hs, 0.05), SETTLE = 1.9;
 // one opens at a time; choosing the open one again closes it
 function toggle(i) { return function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); self.setState({ open: open === i ? null : i }); }; }
@@ -196,7 +199,7 @@ open: open === null ? '' : 'open',
 qs: F.map(function (f, i) {
 var first = i === 0, c = first ? (T >= hs - 0.1 ? 'v' : '') + (T < SETTLE ? ' intro' : '') : (T >= SETTLE + 0.35 + (i - 1) * 0.09 ? 'v' : '');
 if (open === i) c += ' op';
-return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : f.q, tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
+return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : brk(f.q), tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
 foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'

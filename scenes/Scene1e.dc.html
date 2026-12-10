@@ -48,7 +48,7 @@ body{margin:0}
 
 <div class="k-list {{all}}">
 <div class="k-track" ref="{{ tr }}">
-<p class="k-line {{c0}}" aria-label="The web was meant to be open,"><span class="k-t {{k0}}">{{a0}}</span><span class="k-rest">{{b0}}</span></p>
+<p class="k-line k-pair {{c0}}" aria-label="The web was meant to be open,"><span class="k-t {{k0p0}}">{{a0p0}}</span><span class="k-rest">{{b0p0}}</span><br class="k-br k-lap"><span class="k-t {{k0p1}}">{{a0p1}}</span><span class="k-rest">{{b0p1}}</span></p>
 <p class="k-line k-pair {{c1}}" aria-label="but strangers couldn't find and trust each other."><span class="k-t {{k1p0}}">{{a1p0}}</span><span class="k-rest">{{b1p0}}</span><br class="k-br"><span class="k-t k-g {{k1p1}}">{{a1p1}}</span><span class="k-rest">{{b1p1}}</span><span class="k-t {{k1p2}}">{{a1p2}}</span><span class="k-rest">{{b1p2}}</span><span class="k-t k-g {{k1p3}}">{{a1p3}}</span><span class="k-rest">{{b1p3}}</span><span class="k-t {{k1p4}}">{{a1p4}}</span><span class="k-rest">{{b1p4}}</span></p>
 <p class="k-line {{c2}}" aria-label="So platforms solved it,"><span class="k-t {{k2}}">{{a2}}</span><span class="k-rest">{{b2}}</span></p>
 <p class="k-line {{c3}}" aria-label="locking us in along the way."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
@@ -210,7 +210,7 @@ if (!this.setTr) this.setTr = function (e) { if (e) self.trEl = e; };
 function typed(text, start, sp) { var t = start, n = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (el < t) break; n = q + 1; } return n; }
 function tdur(text, sp) { var t = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; } return t; }
 var LINES = ['The web was meant to be open,', "but strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
-var SEG = { 4: ['Forest returns ', 'the web to its roots,'], 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
+var SEG = { 0: ['The web was ', 'meant to be open,'], 4: ['Forest returns ', 'the web to its roots,'], 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
 if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
 var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '', nx: (lp || (s === 5 && el > 2.6)) ? 'v' : '', next: this.goNext };
 for (var i = 0; i < 6; i++) {

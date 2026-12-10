@@ -7,7 +7,8 @@
 html { height: 100%; background: #123b2b; -webkit-text-size-adjust: 100%; }
 body { height: 100%; margin: 0; overflow: hidden; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
-/* The page scrolls inside a frame that is always exactly the visible screen. The page itself never scrolls, so a
+/* The page scrolls inside a frame that is always exactly the visible screen (no viewport-fit=cover, so a phone browser
+   lays the page out between its own bars instead of under them). The page itself never scrolls, so a
    phone's browser bars stay put and a scene is always one whole screen, with no next scene peeking in. */
 main { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: none; scrollbar-width: none; outline: none; }
 main::-webkit-scrollbar { display: none; }
