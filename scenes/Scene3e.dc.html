@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 3: you look for something, version 12</title>
+<title>Scene 3: you look for something, version 13</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -28,7 +28,7 @@ body{margin:0}
 .l-row{margin:0 0 1.05em;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;line-height:1.15}
 .l-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
 .l-pain.in{opacity:1;transform:none}.l-pain.struck{background-size:100% .07em;color:#ad9a6c}
-.l-ans{display:block;margin-top:.12em;font-size:2.37cqw;font-weight:600;color:#a9dcbc;letter-spacing:-.02em;opacity:0;transform:translateY(.3em);transition:opacity .55s ease,transform .55s cubic-bezier(.3,.9,.3,1)}.l-ans.v{opacity:1;transform:none}
+.l-ans{display:block;margin-top:.12em;font-size:2.37cqw;font-weight:600;color:#8fd9af;letter-spacing:-.02em;opacity:0;transform:translateY(.3em);transition:opacity .55s ease,transform .55s cubic-bezier(.3,.9,.3,1)}.l-ans.v{opacity:1;transform:none}
 .l-r{position:absolute;left:50cqw;width:46cqw;top:50%;transform:translateY(-50%);font-size:1.21cqw;display:flex;flex-direction:column;gap:1.1em;transition:opacity .55s ease}.l-r.out{opacity:0}
 .l-slot{position:relative}
 /* which AI: a small label above the box's place, shown once the first ask has settled there; the second ask lands under it */
@@ -51,7 +51,7 @@ body{margin:0}
 .l-ai.v{opacity:1;transform:none;transition:opacity .4s ease,transform .5s cubic-bezier(.3,.9,.3,1)}
 .l-ai.v.off{opacity:0}
 .l-think{font-size:1em;color:#a9c7b6;white-space:nowrap;opacity:0;transition:opacity .35s ease}.l-think.v{opacity:1}
-.l-dots i{display:inline-block;width:.32em;height:.32em;margin-left:.24em;border-radius:50%;background:#a9dcbc;animation:l-pu 1s ease-in-out infinite}.l-dots i:nth-child(2){animation-delay:.15s}.l-dots i:nth-child(3){animation-delay:.3s}
+.l-dots i{display:inline-block;width:.32em;height:.32em;margin-left:.24em;border-radius:50%;background:#8fd9af;animation:l-pu 1s ease-in-out infinite}.l-dots i:nth-child(2){animation-delay:.15s}.l-dots i:nth-child(3){animation-delay:.3s}
 @keyframes l-pu{0%,100%{opacity:.25}50%{opacity:1}}
 .l-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
 .l-cell{display:grid}
@@ -202,7 +202,7 @@ var ONE = [
 { tag: 'Catering', t: 'Chimichangas for 50', r: '9.4', n: '38 reviews', p: '$500', col: '#ef9a82', d: 'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4.5 3.5 4.5' },
 { tag: 'Live music', t: 'DJ Latino Cha Cha', r: '9.2', n: '57 reviews', p: '$350', col: '#aacaf0', d: 'M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
 { tag: 'Party supplies', t: 'Sombreros, mustaches,\nyellow-tinted glasses', r: '9.4', n: '19 reviews', p: '$250', col: '#d3e49a', d: 'M2 15.6c1.6 2.1 5.5 3 10 3s8.4-.9 10-3c-1.7.6-3.6.9-5.6.9M2 15.6c1.7.6 3.6.9 5.6.9M7.6 16.5c0-5.1 1.9-10 4.4-10s4.4 4.9 4.4 10M8 13.6c2.6.6 5.4.6 8 0' },
-{ tag: 'Entertainment', t: 'Burro rides', r: '9.6', n: '27 reviews', p: '$500', col: '#f2d0a0', d: 'M9 9.2C7.8 6.4 7.8 3 8.8 2.4c1.4.4 2.1 3.4 1.9 6.4M15 9.2c1.2-2.8 1.2-6.2.2-6.8-1.4.4-2.1 3.4-1.9 6.4M8.6 9.6c-.9 1-1.2 2.5-1 4l.8 4.4c.3 1.8 1.8 3 3.6 3s3.3-1.2 3.6-3l.8-4.4c.2-1.5-.1-3-1-4-1-.9-2.1-1.3-3.4-1.3s-2.4.4-3.4 1.3zM9.6 17.4h4.8M10.6 19.1h.01M13.4 19.1h.01M10 12.8h.01M14 12.8h.01' },
+{ tag: 'Entertainment', t: 'Burro rides', r: '9.6', n: '27 reviews', p: '$500', col: '#dc9dcd', d: 'M9 9.2C7.8 6.4 7.8 3 8.8 2.4c1.4.4 2.1 3.4 1.9 6.4M15 9.2c1.2-2.8 1.2-6.2.2-6.8-1.4.4-2.1 3.4-1.9 6.4M8.6 9.6c-.9 1-1.2 2.5-1 4l.8 4.4c.3 1.8 1.8 3 3.6 3s3.3-1.2 3.6-3l.8-4.4c.2-1.5-.1-3-1-4-1-.9-2.1-1.3-3.4-1.3s-2.4.4-3.4 1.3zM9.6 17.4h4.8M10.6 19.1h.01M13.4 19.1h.01M10 12.8h.01M14 12.8h.01' },
 null, null
 ];
 // and what it finds once you say what you meant
@@ -219,7 +219,7 @@ function typed(text, start, sp, t) { var tt = start, n = 0; for (var q = 0; q < 
 function words(text, start, per) { return text.split(' ').map(function (w, i, a) { return { t: w + (i < a.length - 1 ? ' ' : ''), v: d >= start + i * per ? 'v' : '' }; }); }
 var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T);
 var H = "Find who's actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T);
-var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'All inside the AI you already use.']];
+var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'Just ask the AI you already use.']];
 // the party: typed big, sent, answered, interrupted, answered again
 var P1 = 'Plan me a Mexican party for 50', P2a = 'Bro?', P2b = ' A real Mexican party.';
 var placeholder = d < 1.0, n1 = typed(P1, 1.0, 0.05, d);

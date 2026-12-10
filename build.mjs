@@ -139,7 +139,7 @@ const BOARDS = [
 // A board that loads one not listed here stops the build: add the file to assets/ and a line here.
 const ASSETS = {
   e2561a943b292f1ed6fed82a8fd01903: '/js/three.min.js',
-  'ed922a852883b1f48390f69c74cc184c': '/film/forest-film.js',
+  '1b1f3f9d1b1863cc221b785ea4f3d308': '/film/forest-film.js',
   '55d57e2fae2cc6febdd91b91857da9fd': '/film/landing-sound.mp4',
 };
 const blobs = (s, file) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (_, id) => {
@@ -240,7 +240,57 @@ function board([file, id, label]) {
   };
 }
 
+const DESCRIPTION = 'Forest returns the web to its roots, allowing strangers to find and trust each other directly.';
 const boards = BOARDS.map(board);
+
+// ---------- the page in plain words ----------
+
+// The scenes are drawn by scripts, so a reader that runs none (an AI asked about this link, a search engine) would find a
+// nearly empty page. This takes the words out of the same boards the page is built from and writes them twice: as
+// /llms.txt, and inside <noscript>, which a browser that runs scripts never shows. Nobody's screen changes. If a board's
+// words move so that they cannot be found here, the build stops instead of publishing a text that no longer matches.
+function words() {
+  const src = (f) => read(`scenes/${f}.dc.html`);
+  const need = (v, what) => { if (v === null || v === undefined || (Array.isArray(v) && !v.length)) throw new Error(`The page in plain words: could not find ${what}.`); return v; };
+  const grab = (text, re, what) => need(text.match(re), what)[1];
+  const js = (code) => Function(`"use strict"; return (${code});`)();
+  const s1 = src('Scene1e'), s2 = src('Scene2e'), s3 = src('Scene3e'), s4 = src('Scene4e'), s6 = src('Scene6e'), s7 = src('Scene7e');
+  const side = (s, n) => ({
+    ask: js(grab(s, /var Q = ('[^']*'|"[^"]*")/, `slide ${n}'s question`)),
+    title: js(grab(s, /var H = ('[^']*'|"[^"]*")/, `slide ${n}'s title`)),
+    rows: js(grab(s, /var ROWS = (\[\[.*?\]\]);/, `slide ${n}'s lines`)),
+  });
+  const offer = side(s2, 2), look = side(s3, 3);
+  const film = read('assets/film/forest-film.js');
+  const doc = [
+    { h1: 'Forest' },
+    { quote: DESCRIPTION },
+    { p: js(grab(s1, /var LINES = (\[.*?\]);/, 'the story')).join(' ') },
+    { h2: `${offer.ask} ${offer.title}` },
+    { swaps: offer.rows },
+    { p: 'For example: ' + need([...s2.matchAll(/\{ tag: '([^']+)'/g)].map((m) => m[1]), 'the offers').join(', ') + '.' },
+    { h2: `${look.ask} ${look.title}` },
+    { swaps: look.rows },
+    { h2: grab(s4, /class="s4-h" aria-label="([^"]+)"/, "slide 4's title") },
+    { ul: js(grab(s4, /promises: (\[[^\]]*\])\.map/, 'the promises')) },
+    { p: js(grab(s4, /var STEPS = (\[\[.*?\]\]);/, 'the steps')).map((x) => x[0]).join(' ') + ' Get started at https://app.forest.foundation' },
+    { h2: 'How can this work?' },
+    { p: 'What the short film on the page says:' },
+    ...need([...film.matchAll(/subs:\[(\[.*?\])\]/g)].map((m) => ({ p: js(`[${m[1]}]`).map((x) => x[2]).join(' ') })), "the film's words"),
+    { h2: 'Where we are' },
+    { p: [grab(s6, /class="s6-p s6-p0[^"]*" aria-label="([^"]+)"/, "slide 6's first line"), ...need([...s6.matchAll(/<p class="s6-p \{\{p[23]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
+    { ul: js(grab(s6, /this\.R = (\[[\s\S]*?\n\])\)/, 'the layers')).map((r) => `${r.n}: ${r.t} ${r.url}`) },
+    { h2: 'Questions' },
+    ...need([...s7.matchAll(/^\{ q: '([^']+)', a: '([^']*)'(?:, l: '([^']*)', h: '([^']*)')?/gm)], 'the questions').flatMap((m) => [{ h3: m[1] }, { p: m[3] ? `${m[2]}${m[3]}: ${m[4]}` : m[2] }]),
+    { h2: 'Links' },
+    { ul: ['The app: https://app.forest.foundation', 'The code: https://github.com/foundationforest', `Privacy: ${SITE}/privacy`, `Terms: ${SITE}/terms`] },
+  ];
+  const link = (t) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,]/g, (u) => `<a href="${u}">${u}</a>`);
+  const text = doc.map((b) => b.h1 ? `# ${b.h1}` : b.h2 ? `## ${b.h2}` : b.h3 ? `### ${b.h3}` : b.quote ? `> ${b.quote}` : b.ul ? b.ul.map((x) => `- ${x}`).join('\n') : b.swaps ? b.swaps.map(([no, yes]) => `- ~~${no}~~ ${yes}`).join('\n') : b.p).join('\n\n') + '\n';
+  const html = doc.map((b) => b.h1 ? `<h1>${esc(b.h1)}</h1>` : b.h2 ? `<h2>${esc(b.h2)}</h2>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : b.quote ? `<p><strong>${esc(b.quote)}</strong></p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${link(x)}</li>`).join('')}</ul>` : b.swaps ? `<ul>${b.swaps.map(([no, yes]) => `<li><s>${esc(no)}</s> ${esc(yes)}</li>`).join('')}</ul>` : `<p>${link(b.p)}</p>`).join('\n');
+  return { text, html };
+}
+const inWords = words();
 
 // The <head> every page shares.
 function head(title, description, path, css) {
@@ -266,12 +316,12 @@ function head(title, description, path, css) {
 <link rel="stylesheet" href="/${css}">`;
 }
 
-const DESCRIPTION = 'Forest returns the web to its roots, allowing strangers to find and trust each other directly.';
 
 const page = `<!doctype html>
 <html lang="en">
 <head>
 ${head('Forest', DESCRIPTION, '/', 'landing.css')}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Forest in plain words">
 </head>
 <body class="landing">
 <main tabindex="-1">
@@ -282,7 +332,9 @@ ${b.html}
 </template>
 </section>`).join('\n')}
 </main>
-<noscript><p class="noscript">This page plays its scenes with JavaScript. You can still <a href="https://app.forest.foundation">open the Forest app</a>, read the <a href="/privacy">privacy notice</a> or the <a href="/terms">terms</a>.</p></noscript>
+<noscript><div class="noscript">
+${inWords.html}
+</div></noscript>
 <script src="/js/dc.js"></script>
 <script src="/js/scenes.js"></script>
 <script src="/js/page.js"></script>
@@ -338,6 +390,7 @@ const out = (path, text) => {
   console.log(`Built dist/${path} (${(text.length / 1024).toFixed(1)} KB)`);
 };
 out('index.html', page);
+out("llms.txt", inWords.text);
 out('landing.css', read('assets/site.css') + '\n/* ---------- the boards, each kept to its own screen ---------- */\n' + boards.map((b) => `/* ${b.id}: ${b.label} */\n${b.css}`).join('\n'));
 out('js/scenes.js', '// The boards\' logic, from scenes/*.dc.html. Built by build.mjs: edit the boards, not this file.\n' + boards.map((b) => b.js).join('\n'));
 

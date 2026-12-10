@@ -6,11 +6,11 @@
 :root {
   --green: #123b2b;
   --green-2: #1a4a36;
-  --line: rgba(169, 220, 188, 0.16);
+  --line: rgba(143, 217, 175, 0.16);
   --ink: #f7f3e8;
   --ink-2: #e9e6d8;
   --ink-3: rgba(233, 230, 216, 0.66);
-  --mint: #a9dcbc;
+  --mint: #8fd9af;
   --display: 'Fraunces', Georgia, serif;
   --ui: 'Figtree', system-ui, sans-serif;
   --gutter: clamp(20px, 5vw, 40px);
@@ -18,9 +18,9 @@
 
 html { background: var(--green); -webkit-text-size-adjust: 100%; }
 body.doc { margin: 0; background: var(--green); color: var(--ink-2); font: 400 1.0625rem/1.65 var(--ui); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-::selection { background: rgba(169, 220, 188, 0.3); }
+::selection { background: rgba(143, 217, 175, 0.3); }
 
-a { color: var(--mint); text-decoration: underline; text-decoration-color: rgba(169, 220, 188, 0.4); text-underline-offset: 0.18em; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+a { color: var(--mint); text-decoration: underline; text-decoration-color: rgba(143, 217, 175, 0.4); text-underline-offset: 0.18em; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
 a:hover { color: var(--ink); text-decoration-color: var(--mint); }
 a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 3px; }
 strong { color: var(--ink); font-weight: 600; }

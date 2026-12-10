@@ -44,8 +44,9 @@ body{margin:0}
 .s6-ghost{position:absolute;left:0;top:0;width:max-content;visibility:hidden;pointer-events:none;font-size:2.35cqw;line-height:1.45;font-weight:500}
 .s6-gl{display:block;margin-bottom:.12em;white-space:nowrap}
 .s6-gw{display:inline-block}
-.s6-share{color:#f7f3e8;font-weight:700;text-decoration:underline;text-decoration-color:#a9dcbc;text-decoration-thickness:.1em;text-underline-offset:.22em;cursor:pointer;transition:color .25s ease}
-.s6-share:hover{color:#a9dcbc}
+/* the two layers that charge, in the layers' green, and the one ask, in bold white: plain words, not links */
+.s6-hl{color:#8fd9af;font-weight:700}
+.s6-share{color:#f7f3e8;font-weight:700}
 /* the stack: seven rows and, under them, the room the open one takes */
 .s6-root{--e:4.4cqw}
 .s6-stack{--h:5.6cqw;grid-area:s;align-self:center;position:relative;z-index:4;width:47cqw;height:calc(7 * var(--h) + var(--e))}
@@ -86,7 +87,7 @@ body{margin:0}
 .s6-go{position:absolute;right:0;top:50%;transform:translate(-1cqw,-50%);display:flex;align-items:center;gap:.75cqw;padding:.8cqw 0 .8cqw .8cqw;color:rgba(233,230,216,.5);text-decoration:none;opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),color .3s ease}
 .s6-row.lv .s6-go{opacity:1;transform:translateY(-50%)}
 .s6-go .gh{width:1.3cqw;height:1.3cqw}
-.s6-go .ar{width:1.3cqw;height:1.3cqw;color:#a9dcbc;transition:transform .3s ease}
+.s6-go .ar{width:1.3cqw;height:1.3cqw;color:#8fd9af;transition:transform .3s ease}
 .s6-row.open .s6-go,.s6-go:hover{color:#f7f3e8}
 .s6-row.open .s6-go .ar{transform:translate(2px,-2px)}
 /* phone: the words on top, the seven layers under them; a tap opens a row, its arrow opens its code */
@@ -145,8 +146,8 @@ body{margin:0}
 </div>
 
 <div class="s6-end">
-<p class="s6-p {{p2}}">Only storage and verification charge, enough to keep the foundation running.</p>
-<p class="s6-p {{p3}}">It’s still early, but it gets more useful with everyone who joins. Help us by <a class="s6-share" href="https://forest.foundation" onClick="{{ share }}">{{sh}}</a>.</p>
+<p class="s6-p {{p2}}">Only <strong class="s6-hl">storage</strong> and <strong class="s6-hl">verification</strong> charge, enough to keep the foundation running.</p>
+<p class="s6-p {{p3}}">It’s still early, but it gets more useful with everyone who joins. Help us by <strong class="s6-share">sharing it</strong>.</p>
 </div>
 </div>
 
@@ -321,7 +322,7 @@ var a = [], b = [], y = [], t = [], acc = 0;
 for (var i = 0; i < RN; i++) { a[i] = T >= WEND ? 1 : sm((u - i + 1.2) / IN); b[i] = T >= WEND ? 0 : swell(u - i); y[i] = acc; if (i < L) acc += b[i]; t[i] = i < L ? 0.55 * sm((b[i] - 0.35) / 0.65) : 0; }
 return { on: T >= A0 && T < WEND, wend: WEND, live: WEND + 0.3, p2: A0 + (L + 1.4) * STEP, a: a, b: b, y: y, t: t };
 }
-componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.timer); clearTimeout(this.watchT); clearTimeout(this.bootT); clearTimeout(this.againT); clearTimeout(this.copyT); if (this.ro) this.ro.disconnect(); }
+componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.timer); clearTimeout(this.watchT); clearTimeout(this.bootT); clearTimeout(this.againT); if (this.ro) this.ro.disconnect(); }
 renderVals() {
 var self = this, s = this.state || {}, T = s.T === undefined ? 99 : s.T;
 var ROWS = this.R || (this.R = [
@@ -350,14 +351,6 @@ if (ev && ev.target && ev.target.closest && ev.target.closest('a')) return;
 if (touched()) { if (self.live) { self.setState({ open: self.cur === i ? -1 : i, mine: true }); setTimeout(self.paint, 0); } return; }
 window.open(r.url, '_blank', 'noopener');
 }; });
-// "share it": the phone's own share menu where there is one, otherwise the link is copied
-this.onShare = function (ev) {
-if (ev && ev.preventDefault) ev.preventDefault();
-var url = 'https://forest.foundation';
-if (navigator.share) { navigator.share({ title: 'Forest', url: url }).catch(function () {}); return; }
-var done = function () { self.setState({ copied: true }); clearTimeout(self.copyT); self.copyT = setTimeout(function () { self.setState({ copied: false }); }, 2200); };
-if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {}); else done();
-};
 }
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
 // one flow: the title types in the middle with the first line under it, they glide to their place, then the
@@ -369,10 +362,9 @@ var wave = WV.on;
 var open = wave || T < WEND ? -1 : (s.mine ? s.open : -1), P2 = WV.p2, P3 = P2;
 this.cur = s.mine ? s.open : -1;
 return {
-root: this.setRoot, stack: this.setStack, share: this.onShare, touch: this.onTouch, leave: this.onLeave,
+root: this.setRoot, stack: this.setStack, touch: this.onTouch, leave: this.onLeave,
 ha: H.slice(0, hn), hb: H.slice(hn), hk: T >= GL ? '' : (hn < H.length ? 'on' : 'on bl'), lc: T >= GL ? 'set' : '', left: this.setLeft,
 p1: (T >= LN[0] ? 'a0 ' : '') + (T >= LN[1] ? 'a1 ' : '') + (T >= LN[2] ? 'a2 ' : '') + (T >= GL ? 'mg' : ''), p2: T >= P2 ? 'v' : '', p3: T >= P3 ? 'v' : '',
-sh: s.copied ? 'sharing it (link copied)' : 'sharing it',
 sc: (wave ? 'wv' : '') + (T >= WEND && T < LIVE ? ' arr' : '') + (T >= LIVE ? ' live' : '') + (open >= 0 || wave ? ' op' : '') + (this.three ? ' k3d' : ''), wc: open >= 0 || wave ? 'op' : '',
 rows: ROWS.map(function (r, i) {
 var ar = wave ? WV.a[i] : (T >= WEND ? 1 : 0), on = ar > 0, c = r.k + (on ? ' on lv' : '') + (open === i ? ' open' : '') + ((open >= 0 && i > open) || !on ? ' dn' : '');

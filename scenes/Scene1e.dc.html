@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 1: the story, version 9</title>
+<title>Scene 1: the story, version 11</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,10 +21,16 @@ body{margin:0}
 .k-t.on.bl{animation:kb 1.06s step-end infinite}
 @keyframes kb{50%{border-right-color:transparent}}
 .k-line.gold{color:#e4c47e}
+/* the two words the whole story turns on, in Forest's green both times they come up */
+.k-g{color:#8fd9af}
+/* on a laptop the two short sentences take two lines each; the two that answer them break before "find", so both pairs mirror */
+.k-line.two{max-width:11em}
+.k-line.k-pair{white-space:nowrap}
 .k-line.dim{opacity:.3;transition:opacity .9s ease}.k-line.lit{opacity:1;transition:opacity .9s ease}
 @container (max-width:700px){
-.k-list{left:6cqw;right:6cqw;top:4.2cqh;width:auto;transform:none}
-.k-line{font-size:6.1cqw;margin:.4em 0 0}
+.k-list{left:6cqw;right:6cqw;top:6.6cqh;width:auto;transform:none}
+.k-line{font-size:5.5cqw;margin:.72em 0 0}
+.k-line.two{max-width:none;white-space:nowrap}
 }
 </style>
 </helmet>
@@ -34,12 +40,12 @@ body{margin:0}
 
 <div class="k-list {{all}}">
 <div class="k-track" ref="{{ tr }}">
-<p class="k-line {{c0}}" aria-label="The web was meant to be open."><span class="k-t {{k0}}">{{a0}}</span><span class="k-rest">{{b0}}</span></p>
-<p class="k-line {{c1}}" aria-label="But strangers couldn't find and trust each other."><span class="k-t {{k1}}">{{a1}}</span><span class="k-rest">{{b1}}</span></p>
+<p class="k-line {{c0}}" aria-label="The web was meant to be open,"><span class="k-t {{k0}}">{{a0}}</span><span class="k-rest">{{b0}}</span></p>
+<p class="k-line k-pair {{c1}}" aria-label="but strangers couldn't find and trust each other."><span class="k-t {{k1p0}}">{{a1p0}}</span><span class="k-rest">{{b1p0}}</span><br class="k-br"><span class="k-t k-g {{k1p1}}">{{a1p1}}</span><span class="k-rest">{{b1p1}}</span><span class="k-t {{k1p2}}">{{a1p2}}</span><span class="k-rest">{{b1p2}}</span><span class="k-t k-g {{k1p3}}">{{a1p3}}</span><span class="k-rest">{{b1p3}}</span><span class="k-t {{k1p4}}">{{a1p4}}</span><span class="k-rest">{{b1p4}}</span></p>
 <p class="k-line {{c2}}" aria-label="So platforms solved it,"><span class="k-t {{k2}}">{{a2}}</span><span class="k-rest">{{b2}}</span></p>
 <p class="k-line {{c3}}" aria-label="locking us in along the way."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
 <p class="k-line {{c4}}" aria-label="Forest returns the web to its roots,"><span class="k-t {{k4}}">{{a4}}</span><span class="k-rest">{{b4}}</span></p>
-<p class="k-line {{c5}}" aria-label="allowing strangers to find and trust each other directly."><span class="k-t {{k5}}">{{a5}}</span><span class="k-rest">{{b5}}</span></p>
+<p class="k-line k-pair {{c5}}" aria-label="allowing strangers to find and trust each other directly."><span class="k-t {{k5p0}}">{{a5p0}}</span><span class="k-rest">{{b5p0}}</span><br class="k-br"><span class="k-t k-g {{k5p1}}">{{a5p1}}</span><span class="k-rest">{{b5p1}}</span><span class="k-t {{k5p2}}">{{a5p2}}</span><span class="k-rest">{{b5p2}}</span><span class="k-t k-g {{k5p3}}">{{a5p3}}</span><span class="k-rest">{{b5p3}}</span><span class="k-t {{k5p4}}">{{a5p4}}</span><span class="k-rest">{{b5p4}}</span></p>
 </div>
 </div>
 
@@ -195,7 +201,8 @@ if (!this.setTr) this.setTr = function (e) { if (e) self.trEl = e; };
 // typing at a reading rhythm, with a short breath after commas and periods
 function typed(text, start, sp) { var t = start, n = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (el < t) break; n = q + 1; } return n; }
 function tdur(text, sp) { var t = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; } return t; }
-var LINES = ['The web was meant to be open.', "But strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
+var LINES = ['The web was meant to be open,', "but strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
+var SEG = { 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
 var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '' };
 for (var i = 0; i < 6; i++) {
 var tx = LINES[i], n = 0, c = '', k = '';
@@ -204,7 +211,11 @@ if (lp) { n = tx.length; c = i === s ? 'lit' : 'dim'; }
 // the first time through: one caret for the whole story, typing line by line
 else if (i < s) { n = tx.length; c = i === s - 1 ? 'prev' : 'old'; }
 else if (i === s) { var sp = Math.min(0.034, 1.7 / tx.length), st0 = 0.3, end = st0 + tdur(tx, sp); n = typed(tx, st0, sp); c = 'cur'; k = (pz || el > end + 0.05) ? 'on bl' : 'on'; }
-out['a' + i] = tx.slice(0, n); out['b' + i] = tx.slice(n); out['c' + i] = c + ((i === 2 || i === 3) ? ' gold' : ''); out['k' + i] = k;
+out['a' + i] = tx.slice(0, n); out['b' + i] = tx.slice(n); out['c' + i] = c + ((i === 2 || i === 3) ? ' gold' : '') + (i === 0 || i === 4 ? ' two' : ''); out['k' + i] = k;
+// lines 2 and 6 are typed in pieces, so "find" and "trust" can carry their own color; the caret rides on the piece being typed
+var parts = SEG[i];
+if (parts) { var off = 0, last = 0, j; for (j = 0; j < parts.length; j++) { if (n > off) last = j; off += parts[j].length; }
+for (j = 0, off = 0; j < parts.length; j++) { var m = Math.max(0, Math.min(parts[j].length, n - off)); out['a' + i + 'p' + j] = parts[j].slice(0, m); out['b' + i + 'p' + j] = parts[j].slice(m); out['k' + i + 'p' + j] = j === last ? k : ''; off += parts[j].length; } }
 }
 // press and hold, or a finger resting still: everything waits until you let go
 out.pdown = function (e) { if (!e || e.button) return; self.pd = { y: e.clientY, moved: false };

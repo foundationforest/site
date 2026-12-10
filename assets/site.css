@@ -21,5 +21,8 @@ main::-webkit-scrollbar { display: none; }
 .mount.dc-boot { opacity: 0; transition: none; }
 .dc-boot *, .dc-boot *::before, .dc-boot *::after { transition: none !important; }
 
-.noscript { max-width: 34em; margin: 30vh auto 0; padding: 0 1.5em; font-size: 1.1rem; line-height: 1.5; }
-.noscript a { color: #a9dcbc; }
+/* the page in plain words, for a browser that runs no scripts */
+.noscript { max-width: 38em; margin: 0 auto; padding: 12vh 1.5em; font-size: 1.05rem; line-height: 1.55; }
+.noscript h1, .noscript h2, .noscript h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; margin: 1.8em 0 .5em; }
+.noscript s { opacity: .6; }
+.noscript a { color: #8fd9af; }
