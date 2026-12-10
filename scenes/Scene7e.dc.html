@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 21</title>
+<title>Scene 7: questions, version 22</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -68,6 +68,9 @@ body{margin:0}
 .s7-it.op .s7-q{color:#8fd9af}
 .s7-root.open .s7-it{opacity:1}
 .s7-pop{display:none}
+.s7-qt{display:inline-block;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.9,.3,1)}
+.s7-it.intro .s7-qt{transform:translate(43cqw,calc(38cqh - 5.9cqw)) scale(2.2) translateX(-50%)}
+.s7-it.v:not(:first-child){transition-delay:.35s}
 .s7-gs{display:none}
 .s7-gsp{display:inline-block;position:absolute;left:7cqw;top:calc(7cqh + 151cqw);font-size:4cqw;padding:.8em 1.9em}
 .s7-foot{left:6cqw;right:6cqw;height:auto;bottom:2cqh;padding-top:4.4cqw;display:flex;align-items:center;gap:4.6cqw}
@@ -96,6 +99,7 @@ body{margin:0}
 }
 @container (max-width:700px) and (min-aspect-ratio: 1/1.9){
 .s7-list{top:4cqh}
+.s7-it.intro .s7-qt{transform:translate(43cqw,calc(41cqh - 4.9cqw)) scale(2.2) translateX(-50%)}
 .s7-it .s7-q{padding:2.4cqw 0}
 .s7-gsp{top:calc(4cqh + 132.7cqw)}
 }
@@ -106,7 +110,7 @@ body{margin:0}
 <ul class="s7-list">
 <sc-for list="{{qs}}" as="q" hint-placeholder-count="9">
 <li class="s7-it {{q.c}}" style="--x: {{q.x}}; --y: {{q.y}}">
-<button class="s7-q" onClick="{{ q.open }}" aria-label="{{q.q}}"><span>{{q.ta}}</span><span class="s7-cr {{q.k}}"></span><span class="s7-rest">{{q.tb}}</span></button>
+<button class="s7-q" onClick="{{ q.open }}" aria-label="{{q.q}}"><span class="s7-qt"><span>{{q.ta}}</span><span class="s7-cr {{q.k}}"></span><span class="s7-rest">{{q.tb}}</span></span></button>
 <span class="s7-ia">{{q.a}}<a class="s7-ln {{q.lc}}" href="{{q.h}}" target="_blank" rel="noopener">{{q.l}}</a>{{q.b}}<button class="s7-ln {{q.cc}}" onClick="{{ q.copy }}">{{q.cp}}</button>{{q.e}}</span>
 </li>
 </sc-for>

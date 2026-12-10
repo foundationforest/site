@@ -55,8 +55,36 @@
     var back = nav && nav.type === 'reload' ? parseInt(sessionStorage.getItem(KEY), 10) || 0 : 0;
     if (back > 0 && back < scenes.length) { current = back; settle(); }
   } catch (e) {}
+  // ---------- a phone keyboard ----------
+  // Typing in the email box, a phone's keyboard can make the page shorter, which would turn the stage into the laptop one.
+  // While a text box has the focus and the width stays the same, the stage keeps its size, and its bottom (where the box is)
+  // sits on the bottom of what is left of the screen.
+  var keyboard = false, before = 0, closing = 0;
+  function typing() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName); }
+  function lift() {
+    var over = keyboard ? Number(root.style.getPropertyValue('--sh')) * scale - scenes[0].clientHeight : 0;
+    root.style.setProperty('--lift', Math.max(0, over / 2).toFixed(1) + 'px');
+  }
+  function unlift() { clearTimeout(closing); keyboard = false; lift(); stage(); settle(); }
+  document.addEventListener('focusin', function () {
+    clearTimeout(closing);
+    if (typing() && !keyboard) { keyboard = true; before = scenes[0].clientHeight; }
+  });
+  document.addEventListener('focusout', function () {
+    setTimeout(function () {
+      if (!keyboard || typing()) return;
+      if (scenes[0].clientHeight >= before - 2) unlift();
+      else closing = setTimeout(unlift, 1000);
+    }, 50);
+  });
+
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () {
+    if (keyboard && window.innerWidth === lastW) {
+      if (!typing() && scenes[0].clientHeight >= before - 2) unlift();
+      else { lift(); settle(); }
+      return;
+    }
     stage();
     if (window.innerWidth !== lastW) { lastW = window.innerWidth; settle(); }
   });
