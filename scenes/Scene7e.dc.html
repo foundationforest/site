@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 20</title>
+<title>Scene 7: questions, version 21</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,12 +18,12 @@ body{margin:0}
 .s7-q{all:unset;cursor:pointer;display:block;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#f7f3e8;transition:color .25s ease}
 .s7-q:hover,.s7-q:focus-visible{color:#8fd9af}
 .s7-rest{opacity:0}
-.s7-cr{position:relative}.s7-cr::after{content:"";position:absolute;left:.02em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s7-cr.on::after{opacity:1}.s7-cr.bl::after{animation:s7-bl 1.06s step-end infinite}
+.s7-cr{position:relative}.s7-cr::after{content:"";position:absolute;left:.1em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s7-cr.on::after{opacity:1}.s7-cr.bl::after{animation:s7-bl 1.06s step-end infinite}
 @keyframes s7-bl{50%{opacity:0}}
 .s7-list{margin:0;padding:0;list-style:none}
-.s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:none;white-space:pre-line;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
+.s7-it{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:none;text-align:center;text-wrap:balance;opacity:0;transform:translate(-50%,-50%) translateY(.6em);transition:opacity .45s ease,transform .9s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.65,0,.25,1),top .9s cubic-bezier(.65,0,.25,1)}
 .s7-it.v{opacity:1;transform:translate(-50%,-50%)}
-.s7-it .s7-q{font-size:2.1cqw}
+.s7-it .s7-q{font-size:2.1cqw;white-space:pre-line}
 .s7-it.intro{left:50%;top:45%;max-width:none;white-space:nowrap;transform:translate(-50%,-50%) scale(2.476)}
 .s7-ia{display:none}
 .s7-root.open .s7-it{opacity:.1}

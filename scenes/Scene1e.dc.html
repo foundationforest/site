@@ -17,9 +17,10 @@ body{margin:0}
 .k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.67cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
 .k-line.cur{opacity:1;transition:opacity .15s ease}.k-line.prev,.k-line.old{opacity:.32}
 .k-rest{opacity:0}
-.k-t.on{border-right:.06em solid currentColor;margin-right:-.06em}
-.k-t.on.bl{animation:kb 1.06s step-end infinite}
-@keyframes kb{50%{border-right-color:transparent}}
+/* the typing line: drawn just after the last letter typed, a hair clear of it, taking no room */
+.k-t.on::after{content:"";display:inline-block;width:.06em;height:.86em;margin:0 -.16em 0 .1em;vertical-align:-.06em;background:currentColor}
+.k-t.on.bl::after{animation:kb 1.06s step-end infinite}
+@keyframes kb{50%{opacity:0}}
 .k-line.gold{color:#e4c47e}
 /* the two words the whole story turns on, in Forest's green both times they come up */
 .k-g{color:#8fd9af}
