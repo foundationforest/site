@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 3: you look for something, version 14</title>
+<title>Scene 3: you look for something, version 16</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -106,6 +106,8 @@ body{margin:0}
 .pc-t{font-size:.98em}
 .l-next{width:6cqw;height:6cqw;margin-left:-3cqw;bottom:.6cqh}
 }
+/* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
+.l-cr::after{display:none}
 </style>
 </helmet>
 <div class="l-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -223,7 +225,7 @@ var ASKS = [
 { t: 'A photographer for Saturday', x: '44%', y: '40%', px: '38%', py: '41%', r: '-1.2deg' },
 { t: 'A math tutor for my son', x: '2%', y: '53%', px: '1%', py: '54%', r: '-.8deg' },
 { t: 'A used bike under $200', x: '48%', y: '65%', px: '44%', py: '67%', r: '1.4deg' },
-{ t: 'Plan a week in Japan for two', x: '13%', y: '79%', px: '6%', py: '81%', r: '-1deg', big: 1 }
+{ t: 'A local tour guide in Tokyo', x: '13%', y: '79%', px: '6%', py: '81%', r: '-1deg', big: 1 }
 ];
 // what the AI first comes back with: real offers, wrong taste
 var ONE = [
@@ -242,12 +244,12 @@ var REAL = [
 { tag: 'Catering', t: 'Elotes El Güero', r: '9.7', n: '64 reviews', p: '$300', col: '#ef9a82', d: 'M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4.5 3.5 4.5' },
 { tag: 'Bakery', t: 'Homemade cake\n(safe for face shoving)', r: '9.9', n: '96 reviews', p: '$50', col: '#f4b6c8', d: 'M4 20h16M5.5 20v-6h13v6M7.5 14v-3h9v3M12 11V8.5M12 5.2c1 .9 1 2 0 3-1-1-1-2.1 0-3z' }
 ];
-function typed(text, start, sp, t) { var tt = start, n = 0; for (var q = 0; q < text.length; q++) { tt += sp; if (q > 0 && /[,.?]/.test(text[q - 1])) tt += 0.14; if (t < tt) break; n = q + 1; } return n; }
+function typed(text, start, sp, t, flow) { var tt = start, n = 0; for (var q = 0; q < text.length; q++) { if (!(flow && text[q] === ' ')) tt += sp; if (q > 0 && /[,.?]/.test(text[q - 1])) tt += 0.14; if (t < tt) break; n = q + 1; } return n; }
 // the AI's last line arrives word by word, the way an answer streams in
 function words(text, start, per) { return text.split(' ').map(function (w, i, a) { return { t: w + (i < a.length - 1 ? ' ' : ''), v: d >= start + i * per ? 'v' : '' }; }); }
-var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T);
-var H = "Find who's actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T);
-var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'Just ask the AI you already use.']];
+var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T, 1);
+var H = "Find who's actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T, 1);
+var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'All inside the AI you already use.']];
 // the party: typed big, sent, answered, interrupted, answered again
 var P1 = 'Plan me a Mexican party for 50', P2a = 'Bro?', P2b = ' A real Mexican party.';
 var placeholder = d < 1.0, n1 = typed(P1, 1.0, 0.05, d);

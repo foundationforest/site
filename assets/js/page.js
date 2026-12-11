@@ -27,12 +27,34 @@
     Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return Math.min(3, realDpr() * Math.max(1, scale)); } });
   } catch (e) { /* keep the real one */ }
 
+  // A phone draws its stage at the screen's real size, with no zoom, so the words come out sharp: the boards are
+  // sized in parts of their stage, so they look the same. A wider screen, or a big tablet held upright (whose real
+  // size would pass for a laptop's), draws the stage at its set size and zooms it to fit.
+  var st = { native: false, sh: 0, my: 0 };
   function stage() {
     var W = scenes[0].clientWidth, H = scenes[0].clientHeight;
     if (!W || !H) return;
     var s = H / W > 1.15 ? TALL : WIDE;
+    if (s === TALL) {
+      var lo = s.min / s.w, hi = s.max / s.w, sw = W, sh = H;
+      if (H / W > hi) sh = Math.round(W * hi);
+      else if (H / W < lo) sw = Math.round(H / lo);
+    }
+    if (s === TALL && sw < 690) {
+      scale = 1;
+      st = { native: true, sh: sh, my: Math.round((H - sh) / 2) };
+      root.classList.add('native');
+      root.style.setProperty('--sw', sw);
+      root.style.setProperty('--sh', sh);
+      root.style.setProperty('--sc', 1);
+      root.style.setProperty('--mx', Math.round((W - sw) / 2) + 'px');
+      root.style.setProperty('--my', st.my + 'px');
+      return;
+    }
     var h = Math.round(Math.min(s.max, Math.max(s.min, s.w * H / W)));
     scale = Math.min(W / s.w, H / h);
+    st = { native: false, sh: h, my: 0 };
+    root.classList.remove('native');
     root.style.setProperty('--sw', s.w);
     root.style.setProperty('--sh', h);
     root.style.setProperty('--sc', scale.toFixed(4));
@@ -62,8 +84,10 @@
   var keyboard = false, before = 0, closing = 0;
   function typing() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName); }
   function lift() {
-    var over = keyboard ? Number(root.style.getPropertyValue('--sh')) * scale - scenes[0].clientHeight : 0;
-    root.style.setProperty('--lift', Math.max(0, over / 2).toFixed(1) + 'px');
+    var H = scenes[0].clientHeight, up = 0;
+    if (keyboard) up = st.native ? st.my + st.sh - H : (st.sh * scale - H) / 2;
+    if (up > 0) up += 14; // a little air between the email box and the keyboard
+    root.style.setProperty('--lift', Math.max(0, Math.round(up)) + 'px');
   }
   function unlift() { clearTimeout(closing); keyboard = false; lift(); stage(); settle(); }
   document.addEventListener('focusin', function () {

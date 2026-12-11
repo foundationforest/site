@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 22</title>
+<title>Scene 7: questions, version 24</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -70,7 +70,13 @@ body{margin:0}
 .s7-pop{display:none}
 .s7-qt{display:inline-block;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.9,.3,1)}
 .s7-it.intro .s7-qt{transform:translate(43cqw,calc(38cqh - 5.9cqw)) scale(2.2) translateX(-50%)}
-.s7-it.v:not(:first-child){transition-delay:.35s}
+.s7-foot .s7-sub .s7-in{top:0;height:100%;width:calc(100% - 7.6cqw);padding:0 0 0 3.4cqw;font-size:16px;transform:none}
+.s7-links{max-width:40cqw;overflow:hidden;transition:opacity .25s ease,max-width .45s cubic-bezier(.4,0,.2,1),margin .45s cubic-bezier(.4,0,.2,1)}
+.s7-foot:focus-within .s7-links{max-width:0;opacity:0;margin-right:-4.6cqw;pointer-events:none}
+.s7-it{transition:opacity .7s ease,transform .9s cubic-bezier(.3,.9,.3,1)}
+.s7-it:not(:first-child):not(.v){transform:translateY(.5em)}
+.s7-gsp{transform:translateY(.4em);transition:opacity .9s ease,transform 1s cubic-bezier(.3,.9,.3,1)}
+.s7-gsp.v{transform:none}
 .s7-gs{display:none}
 .s7-gsp{display:inline-block;position:absolute;left:7cqw;top:calc(7cqh + 151cqw);font-size:4cqw;padding:.8em 1.9em}
 .s7-foot{left:6cqw;right:6cqw;height:auto;bottom:2cqh;padding-top:4.4cqw;display:flex;align-items:center;gap:4.6cqw}
@@ -103,9 +109,11 @@ body{margin:0}
 .s7-it .s7-q{padding:2.4cqw 0}
 .s7-gsp{top:calc(4cqh + 132.7cqw)}
 }
+/* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
+.s7-cr::after{display:none}
 </style>
 </helmet>
-<div class="s7-root {{open}}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+<div class="s7-root {{open}}" ref="{{ rootRef }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
 
 <ul class="s7-list">
 <sc-for list="{{qs}}" as="q" hint-placeholder-count="9">
@@ -115,7 +123,7 @@ body{margin:0}
 </li>
 </sc-for>
 </ul>
-<a class="s7-gsp {{foot}}" href="https://app.forest.foundation" target="_blank" rel="noopener">Get started</a>
+<a class="s7-gsp {{gs}}" href="https://app.forest.foundation" target="_blank" rel="noopener">Get started</a>
 
 <div class="s7-pop {{popOn}}" onClick="{{ close }}" role="dialog" aria-label="{{popQ}}">
 <div class="s7-card">
@@ -145,11 +153,11 @@ class Component extends DCLogic {
 faq() {
 // where each one sits on a laptop: three rows, every question centered on its spot; the catch first, at the top in the middle
 return [
-{ q: 'What’s the catch?', a: 'There isn’t one. The technology to run this costs cents per person. Platforms charge far more to pay for acquiring users, big teams, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
+{ q: 'What’s the catch?', a: 'There isn’t one. The technology itself costs cents per person. Platforms charge high fees to pay for big teams, marketing, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
 { q: 'Has anyone done this before?', a: 'Earlier attempts failed because they were too hard to use, and scammers were hard to stop. Now a one-time check keeps everyone accountable, and your AI makes it easy to use.', x: '19cqw', y: '25cqh' },
 { q: 'Won’t Forest become the next platform?', a: 'No, it can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
 { q: 'Do I have to start from zero?', a: 'Your trust grows as you connect with trustworthy people, and it carries across all your profiles. But reviews start fresh in each one, so ask people who know your work to review you there.', x: '19cqw', y: '48cqh' },
-{ q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Someone buying your bike sees your reviews as a seller, and nothing about any of your other profiles.', x: '50cqw', y: '48cqh' },
+{ q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Your piano teacher only sees you as a student, not that you’re also selling your bike or hiring a plumber.', x: '50cqw', y: '48cqh' },
 { q: 'What if someone scams me?', a: 'Forest can’t get your money back, since it never holds it. But you can report them. Reports follow that person across all their profiles, warning everyone else and pushing them to make it right. Later, guarantee or insurance services could step in to cover this.', x: '81cqw', y: '48cqh' },
 { q: 'What information does Forest keep?', a: 'Only Forest’s verification service keeps what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '19cqw', y: '71cqh' },
 { q: 'Who’s behind this?', a: 'A non-profit foundation with the goal of a more simple, fair and efficient economy. For now it’s one founder, with the hope that more people join in and make it better.', x: '50cqw', y: '71cqh' },
@@ -160,22 +168,25 @@ return [
 componentDidMount() {
 var self = this;
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-this.vt = still ? 5 : 0; this.last = performance.now();
+this.vt = still ? 6 : 0; this.last = performance.now();
 setTimeout(function () { self.setState({ T: self.vt }); }, 40);
 this.onKey = function (e) { var o = (self.state || {}).open; if (e.key === 'Escape' && o !== undefined && o !== null) self.setState({ open: null }); };
 window.addEventListener('keydown', this.onKey);
 if (still) return;
 // it plays once: the first question types big, settles at the top, and the rest come in quickly around it
-this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 5) clearInterval(self.timer); }, 40);
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); if (self.vt > 6) clearInterval(self.timer); }, 40);
 }
 componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.subT); clearTimeout(this.cpT); window.removeEventListener('keydown', this.onKey); }
 renderVals() {
-var self = this, s = this.state || {}, T = s.T === undefined ? 5 : s.T, F = this.faq(), open = (s.open === undefined ? null : s.open);
-function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
+var self = this, s = this.state || {}, T = s.T === undefined ? 6 : s.T, F = this.faq(), open = (s.open === undefined ? null : s.open);
+function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { if (text[q] !== ' ') t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
 // where each question breaks on a laptop: after these words, always (a phone shows each on one line)
 var LN1 = ['Has anyone done', 'Won’t Forest become', 'Do I have to', 'Why a separate', 'What if someone', 'What information', 'Where can I'];
 function brk(q) { for (var j = 0; j < LN1.length; j++) if (q.indexOf(LN1[j] + ' ') === 0) return LN1[j] + '\n' + q.slice(LN1[j].length + 1); return q; }
-var H = F[0].q, hs = 0.3, hn = typed(H, hs, 0.05), SETTLE = 1.9;
+// a phone plays it a little slower: the catch settles, then the questions one by one, then Get started, then the footer
+if (!this.rootRef) this.rootRef = function (e) { self.rootEl = e; };
+var N = !!(this.rootEl && this.rootEl.clientWidth < 700);
+var H = F[0].q, hs = 0.3, hn = typed(H, hs, 0.05), SETTLE = N ? 2.1 : 1.9;
 // one opens at a time; choosing the open one again closes it
 function toggle(i) { return function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); self.setState({ open: open === i ? null : i }); }; }
 if (!this.onClose) this.onClose = function () { self.setState({ open: null }); };
@@ -201,12 +212,12 @@ var o = open === null ? null : F[open];
 return {
 open: open === null ? '' : 'open',
 qs: F.map(function (f, i) {
-var first = i === 0, c = first ? (T >= hs - 0.1 ? 'v' : '') + (T < SETTLE ? ' intro' : '') : (T >= SETTLE + 0.35 + (i - 1) * 0.09 ? 'v' : '');
+var first = i === 0, c = first ? (T >= hs - 0.1 ? 'v' : '') + (T < SETTLE ? ' intro' : '') : (T >= (N ? SETTLE + 0.8 + (i - 1) * 0.13 : SETTLE + 0.35 + (i - 1) * 0.09) ? 'v' : '');
 if (open === i) c += ' op';
 return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : brk(f.q), tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
-foot: T >= SETTLE + 1.3 ? 'v' : '', sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+foot: T >= (N ? 4.85 : SETTLE + 1.3) ? 'v' : '', gs: T >= (N ? 4.35 : SETTLE + 1.3) ? 'v' : '', rootRef: this.rootRef, sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
 }

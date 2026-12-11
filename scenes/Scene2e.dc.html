@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 2: you offer something, version 14</title>
+<title>Scene 2: you offer something, version 16</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -67,6 +67,8 @@ body{margin:0}
 .o-row{margin:0 0 .8em}.o-pain{font-size:4cqw}.o-ans{font-size:5.4cqw;margin-top:.05em}
 .o-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
 }
+/* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
+.o-cr::after{display:none}
 </style>
 </helmet>
 <div class="o-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -142,7 +144,7 @@ renderVals() {
 var self = this;
 if (!this.setCloud) this.setCloud = function (e) { if (e) self.cloudEl = e; };
 var s = this.state || {}, T = s.T === undefined ? 15.2 : s.T, O = this.offers(), n = O.length;
-function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
+function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { if (text[q] !== ' ') t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
 var Q = 'Offering something?', qn = typed(Q, 0.4, 0.05);
 var H = 'Get found for being good.', hs = 5.5, hn = typed(H, hs, 0.045);
 var ROWS = [['Building a website, posting everywhere', 'Post once.'], ['Buying ads, chasing followers', 'Good reviews get you found.'], ['High fees', 'Keep what you earn.']];

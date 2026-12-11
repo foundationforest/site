@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 5: the film, version 4, with the arrow</title>
+<title>Scene 5: the film, version 6, with the arrow</title>
 <script src="./support.js"></script>
 <script src="/_blob/dd822d0b736c5678e765a6935407ca0e"></script>
 </head>
@@ -59,6 +59,8 @@ body{margin:0}
 .f5-bar{bottom:auto;top:calc(22cqh + 95cqw - 6cqw);height:6cqw}
 .f5-next{width:8cqw;height:8cqw;margin-left:-4cqw;bottom:2.2cqh}
 }
+/* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
+.f5-cr::after{display:none}
 </style>
 </helmet>
 <div class="f5-root" ref="{{ root }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -178,7 +180,7 @@ self.started = true;
 var n = 0, Q = 'How can this work?';
 self.setState({ qk: 'on', bar: true });
 self.sndT = setTimeout(function () { self.setState({ mini: true }); }, 3000);
-var step = function () { n++; self.setState({ qn: n }); if (n < Q.length) self.qT = setTimeout(step, 50); else { self.setState({ qk: 'on bl' }); self.qT = setTimeout(function () { self.setState({ qk: '' }); }, 1300); } };
+var step = function () { n++; while (Q[n - 1] === ' ' && n < Q.length) n++; self.setState({ qn: n }); if (n < Q.length) self.qT = setTimeout(step, 50); else { self.setState({ qk: 'on bl' }); self.qT = setTimeout(function () { self.setState({ qk: '' }); }, 1300); } };
 self.qT = setTimeout(step, 400);
 };
 self.go = function () {
