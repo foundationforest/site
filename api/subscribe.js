@@ -5,13 +5,13 @@
 const SEGMENT = process.env.RESEND_SEGMENT_ID || '534fec7f-4776-42be-9a60-9fa0c559fc73';
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
-// Only this site's own pages (and its own Vercel previews, which end -forestfoundation.vercel.app)
-// may call it from a browser. Any other *.vercel.app site is anyone's.
+// Only this site's own pages may call it from a browser. No *.vercel.app address is allowed: anyone
+// can name a Vercel project so that its address ends like ours. Test the form from localhost.
 function allowed(origin) {
   if (!origin) return true;
   try {
     const host = new URL(origin).hostname;
-    return host === 'forest.foundation' || host.endsWith('.forest.foundation') || host.endsWith('-forestfoundation.vercel.app') || host === 'localhost' || host === '127.0.0.1';
+    return host === 'forest.foundation' || host.endsWith('.forest.foundation') || host === 'localhost' || host === '127.0.0.1';
   } catch {
     return false;
   }
@@ -44,7 +44,8 @@ module.exports = async (req, res) => {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}` },
       });
-      if (added.ok) return res.status(200).json({ ok: true });
+      // Already on the list too: signing up twice is still fine.
+      if (added.ok || ((added.status === 409 || added.status === 422) && /already|exist/i.test(await added.text()))) return res.status(200).json({ ok: true });
       console.error(`subscribe: Resend answered ${added.status} adding a contact to the list`);
       return res.status(502).json({ ok: false });
     }
