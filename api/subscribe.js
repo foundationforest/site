@@ -5,12 +5,13 @@
 const SEGMENT = process.env.RESEND_SEGMENT_ID || '534fec7f-4776-42be-9a60-9fa0c559fc73';
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
-// Only this site's own pages (and its Vercel previews) may call it from a browser.
+// Only this site's own pages (and its own Vercel previews, which end -forestfoundation.vercel.app)
+// may call it from a browser. Any other *.vercel.app site is anyone's.
 function allowed(origin) {
   if (!origin) return true;
   try {
     const host = new URL(origin).hostname;
-    return host === 'forest.foundation' || host.endsWith('.forest.foundation') || host.endsWith('.vercel.app') || host === 'localhost' || host === '127.0.0.1';
+    return host === 'forest.foundation' || host.endsWith('.forest.foundation') || host.endsWith('-forestfoundation.vercel.app') || host === 'localhost' || host === '127.0.0.1';
   } catch {
     return false;
   }
@@ -38,11 +39,14 @@ module.exports = async (req, res) => {
     const text = await r.text();
     // Already a contact (say, from writing to support): just add them to the list. Signing up twice is fine.
     if ((r.status === 409 || r.status === 422) && /already|exist/i.test(text)) {
-      await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${SEGMENT}`, {
+      // Thanks only once the address is really on the list.
+      const added = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${SEGMENT}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}` },
-      }).catch(() => {});
-      return res.status(200).json({ ok: true });
+      });
+      if (added.ok) return res.status(200).json({ ok: true });
+      console.error(`subscribe: Resend answered ${added.status} adding a contact to the list`);
+      return res.status(502).json({ ok: false });
     }
     console.error(`subscribe: Resend answered ${r.status}`);
     return res.status(502).json({ ok: false });
