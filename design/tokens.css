@@ -46,6 +46,13 @@
   --gold: #e4c47e;
   --gold-struck: #ad9a6c;
 
+  /* Tints: the colour of each kind of listing on the cards in the scenes (catering and car repair,
+     live music and the bike, event rentals and piano lessons). The plan gives each category its
+     colour from here, since a category has no number any more. More tints come with more categories. */
+  --tint-coral: #ef9a82;
+  --tint-sky: #aacaf0;
+  --tint-lavender: #cdbde9;
+
   /* ---------- type ---------- */
 
   /* Headings, questions, the big words on every scene. A variable font; set font-variation-settings: 'SOFT' 100 with it. */
@@ -118,6 +125,8 @@
   --ease-glide: cubic-bezier(0.65, 0, 0.25, 1);
   /* A small overshoot, for things that pop in: the crossed-out words, the asks on scene 3. */
   --ease-pop: cubic-bezier(0.3, 1.3, 0.45, 1);
+  /* The plain ease in and out, used six times in the scenes for small moves and fades. */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* ---------- screens ---------- */
   /* CSS variables can't be used inside @media, so these are for reading, and for scripts.
