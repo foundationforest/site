@@ -13,8 +13,10 @@
 body{margin:0}
 .k-root{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 .k-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.k-list{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:41cqw}
-.k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.67cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.k-list{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:43cqw}
+.k-br.k-lap{display:none}
+@container (min-width:701px){.k-line{margin-bottom:.42em}.k-line:nth-child(2),.k-line:nth-child(4){margin-bottom:1.05em}}
+.k-line{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:2.6cqw;margin:0 0 .5em;text-wrap:balance;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
 .k-line.cur{opacity:1;transition:opacity .15s ease}.k-line.prev,.k-line.old{opacity:.32}
 .k-rest{opacity:0}
 /* the typing line: drawn just after the last letter typed, a hair clear of it, taking no room */
@@ -52,7 +54,7 @@ body{margin:0}
 <p class="k-line k-pair {{c0}}" aria-label="The web was meant to be open,"><span class="k-t {{k0p0}}">{{a0p0}}</span><span class="k-rest">{{b0p0}}</span><br class="k-br k-lap"><span class="k-t {{k0p1}}">{{a0p1}}</span><span class="k-rest">{{b0p1}}</span></p>
 <p class="k-line k-pair {{c1}}" aria-label="but strangers couldn't find and trust each other."><span class="k-t {{k1p0}}">{{a1p0}}</span><span class="k-rest">{{b1p0}}</span><br class="k-br"><span class="k-t k-g {{k1p1}}">{{a1p1}}</span><span class="k-rest">{{b1p1}}</span><span class="k-t {{k1p2}}">{{a1p2}}</span><span class="k-rest">{{b1p2}}</span><span class="k-t k-g {{k1p3}}">{{a1p3}}</span><span class="k-rest">{{b1p3}}</span><span class="k-t {{k1p4}}">{{a1p4}}</span><span class="k-rest">{{b1p4}}</span></p>
 <p class="k-line {{c2}}" aria-label="So platforms solved it,"><span class="k-t {{k2}}">{{a2}}</span><span class="k-rest">{{b2}}</span></p>
-<p class="k-line {{c3}}" aria-label="locking us in along the way."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
+<p class="k-line {{c3}}" aria-label="but now everything goes through them."><span class="k-t {{k3}}">{{a3}}</span><span class="k-rest">{{b3}}</span></p>
 <p class="k-line k-pair {{c4}}" aria-label="Forest returns the web to its roots,"><span class="k-t {{k4p0}}">{{a4p0}}</span><span class="k-rest">{{b4p0}}</span><br class="k-br k-lap"><span class="k-t {{k4p1}}">{{a4p1}}</span><span class="k-rest">{{b4p1}}</span></p>
 <p class="k-line k-pair {{c5}}" aria-label="allowing strangers to find and trust each other directly."><span class="k-t {{k5p0}}">{{a5p0}}</span><span class="k-rest">{{b5p0}}</span><br class="k-br"><span class="k-t k-g {{k5p1}}">{{a5p1}}</span><span class="k-rest">{{b5p1}}</span><span class="k-t {{k5p2}}">{{a5p2}}</span><span class="k-rest">{{b5p2}}</span><span class="k-t k-g {{k5p3}}">{{a5p3}}</span><span class="k-rest">{{b5p3}}</span><span class="k-t {{k5p4}}">{{a5p4}}</span><span class="k-rest">{{b5p4}}</span></p>
 </div>
@@ -210,7 +212,7 @@ if (!this.setTr) this.setTr = function (e) { if (e) self.trEl = e; };
 // typing at a reading rhythm, with a short breath after commas and periods
 function typed(text, start, sp) { var t = start, n = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (el < t) break; n = q + 1; } return n; }
 function tdur(text, sp) { var t = 0; for (var q = 0; q < text.length; q++) { t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; } return t; }
-var LINES = ['The web was meant to be open,', "but strangers couldn't find and trust each other.", 'So platforms solved it,', 'locking us in along the way.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
+var LINES = ['The web was meant to be open,', "but strangers couldn't find and trust each other.", 'So platforms solved it,', 'but now everything goes through them.', 'Forest returns the web to its roots,', 'allowing strangers to find and trust each other directly.'];
 var SEG = { 0: ['The web was ', 'meant to be open,'], 4: ['Forest returns ', 'the web to its roots,'], 1: ["but strangers couldn't ", 'find', ' and ', 'trust', ' each other.'], 5: ['allowing strangers to ', 'find', ' and ', 'trust', ' each other directly.'] };
 if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
 var out = { cv: this.setCv, tr: this.setTr, all: lp ? 'all' : '', nx: (lp || (s === 5 && el > 2.6)) ? 'v' : '', next: this.goNext };

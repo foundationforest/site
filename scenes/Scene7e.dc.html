@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 24</title>
+<title>Scene 7: questions, version 26</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -111,6 +111,7 @@ body{margin:0}
 }
 /* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
 .s7-cr::after{display:none}
+.s7-gs,.s7-gsp{background:linear-gradient(180deg,#b3ebcb,#82d3a6);color:#0f3325}
 </style>
 </helmet>
 <div class="s7-root {{open}}" ref="{{ rootRef }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -153,16 +154,16 @@ class Component extends DCLogic {
 faq() {
 // where each one sits on a laptop: three rows, every question centered on its spot; the catch first, at the top in the middle
 return [
-{ q: 'What’s the catch?', a: 'There isn’t one. The technology itself costs cents per person. Platforms charge high fees to pay for big teams, marketing, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
+{ q: 'What’s the catch?', a: 'There isn’t one. The technology to run this costs cents per person. Platforms charge high fees to pay for big teams, marketing, and profits for their owners. Forest has none of those, so it stays cheap and simple.', x: '50cqw', y: '25cqh' },
 { q: 'Has anyone done this before?', a: 'Earlier attempts failed because they were too hard to use, and scammers were hard to stop. Now a one-time check keeps everyone accountable, and your AI makes it easy to use.', x: '19cqw', y: '25cqh' },
 { q: 'Won’t Forest become the next platform?', a: 'No, it can’t lock you in. Your profiles belong to you, and reviews are open for anyone to read. If Forest ever misbehaves, or a better service appears, you can switch without losing anything.', x: '81cqw', y: '25cqh' },
-{ q: 'Do I have to start from zero?', a: 'Your trust grows as you connect with trustworthy people, and it carries across all your profiles. But reviews start fresh in each one, so ask people who know your work to review you there.', x: '19cqw', y: '48cqh' },
+{ q: 'Do I have to start from zero?', a: 'Start by connecting with people you know and trust. Your trust grows with theirs and carries across all your profiles. Reviews start fresh in each one, so ask people who know your work to review you there.', x: '19cqw', y: '48cqh' },
 { q: 'Why a separate profile for everything?', a: 'So nobody sees everything you do. Your piano teacher only sees you as a student, not that you’re also selling your bike or hiring a plumber.', x: '50cqw', y: '48cqh' },
 { q: 'What if someone scams me?', a: 'Forest can’t get your money back, since it never holds it. But you can report them. Reports follow that person across all their profiles, warning everyone else and pushing them to make it right. Later, guarantee or insurance services could step in to cover this.', x: '81cqw', y: '48cqh' },
 { q: 'What information does Forest keep?', a: 'Only Forest’s verification service keeps what it takes to make sure nobody gets verified twice. Everything else is either public for anyone to see, or locked so only the people it belongs to can read it.', x: '19cqw', y: '71cqh' },
 { q: 'Who’s behind this?', a: 'A non-profit foundation with the goal of a more simple, fair and efficient economy. For now it’s one founder, with the hope that more people join in and make it better.', x: '50cqw', y: '71cqh' },
 // the last one carries a link and a copy action: a is the words before the link, b the words between, e the words after
-{ q: 'Where can I learn more?', a: 'Everything is documented on ', l: 'GitHub', h: 'https://github.com/foundationforest', b: '. Or ', cp: 'copy this', e: ' into your AI and ask it anything about Forest.', x: '81cqw', y: '71cqh' }
+{ q: 'Where can I learn more?', a: 'Everything is documented on ', l: 'GitHub', h: 'https://github.com/foundationforest', b: '. Or ', cp: 'copy this', e: ' into your AI. It’s all of Forest’s context in one place, so you can ask it anything.', x: '81cqw', y: '71cqh' }
 ];
 }
 componentDidMount() {

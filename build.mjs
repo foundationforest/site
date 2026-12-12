@@ -131,7 +131,7 @@ const BOARDS = [
   ['Scene3e', 's3', 'Looking for something'],
   ['Scene4e', 's4', 'Start'],
   ['Scene5e', 's5', 'How can this work?'],
-  ['Scene6e', 's6', 'Where we are'],
+  ['Scene6e', 's6', 'Where it stands'],
   ['Scene7e', 's7', 'Questions'],
 ];
 
@@ -277,7 +277,7 @@ function words() {
     { h2: 'How can this work?' },
     { p: 'What the short film on the page says:' },
     ...need([...film.matchAll(/subs:\[(\[.*?\])\]/g)].map((m) => ({ p: js(`[${m[1]}]`).map((x) => x[2]).join(' ') })), "the film's words"),
-    { h2: 'Where we are' },
+    { h2: 'Where it stands' },
     { p: [grab(s6, /class="s6-p s6-p0[^"]*" aria-label="([^"]+)"/, "slide 6's first line"), ...need([...s6.matchAll(/<p class="s6-p \{\{p[23]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
     { ul: js(grab(s6, /this\.R = (\[[\s\S]*?\n\])\)/, 'the layers')).map((r) => `${r.n}: ${r.t} ${r.url}`) },
     { h2: 'Questions' },
