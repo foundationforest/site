@@ -139,8 +139,8 @@ const BOARDS = [
 // A board that loads one not listed here stops the build: add the file to assets/ and a line here.
 const ASSETS = {
   e2561a943b292f1ed6fed82a8fd01903: '/js/three.min.js',
-  'dd822d0b736c5678e765a6935407ca0e': '/film/forest-film.js',
-  '55d57e2fae2cc6febdd91b91857da9fd': '/film/landing-sound.mp4',
+  '9e88f0461ccf09605f18b4ceeaf4a1ad': '/film/forest-film.js',
+  '499bf76fcf799980f4e5ea583bd7904d': '/film/landing-sound.mp4',
 };
 const blobs = (s, file) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (_, id) => {
   if (!ASSETS[id]) throw new Error(`${file} loads /_blob/${id}, which build.mjs doesn't know. Add the file to assets/ and to ASSETS.`);

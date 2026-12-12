@@ -63,7 +63,7 @@ body{margin:0}
 }
 /* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
 .s4-cr::after{display:none}
-.s4-btn{background:linear-gradient(180deg,#b3ebcb,#82d3a6);color:#0f3325}
+.s4-btn{background:linear-gradient(180deg,#b3ebcb,#82d3a6);color:#123b2b}
 </style>
 </helmet>
 <div class="s4-root" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -323,7 +323,7 @@ cv: this.setCv,
 l1a: L1.slice(0, n1), l1b: L1.slice(n1), k1: hn <= L1.length ? hk : '', l2a: L2.slice(0, n2), l2b: L2.slice(n2), k2: hn > L1.length ? hk : '',
 left: this.setLeft,
 btn: T >= 5.9 ? 'v' : '', aside: T >= 7.1 ? 'aside' : '', cvOn: T >= T0 - 0.3 ? 'on' : '',
-promises: ['Nothing to download', 'Never locked in', 'Private by design', 'Non-profit and open source'].map(function (t, k) { return { t: t, c: T >= 2.7 + k * 0.8 ? 'v' : '' }; }),
+promises: ['Nothing to download', 'You own your profiles', 'Private by design', 'Non-profit and open source'].map(function (t, k) { return { t: t, c: T >= 2.7 + k * 0.8 ? 'v' : '' }; }),
 cap: on ? '' : 'off', ca: C.slice(0, cn), cb: C.slice(cn), ck: !on ? '' : (cn < C.length ? 'on' : 'on bl'),
 dotsC: run ? '' : 'off', dots: STEPS.map(function (x, k) { return { c: on && k === cur ? 'on' : '' }; })
 };

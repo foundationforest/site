@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 5: the film, version 6, with the arrow</title>
+<title>Scene 5: the film, version 7, with the arrow</title>
 <script src="./support.js"></script>
-<script src="/_blob/dd822d0b736c5678e765a6935407ca0e"></script>
+<script src="/_blob/9e88f0461ccf09605f18b4ceeaf4a1ad"></script>
 </head>
 <body>
 <x-dc>
@@ -82,7 +82,7 @@ var self = this;
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function boot() {
 if (!window.ForestFilm || !self.filmEl || !self.rootEl || !self.sndEl || !self.barEl) { self.bootT = setTimeout(boot, 60); return; }
-self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/55d57e2fae2cc6febdd91b91857da9fd', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
+self.p = window.ForestFilm.play(self.filmEl, { audio: '/_blob/499bf76fcf799980f4e5ea583bd7904d', onEnd: function () { self.ended = true; self.setState({ end: true, paused: false }); } });
 // on a narrow screen the words go under the picture, the names in it are drawn a little bigger, and the question is the page's; turning a
 // phone sideways switches back to the wide way, and upright again switches to the narrow one
 self.narrow = null;
@@ -98,7 +98,7 @@ if (window.ResizeObserver) { self.ro = new ResizeObserver(function () { self.fit
 // the seek line fills as the film plays
 var tick = function () {
 if (self.p && self.fillEl) {
-var f = Math.min(1, self.p.time / self.p.duration), nr = self.p.time >= 88;
+var f = Math.min(1, self.p.time / self.p.duration), nr = self.p.time >= 89.1;
 if (nr !== !!self.near) { self.near = nr; self.setState({ near: nr }); }
 self.fillEl.style.width = (f * 100).toFixed(2) + '%';
 self.barEl.setAttribute('aria-valuenow', Math.round(f * 100));
@@ -149,8 +149,8 @@ self.inT = setTimeout(self.land, 1800);
 };
 // then it glides to its corner as just the icon, and the film starts as it lands
 self.land = function () {
-clearTimeout(self.inT);
 if (!self.introing || self.landing) return;
+clearTimeout(self.inT);
 self.landing = true;
 var b = self.sndEl, from = b.style.transform, sp = b.querySelector('span');
 var w0 = sp ? sp.offsetWidth : 0, g0 = getComputedStyle(b).columnGap;

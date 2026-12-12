@@ -219,13 +219,14 @@ var looped = T >= FIRST, L = looped ? (T - FIRST) % LOOP : 0;
 // e runs from the demo's start; d from when the box is ready to type in, after the names
 var e = looped ? L - CL : T - DEMO0, d = e - SH, ct = looped ? L : T;
 var ASKS = [
-{ t: 'A dog sitter this weekend', x: '3%', y: '5%', px: '2%', py: '3%', r: '-1.5deg' },
-{ t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '15%', r: '1.8deg' },
-{ t: 'Someone to fix my AC today', x: '11%', y: '27%', px: '8%', py: '28%', r: '1deg' },
-{ t: 'A photographer for Saturday', x: '44%', y: '40%', px: '38%', py: '41%', r: '-1.2deg' },
-{ t: 'A math tutor for my son', x: '2%', y: '53%', px: '1%', py: '54%', r: '-.8deg' },
-{ t: 'A used bike under $200', x: '48%', y: '65%', px: '44%', py: '67%', r: '1.4deg' },
-{ t: 'A local tour guide in Tokyo', x: '13%', y: '79%', px: '6%', py: '81%', r: '-1deg', big: 1 }
+{ t: 'A dog sitter this weekend', x: '3%', y: '4%', px: '2%', py: '2%', r: '-1.5deg' },
+{ t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '13%', r: '1.8deg' },
+{ t: 'Someone to fix my AC today', x: '11%', y: '24%', px: '8%', py: '24%', r: '1deg' },
+{ t: 'A photographer for my wedding', x: '40%', y: '35%', px: '30%', py: '35%', r: '-1.2deg' },
+{ t: 'A driver for Saturday night', x: '2%', y: '46%', px: '1%', py: '46%', r: '-.8deg' },
+{ t: 'A math tutor for my son', x: '50%', y: '57%', px: '44%', py: '57%', r: '1.4deg' },
+{ t: 'Someone to kill a spider. Now.', x: '9%', y: '68%', px: '4%', py: '68%', r: '1deg' },
+{ t: 'A local tour guide in Tokyo', x: '30%', y: '81%', px: '24%', py: '81%', r: '-1deg', big: 1 }
 ];
 // what the AI first comes back with: real offers, wrong taste
 var ONE = [
