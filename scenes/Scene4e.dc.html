@@ -262,6 +262,7 @@ function frame() {
 self.raf = requestAnimationFrame(frame);
 var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
 if (w !== lastW || h !== lastH) { lastW = w; lastH = h; fit(w, h); }
+if (self.held && ready && built === L && bubbles.length) { if (!self.warm) { self.warm = true; try { R.compile(S, CAM); } catch (e) {} R.render(S, CAM); } return; }
 if (!ready || built !== L || !bubbles.length) { R.render(S, CAM); return; }
 var tt = self.vt, t = tt < T0 ? 0 : (tt - T0) % LP, q = CAM.quaternion;
 var ps = L.ps, k0 = ps / 1.25, gone = io(seg(t, END, END + 0.5));

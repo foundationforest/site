@@ -121,7 +121,9 @@
     define: function (id, C) { defs[id] = C; },
     // Draws board `id` from <template id="t-id"> into host and starts it. The first frames are drawn hidden and
     // without transitions, so a board that opens on its finished picture and then rewinds never shows it.
-    mount: function (id, host) {
+    // With { held: true } the board is built and set up now (its 3D, its pictures, its film), but its clock stays on its
+    // first moment until wake() is called, so it plays from the start when someone arrives at it.
+    mount: function (id, host, opts) {
       var C = defs[id], tpl = document.getElementById('t-' + id);
       if (!C || !tpl) throw new Error('No board ' + id);
       host.classList.add('dc-boot');
@@ -139,6 +141,7 @@
       c.__queue = function () { if (!queued) { queued = true; Promise.resolve().then(render); } };
       render();
       if (c.componentDidMount) c.componentDidMount();
+      if (opts && opts.held) hold(c);
       var start = performance.now();
       (function reveal() {
         if (renders < 2 && performance.now() - start < 200) return setTimeout(reveal, 16);
@@ -146,6 +149,25 @@
         requestAnimationFrame(function () { host.classList.remove('dc-boot'); });
       })();
       return c;
+    },
+    // Lets a held board's clock run, from its first moment.
+    wake: function (c) {
+      if (!c || !c.held) return;
+      c.held = false;
+      if ('__v0' in c) { var v0 = c.__v0; delete c.__v0; delete c.vt; c.vt = v0; }
+      c.last = performance.now();
+      if (c.setState) c.setState({ T: c.vt });
     }
   };
+
+  // A board's clock is its `vt` (seconds since it started) and `last` (when vt last moved). While held, vt reads as its first
+  // value and ignores the board's own ticks. A board with no such clock (the film keeps its own, and waits until it is seen)
+  // is only marked held.
+  function hold(c) {
+    c.held = true;
+    if (typeof c.vt !== 'number') return;
+    var v0 = c.vt;
+    c.__v0 = v0;
+    Object.defineProperty(c, 'vt', { configurable: true, enumerable: true, get: function () { return v0; }, set: function () {} });
+  }
 })();

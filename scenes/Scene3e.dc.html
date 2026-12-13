@@ -122,7 +122,7 @@ body{margin:0}
 
 <button class="l-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="l-words">
-<h2 class="l-h" aria-label="Find who's actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
+<h2 class="l-h" aria-label="Find who’s actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
 <p class="l-row"><span class="l-pain {{r.pc}}">{{r.pain}}</span><span class="l-ans {{r.ac}}">{{r.ans}}</span></p>
 </sc-for>
@@ -249,8 +249,8 @@ function typed(text, start, sp, t, flow) { var tt = start, n = 0; for (var q = 0
 // the AI's last line arrives word by word, the way an answer streams in
 function words(text, start, per) { return text.split(' ').map(function (w, i, a) { return { t: w + (i < a.length - 1 ? ' ' : ''), v: d >= start + i * per ? 'v' : '' }; }); }
 var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T, 1);
-var H = "Find who's actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T, 1);
-var ROWS = [['Fake reviews and scammers', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'All inside the AI you already use.']];
+var H = "Find who’s actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T, 1);
+var ROWS = [['Bots and fake reviews', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'All inside the AI you already use.']];
 // the party: typed big, sent, answered, interrupted, answered again
 var P1 = 'Plan me a Mexican party for 50', P2a = 'Bro?', P2b = ' A real Mexican party.';
 var placeholder = d < 1.0, n1 = typed(P1, 1.0, 0.05, d);

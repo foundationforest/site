@@ -5,8 +5,10 @@
 // boards are made for, and the whole stage is scaled to fit. So a scene fills any common screen, and nothing in it
 // can ever slide into anything else.
 //
-// Each scene starts the first time half of it is on screen, the first one once the fonts are in. Turning the phone
-// keeps the same scene on screen. The 3D files load early, while the first scenes play, so no scene waits on them.
+// The first scene starts once the fonts are in. Right after, while it plays, every other scene is built one by one with its
+// clock held on its first moment: its files download, its 3D, pictures and film get ready. Each one then plays from the start
+// the first time half of it is on screen, so nothing is set up, loaded or faded in while someone is looking at it.
+// Turning the phone keeps the same scene on screen.
 // A reload comes back to the scene it left (remembered in this tab only); a new visit starts at the top.
 (function () {
   'use strict';
@@ -126,13 +128,32 @@
   }
   function needs(sec) { (sec.getAttribute('data-needs') || '').split(' ').forEach(need); }
 
-  var started = {};
+  var started = {}, built = {};
   function start(sec) {
     var id = sec.getAttribute('data-board');
     if (started[id]) return;
     started[id] = true;
+    if (built[id]) { window.DC.wake(built[id]); return; }
     needs(sec);
-    window.DC.mount(id, sec.querySelector('.mount'));
+    built[id] = window.DC.mount(id, sec.querySelector('.mount'));
+  }
+  // built ahead, held on its first moment. The first scene keeps its own clock, so it is never built ahead.
+  function prepare(sec) {
+    var id = sec.getAttribute('data-board');
+    if (started[id] || built[id] || sec === scenes[0]) return;
+    needs(sec);
+    try { built[id] = window.DC.mount(id, sec.querySelector('.mount'), { held: true }); } catch (e) { built[id] = null; }
+  }
+  // one at a time, in order, after the first scene's opening, each in a quiet moment if one comes soon, so all are ready
+  // a few seconds in and the scene on screen keeps playing as smoothly as it can
+  function prepareAll() {
+    var queue = scenes.filter(function (sec, i) { return i !== current; });
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 50); };
+    (function next() {
+      var sec = queue.shift();
+      if (!sec) return;
+      idle(function () { prepare(sec); setTimeout(next, 250); }, { timeout: 400 });
+    })();
   }
 
   function go() {
@@ -140,8 +161,9 @@
     var frame = scenes[0].parentNode;
     if (frame && frame.focus && (!document.activeElement || document.activeElement === document.body)) { try { frame.focus({ preventScroll: true }); } catch (e) {} }
     start(scenes[current]);
-    // the heavy files for later scenes, once the first one is playing
-    setTimeout(function () { scenes.forEach(needs); }, 1500);
+    // the heavy files for later scenes download now (the page asked for them early), then the scenes are built
+    scenes.forEach(needs);
+    setTimeout(prepareAll, 1500);
     if (!('IntersectionObserver' in window)) { scenes.forEach(start); return; }
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {

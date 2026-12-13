@@ -139,7 +139,7 @@ const BOARDS = [
 // A board that loads one not listed here stops the build: add the file to assets/ and a line here.
 const ASSETS = {
   e2561a943b292f1ed6fed82a8fd01903: '/js/three.min.js',
-  '9e88f0461ccf09605f18b4ceeaf4a1ad': '/film/forest-film.js',
+  'c80ed5b8e0977daeb7bf9cfeb000bf37': '/film/forest-film.js',
   '499bf76fcf799980f4e5ea583bd7904d': '/film/landing-sound.mp4',
 };
 const blobs = (s, file) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (_, id) => {
@@ -321,6 +321,8 @@ const page = `<!doctype html>
 <html lang="en">
 <head>
 ${head('Forest', DESCRIPTION, '/', 'landing.css')}
+<link rel="preload" href="/js/three.min.js" as="script" fetchpriority="low">
+<link rel="preload" href="/film/forest-film.js" as="script" fetchpriority="low">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Forest in plain words">
 </head>
 <body class="landing">
