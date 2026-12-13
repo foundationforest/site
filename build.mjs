@@ -345,7 +345,7 @@ ${inWords.html}
 // ---------- privacy.md and terms.md ----------
 
 // The footer of these pages: the links, then the company's details (UK law asks for them on its website).
-const COMPANY = 'Open Forest Foundation Community Interest Company · Registered in England and Wales, no. 17604209 · 128 City Road, London EC1V 2NX';
+const COMPANY = 'Open Forest Foundation Community Interest Company, registered in England and Wales, number 17604209, 128 City Road, London EC1V 2NX';
 function legal() {
   return `<nav class="legal" aria-label="Privacy, terms and support"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@forest.foundation">support@forest.foundation</a></nav><p class="company">${esc(COMPANY)}</p>`;
 }

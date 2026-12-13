@@ -1,154 +1,148 @@
 # Privacy notice
 
-Last updated 5 December 2026.
+Last updated 13 December 2026.
 
 ## Who we are
 
-Forest is run by Open Forest Foundation Community Interest Company ("Open Forest Foundation", "we"), a not-for-profit company registered in England and Wales, company number 17604209, registered office 128 City Road, London EC1V 2NX. For what this notice describes, we are the controller: we decide why and how the data is used.
+Forest is run by Open Forest Foundation Community Interest Company ("Open Forest Foundation", "we"), a not-for-profit company registered in England and Wales, number 17604209, registered office 128 City Road, London EC1V 2NX. We are registered with the UK's data regulator, the ICO, under ZC321432. For everything in this notice we are the controller: the one who decides why and how the data is used.
 
-Write to us at support@forest.foundation about anything here, including your rights and complaints.
+Write to support@forest.foundation about anything here.
 
-This notice covers the Forest app (app.forest.foundation), the site (forest.foundation) and the services we run: the verifier, the host, the index, places and the connector for AI apps. Forest's code is open, so anyone can run their own copy of these. When you use someone else's copy, their notice applies, not this one.
+This notice covers the Forest app (app.forest.foundation), the site (forest.foundation) and the services we run: the verifier, the host, the index and the connector for AI apps. Forest's code is open, so anyone can run their own copy of these. Someone else's copy follows their notice, not this one.
 
 ## The short version
 
-- **Your seed stays with you.** The secret all your keys come from lives on your device, behind your passkey. We never receive it, so we can't see which profiles are yours.
-- **A check gives you a stamp.** A stamp is a note our verifier signs and your device keeps. With it, a profile can show it belongs to a checked person without saying who.
-- **Didit does the checking, then erases most of it.** Didit, our check provider, looks at your face, or your face and an ID. About an hour after your stamp is signed it erases the photos, the video and what it read from your ID. It keeps a face template (numbers, no photo) up to five years, so it can tell if the same face comes back, and for an ID check its record of your name, birth date and ID's country for as long as that template.
-- **Our verifier looks only in passing.** It reads your selfie and what your ID says for the moment it signs your stamp, then keeps no readable copy.
-- **One person, one ID stamp.** After an ID check our verifier keeps a scrambled copy of your name and birth date for five years, so nobody can get a second ID stamp in your name on another seed.
-- **What you post is public. Messages are not.** Your listings, reviews and profile entries can be read by anyone. A message is locked so only its recipient can open it.
-- **You can delete your face at any time,** in the app. Your stamps stay, and the scrambled copy stays until its five years end. We never sell data and never use it for ads.
+- **Your seed stays with you.** The secret all your keys come from lives on your device, behind your passkey. We never receive it, so we cannot tell which profiles are yours.
+- **There are no accounts.** We keep no name, email or password for you. Stripe keeps an email if you pay, and we keep yours if you write to us.
+- **A check gives you a signature.** It is a note our verifier signs and your device keeps. With it, a profile can show that it belongs to a checked person without saying who.
+- **Your face is the one sensitive thing kept.** Didit, our check provider, keeps a template of your face (numbers, no photo) for up to five years, so nobody is counted twice. You can delete it.
+- **What you post is public. Messages are locked.** Our host stores your messages and cannot read them.
+- **Never:** we do not sell data, use it for ads, or use it to train AI.
 
 ## The face check and the ID check
 
-Both checks are optional and both scan your face, so we take each only after you tick "I am 18 or older and I agree". We check people so each person is counted once: one person can't pose as many to fake reviews or vouches. A profile shows only that its person was checked, never your name, face or ID.
+A check is your choice. Without one you can still read everything on Forest, but our index counts only checked profiles. Both checks scan your face, so each starts only after you tick "I am 18 or older and I agree".
 
-|  | Face check, free | ID check, $5 ($2 for each ID you add) |
+| | Face check, free | ID check, $5 |
 | --- | --- | --- |
-| What you give | A selfie and a short video, taken live, up to three tries | The same, plus photos of a government ID |
-| What Didit does | Checks you're a live person, estimates your age, and looks for your face among other people's checks. A face it estimates to be under 21 is refused, and you can take the ID check instead | Also reads the ID, matches your face to its photo, and checks from its birth date that you're 18 or older |
-| What Didit keeps when it passes | The photos and video for about an hour after your stamp is signed. Then only a face template (numbers, no photo), up to five years. None if you already hold a face stamp | Everything for about an hour after your stamp is signed. Then only a face template, up to five years, and its record of your full name, birth date and ID's country, for as long as the template |
-| A check that doesn't pass | Deleted at Didit once we have the answer: a day after it began at the latest | The same |
-| What our verifier does | Reads your selfie once, turns it into 128 numbers with an open face model, and signs them into your stamp | Reads every text field on the ID once and signs them into your stamp, plus a face stamp from the same selfie if you have none |
-| What our verifier keeps | Your stamp number, the stamps it signed you, and how many free tries you used | The same, plus the scrambled copy (below) and a one-way hash of the payment, never beside your stamp |
-| What you keep, on your device | Your stamp, with the 128 numbers beside it | Your stamp, with every text field from your ID beside it |
-| Lawful basis | Your explicit consent | Your explicit consent; the scrambled copy, our legitimate interests |
+| What you give | A selfie and a short video, taken live | The same, plus photos of a government ID |
+| What Didit does | Checks that you are a live person, compares your face with the faces it keeps, and estimates your age | Also reads the ID and matches your face to its photo. On the strong way, your government's register, an identity app you sign in with, or a digital ID in your phone's wallet confirms your name and birth date |
+| What Didit keeps after you pass | The photos and video for an hour. Then only a template of your face: numbers, no photo, no name | Everything for an hour. Then the face template, and your name, birth date and ID's country for about a day |
+| A check that does not pass | Deleted when your app asks for the result, and a day after it began at the latest | The same |
+| What our verifier does | Reads your selfie once, makes 128 numbers from it with an open face model, and signs them into your signature | Also signs what Didit read on your ID into your signature |
+| What our verifier keeps | Your number (below), each signature it signed and a one-way hash of what the check saw, how many tries you used, and which template at Didit is yours. No face and no name | The same, plus the scrambled copies (below) and a one-way hash of the payment for 30 days |
+| What only you keep | The 128 numbers, beside your signature | What was read from your ID, beside your signature |
+| Why the law lets us | Your explicit consent | Your explicit consent. For the scrambled copies, our legitimate interest in counting each person once |
 
-- **Our verifier's link to you.** Your stamp number comes from your seed. The verifier holds a secret that ties a stamp number to its check at Didit, so whoever had both the secret and Didit's records could tell whose a stamp number is. Neither is published and the secret never leaves the verifier. We treat its records as personal data.
-- **The list beside your stamp says who you are.** It stays on your device. You can choose to show some of it to someone, and we don't see when you do.
-- **Decided by machine.** Didit and our verifier decide automatically whether a check passes, and nobody reviews it by hand. If you think a check refused you wrongly, write to us and we will tell you why, but we don't change outcomes by hand.
-- **US state laws.** Where a US state's biometric law may apply to you, Didit shows its own consent too and may delete your face data sooner.
-- **Taking back your yes.** You can withdraw consent at any time by deleting your face (see Your rights), which erases the face templates from both checks. It doesn't undo what was done lawfully before.
+- **Your number.** Your device makes a number from your seed for our verifier, and sends it with each request. It is not a secret. Someone who learns it cannot see who you are or make any proof, but can ask to delete your face, or undo your own ask. So your app shows every ask for 28 days, and you can undo one you did not make.
+- **Age.** Forest is for people 18 and older. The ID check refuses anyone whose ID says under 18. A camera can be a year or two off, so the face check refuses a face that looks clearly under 18: one Didit estimates to be under 16. The estimate is not kept. If the ID check shows that a face we hold belongs to someone under 18, that face and our copy of its signature are deleted within minutes. If we learn it any other way, we delete them when we learn.
+- **Counted once.** After an ID check our verifier keeps scrambled copies of your first name, first last name and birth date, and of each number on your ID with its country, until five years after Didit first kept your face. They cannot be read back: they only tell whether the same details come back on another seed. An ID number that comes back is refused. A name and birth date that come back are settled by face: the same face is refused and a different face passes. If the earlier person's face is gone, the match is refused, unless both IDs are of one country and type and show different national numbers.
+- **A lost seed.** So if you lose your seed, no new one can get an ID signature for you until those five years end, whether or not you delete your face.
+- **Decided by machine.** Didit and our verifier decide each check automatically, and your app shows the reason for a refusal. Nobody changes a result by hand. If you think a check wronged you, write to us: a person reads it and answers.
+- **For one hour** after a check that brings free credits, our records could tie your Profiles folder to that check. Then the link is gone.
+- **US state laws.** Where a US state's law on face data applies to you, Didit deletes your template sooner.
 
-## The scrambled copy
+**Deleting your face** is how you take back your yes. In the app, open your checks and choose to delete your face. Nothing changes for 28 days, so you can undo it. Then Didit erases the template and anything else it still holds of your checks. Your signatures keep working, and the scrambled copies stay until their five years end.
 
-After an ID check gives you a stamp, our verifier keeps a scrambled copy beside it for five years, so the same person can't get a second ID stamp on another seed. By then Didit has erased the check, so the copy is what remembers.
-
-- **What it is:** your first name, first last name and birth date, scrambled together with a secret key and a deliberately slow method. Nothing else from your ID is kept. It can't be read back: even with the key, someone could only test a guess about one specific person, and each guess takes deliberate effort.
-- **What it does:** when an ID check on another seed shows the same first name, first last name and birth date, Didit compares its face with yours. The same face is refused. A different face passes, since it is a different person. If you have deleted your face, such a match is refused.
-- **How long:** until five years after Didit first kept your face, the same date Didit's record of you is erased. Then the copy is deleted.
-- **What it means for you:** if you lose your seed, a new one can't get an ID stamp for you until that date, whether or not you delete your face. Your own seed is never refused, so you can add more IDs.
-- **Same details, different person:** if you share a first name, first last name and birth date with someone already counted who has deleted their face, your ID check is refused until their five years end. Nobody overrides it by hand, and you can still get a face stamp.
-- **Lawful basis:** our legitimate interest, and that of everyone who relies on Forest's stamps, in counting each person once. It is a separate purpose from the check, named before you start. You can object (see Your rights), and we will weigh your reasons.
-
-## Paying for the ID check and credits
+## Paying
 
 Stripe takes the payment, and we never see your card.
 
-- **What Stripe sees:** how you pay, your email, the name, country and (in some countries) postal code it asks for, your device's network address, and the page you came from. Stripe uses these as its own [privacy notice](https://stripe.com/privacy) says, including keeping the records the law asks of it.
-- **What we tell Stripe:** the price, and whether it is for an ID check or credits. Never your stamp number, your profiles, your check at Didit or anything from your ID.
-- **An ID check is a hold, not a charge.** The price is taken only if the check gives you a new stamp, and is otherwise released within two days.
-- **Credits are charged when you buy them.** They are signed blind, so none of them carries anything that ties it to your payment.
-- **What we keep:** a one-way hash of each payment and what it paid for, for 30 days. Never beside your stamp or your profiles.
-- **Lawful basis:** our contract with you, since you asked us for the check or the credits. The records a UK company must keep for its accounts stay at Stripe for six years.
+- **What Stripe sees:** how you pay, your email, your name and country, sometimes a postal code, and your network address. Stripe uses them as its own [privacy notice](https://stripe.com/privacy) says.
+- **What we tell Stripe:** for an ID check, only that you are buying one. Never your number, your profiles or anything from your ID. For a pack of credits, also the id of the folder the credits go to, which our app makes your Profiles folder, a folder that is in no market.
+- **An ID check is a hold, not a charge.** The price is taken only if the check gives you a new signature. Otherwise the hold is released within 24 hours of paying.
+- **What we keep:** of an ID payment, a one-way hash and how it was used, for 30 days, never beside your number. Of a pack, the payment's id, so it is added once.
+- **Credits leave your balance as pieces signed blind,** so our host cannot tell which purchase paid for which post or message.
+- **Why the law lets us:** our contract with you. The records a UK company must keep for its accounts stay at Stripe for six years.
 
-## Your profiles, posts and messages
+## What you post, and your messages
 
-What you post on a host is public on purpose, and only messages are private. Each profile has a folder on a host you choose; our host, host.forest.foundation, is the first. Another host's operator answers for its own copy.
+What you post on a host is public on purpose. Each profile is a folder on a host you choose, and ours is host.forest.foundation. Another host answers for its own copy.
 
-- **Public:** your profile entries, listings, photos, and the reviews, vouches and reports you write. Any person, app or index can read and copy them, which is how Forest works with nobody in the middle. Don't put in them anything you want kept private.
-- **Signed, not named:** each entry is signed by its profile's key. Nothing on the host ties your profiles to each other or to you, unless you write it yourself.
-- **About you, by others:** a review, vouch or report about your profile lives in its writer's folder.
-- **Messages:** locked on the sender's device so only you can open them. The host keeps the locked message and when it arrived, can't read it, and deletes it after 30 days.
-- **What the host keeps:** your current entries and the files they name, until you delete them or we stop running the host; an older version of an entry for 30 days after you replace it; and each folder's balance of credits, which are signed blind so the host can't tie a credit to whoever received it.
-- **The morning email, if you turn it on:** the host keeps your email address, your time zone and which profiles it covers, and Resend sends the email. So the host learns those profiles are one person's. It never publishes this, and turning the email off deletes all of it at once.
-- **Lawful basis:** our contract with you, to store and serve what you post; your consent, for the morning email.
+- **Public:** your profile entry, listings, photos, reviews and reports, and, in People, who you say you know. Anyone can read and copy them, which is how Forest works with nobody in the middle. A listing's place is the point and the radius you chose. Do not post what you want kept private.
+- **Signed, not named:** each entry is signed by a key of its folder. Nothing our host stores ties your profiles to each other or to you. It sees your network address while it answers you, and keeps and logs none. The order in which entries arrive is public, so on a quiet host it can hint that two profiles belong together.
+- **About you, by others:** a review or a report about your profile lives in its writer's folder, and only its writer can delete it.
+- **Messages:** locked on the sender's device, so only the people in the conversation can open them. Our host keeps the locked messages while it runs. It can tell which folders take part and when, never what is said. It cannot tell one person's messages from another's, so it cannot delete only yours: write to us with the conversation's address to have the whole of it removed.
+- **What our host keeps:** your entries and files until you replace or delete them, or your folder leaves, and what it drops is overwritten. Of a folder that was deleted or moved it keeps the last signed note (the folder's id and a time, nothing else), so an old copy cannot bring the folder back, and its balance of credits.
+- **Notifications, if you turn them on:** our host keeps your device's push address beside the folder, and sends it an empty ping. Your device's push service (Apple, Google, Mozilla or Microsoft) sees that our host pinged you, and when.
+- **Why the law lets us:** our contract with you, to store and serve what you post. Your consent, for notifications.
 
-## Search, the trust number and AI apps
+## Search and trust
 
-Our index ranks only what is already public, and keeps no account of who searches.
+Our index (index.forest.foundation) reads what hosts serve publicly and says which profiles count. It has no login and logs no request.
 
-- **The index** (index.forest.foundation) reads public profiles on the hosts it chooses, counts only checked ones, and ranks them. It shows each profile's ratings, its checks and a trust number. The trust number comes from a published formula over the vouches, ratings and reports others wrote, weighted by how trusted each writer is. Nobody at Forest sets it by hand. Lawful basis: our legitimate interest in making public listings findable and honest. You can object (see Your rights).
-- **What you type to search.** Search words and the place you search near travel in the page's address. The index and places store neither, but our hosting provider's request logs hold them with your network address for 90 days (see Who else).
-- **Places** (places.forest.foundation) turns a typed town or area into a point on the map, from a public file it holds itself. It asks no one else and stores nothing.
-- **AI apps.** If you connect an AI app (Claude or ChatGPT, say), you hand it access keys from your Forest app. Our connector (mcp.forest.foundation) acts with those keys only while the AI app asks, and keeps nothing of yours between calls. What you tell the AI app is between you and its maker, under its own privacy notice.
-- **The app and the site** keep your seed, keys and stamps on your device. They use no cookies or trackers for ads or analytics, so there is nothing to accept.
-- **Updates by email, if you ask for them:** the email box on this site sends your address to Resend, which keeps it on our updates list. We use it only to write to you about Forest. Every email has a link to unsubscribe, and you can ask us to delete your address at any time. Lawful basis: your consent.
+- **What it keeps:** a copy of public entries from the hosts it lists: profile entries, the proofs that a profile was checked, listings with the contact you wrote in them, reviews, reports and connections. It keeps no photo, only the link to it at your host. A locked entry is kept as served and never opened. It also keeps when it first saw each profile checked.
+- **What it works out and publishes:** whether a profile counts, and why not; a rating for each market profile; and trust numbers about a person, from a public formula that is the same for everyone. Nobody sets them by hand, and anyone can work them out again. We decide nothing about you from them: other people read them and decide for themselves.
+- **It follows the hosts.** Delete an entry at your host and it leaves the index within about a minute.
+- **What stays after you delete a folder.** The note that it was deleted. What others wrote about your profile, with the handshake you gave them, until its writer deletes it. And the folder's link: one public line saying which folder showed which profile in which market, so that deleting a folder does not wipe the reviews and reports about its person. A link stays while a review or a report hangs on it, and otherwise goes five years after its folder last counted.
+- **Your profile's id never changes.** It comes from your seed and the market, so a new folder in the same market shows the same profile, with the same reviews and reports.
+- **What you ask it** travels in the page's address. The index stores none of it, but our hosting provider's logs can hold it with your network address (see below).
+- **From other hosts.** If your folder is on a host we do not run and our index lists that host, the index got your public entries from there.
+- **Why the law lets us:** our legitimate interest in making public listings findable and honest. You can object (see Your rights).
+
+## AI apps, the app and the site
+
+- **AI apps.** When you connect an AI app, such as Claude or ChatGPT, your Forest app hands our connector a key for each profile you share, locked with a secret that only your AI app carries. The connector opens it only while it answers your AI app, logs nothing, and deletes it when you end the connection or after 90 days unused. It never gets a key to your Profiles folder, where your signatures and credits are. What you tell the AI app is between you and its maker.
+- **The app** keeps what it needs on your device, locked with a key from your seed: which passkeys you used, what a check gave back, and your credits.
+- **No tracking.** The app and the site use no cookies or trackers for ads or analytics, so there is nothing to accept.
+- **The launch list.** If you leave your email on forest.foundation, we keep it to write to you about Forest, until you ask us to stop.
 
 ## Who else handles data, and where
 
-Six companies handle data for us, each under a contract that limits what they may do with it. Stripe also acts for itself, under its own notice, and Didit keeps a few uses of its own, such as keeping its service secure; its training on our data is switched off.
+These companies handle data for us, each under a contract that limits what it may do. Stripe, the push services and a government's register also act for themselves, under their own notices.
 
 | Who | What for | What they handle | Where |
 | --- | --- | --- | --- |
-| [Didit](https://didit.me) | The face and ID checks | Everything in a check, as above | European Union (Ireland), on Amazon Web Services. Didit's own providers are on its [sub-processors page](https://didit.me/terms/sub-processors) |
-| [Stripe](https://stripe.com/privacy) | Payments for ID checks and credits | How you pay, email, name, country, network address | United States and elsewhere |
-| [Railway](https://railway.com) | Runs the verifier, host, index, places and connector | Everything those services handle. Its request logs keep each request's network address, time and page address (search words and places included) for 90 days | United States |
+| [Didit](https://didit.me) | The face and ID checks | Everything in a check, as above | European Union |
+| [Stripe](https://stripe.com/privacy) | Payments | How you pay, email, name, country, network address | United States and elsewhere |
+| [Railway](https://railway.com) | Runs the verifier, host, index and connector | Everything those services handle. Its own logs can hold each request's network address, time and page address | United States |
 | [Vercel](https://vercel.com) | Serves the app and the site | Your network address and the page you ask for | United States, and servers near you |
-| [Resend](https://resend.com) | Sends the morning email and our updates; keeps the updates list; receives mail to support@forest.foundation | Your email address and the email itself | United States |
-| [GitHub](https://github.com) | Holds Forest's open code | Only what you post there yourself, under GitHub's terms | United States |
+| [Resend](https://resend.com) | Our mailbox, and the launch list | Your email address and what you write | United States |
+| A government's register, an identity app or a phone's wallet | The strong way of the ID check | What it is asked to confirm: your name and birth date | Theirs |
 
-- **Outside the UK:** for the EU, the UK's adequacy rules cover the transfer. For the US, the UK-US data bridge where the company is certified, or the UK's standard transfer clauses otherwise.
+- **Outside the UK:** for the EU, the UK's adequacy rules cover the transfer. For the US, the UK-US data bridge where the company is certified, and the UK's standard transfer clauses otherwise.
 - **Authorities:** we share data with police or a court only when the law makes us, and then only what it asks for. Since we hold almost nothing that names you, that is usually very little.
-- **Never:** we don't sell data, share it for ads, or use it to train AI.
 
 ## How long we keep things
 
-Didit erases a check within about an hour of your stamp and keeps a face template five years at most. The scrambled copy goes on the same date as that template. Only our verifier's record of your stamps stays for good, so it can hand lost stamps back.
-
 | What | Where | How long |
 | --- | --- | --- |
-| Your seed, keys, stamps and the lists beside them | Your device | Until you remove them |
-| A check's photos, video and everything read from an ID | Didit | About an hour after your stamp is signed |
-| A face template | Didit | Up to five years, or until you delete your face; sooner where a US state's law says so |
-| Didit's record of your name, birth date and ID's country | Didit | As long as your face template |
-| A check that doesn't pass, or is left unfinished | Didit | A day after it began, at the latest |
-| The scrambled copy | Our verifier | Until five years after Didit first kept your face |
-| Your stamp number, the stamps signed, free tries used, gifts given | Our verifier | For good, so lost stamps can be handed back |
-| A payment's hash and what it paid for | Our verifier or host | 30 days |
-| Checks in progress | Our verifier | A day at most |
-| Payment details | Stripe | As Stripe's notice says; six years for accounts |
-| Your entries, listings, photos and reviews | Our host | Until you delete them, or we stop running the host |
-| Older versions of entries, and messages | Our host | 30 days |
-| Morning email details | Our host | Until you turn it off |
-| Your address, if you asked for updates | Resend | Until you ask us to delete it. After you unsubscribe, it stays only to keep you off the list |
-| Request logs: network address, time, page address | Railway | 90 days |
-| Request logs | Vercel | Up to a day |
-| Emails you send us | Our inbox, at Resend | Two years after your matter is closed |
+| Your seed, keys and signatures, with their details | Your device | Until you remove them |
+| A check's photos, video and what was read from an ID | Didit | An hour after you pass. A day at most if you do not |
+| Your name, birth date and ID's country | Didit | About a day after your newest check |
+| The template of your face | Didit | Until you delete it (28 days after you ask), or five years after Didit first kept it. Sooner where a US state's law says so |
+| The scrambled copies | Our verifier | Until five years after Didit first kept your face |
+| Your number, your signatures as hashes, tries and gifts | Our verifier | While we run the verifier, so it can hand back a lost signature and give each number one free face check. Ask us and we delete them |
+| A refused check's reason | Our verifier | A day |
+| A payment's hash | Our verifier | 30 days |
+| That you asked to delete your face | Our verifier | 90 days after it ran |
+| Your entries and files | Our host | Until you replace or delete them, or your folder leaves |
+| Locked messages | Our host | While we run the host, or until a conversation is removed on request |
+| A deleted or moved folder's last note, balances, spent pieces and payment ids | Our host | While we run the host |
+| A push address | Our host | Until you turn notifications off or the folder leaves |
+| Copies of public entries | Our index | Until they change or are deleted at their host |
+| A folder's link | Our index | While a review or a report hangs on it, and otherwise five years after its folder last counted |
+| When a profile was first seen checked | Our index | While a folder shows that check |
+| A locked row for each AI connection | Our connector | Until you end it, or 90 days unused |
+| Payment details | Stripe | As Stripe's notice says. Six years for accounts |
+| Request logs | Railway, Vercel | Up to 90 days, and up to a day |
+| Emails you send us | Our mailbox, at Resend | Two years after your matter is closed |
 
 ## Your rights
 
-**Deleting your face.** In the Forest app, open Your checks and choose Delete my face.
+We hold no name for you, so when you write, tell us your number at the verifier or your folder's id. Your app shows both.
 
-1. Nothing changes for 28 days, so you can change your mind. Until then, Didit still uses your face to refuse a second check on another seed.
-2. On day 28, Didit erases the face templates from both checks, and its record of your name, birth date and ID's country.
-3. Your stamps keep working, and our verifier still holds them so it can hand them back. The scrambled copy stays until five years after Didit first kept your face, and until then no new seed can get an ID stamp for you, the same as if you had kept it.
-
-Only the device that holds your seed can ask, so you need no ID to delete. If you've lost your device, write to us: a face check finds your record, and we delete it once we know it's you.
-
-**Your profiles and posts** aren't accounts we hold. They come from your seed, so we can't delete a profile; you can delete any entry yourself in the app, and we can remove what is on our host.
-
-**Your other rights.** Write to support@forest.foundation. It's free, and we answer within a month.
-
-- **See a copy** of what our verifier and Didit hold about you. Your stamps' lists are already on your device.
-- **Correct it.** A check records your ID as it was read. If it was misread, tell us and we will fix what we can.
-- **Object** to the scrambled copy, the index's ranking or the request logs. We stop unless our reasons outweigh yours, and we tell you what they are.
+- **Delete your face,** in the app, as above. That also withdraws your consent.
+- **Delete what you posted,** in the app. It leaves our host at once and our index within about a minute.
+- **See a copy** of what our verifier and Didit hold for your number. Your signatures' details are already on your device.
+- **Correct it.** A check records your ID as it was read. If it was misread, tell us and we fix what we can.
+- **Erase it.** Ask us to delete what our verifier keeps for your number, or a conversation you are in. The scrambled copies stay until their five years end.
+- **Object** to the scrambled copies, the index or the request logs. We stop unless our reasons outweigh yours, and we tell you what they are.
+- **A folder's link in our index.** Delete the folder first, then ask. We drop the link for a court order, unlawful content, a real danger to you, or a child, and what hung on it stops counting in our index. Otherwise we keep it, because other people's honest reviews depend on it.
 - **Restrict** what we do with your data, or **take a copy** to move elsewhere.
-- **Withdraw your consent,** by deleting your face.
 
-**Complaints.** Write to us first: we confirm we have it within 30 days and tell you what we did. You can also complain to the UK regulator, the [ICO](https://ico.org.uk/make-a-complaint/), at any time. In the EU or in Mexico (the Secretaría Anticorrupción y Buen Gobierno), you can go to your own country's authority.
+Write to support@forest.foundation. It is free, and we answer within a month.
 
-**Age.** Forest is for people 18 and older. If we learn that someone under 18 took a check, we delete it.
+**Complaints.** Write to us first: we confirm we have it within 30 days and tell you what we did. You can also complain to the UK regulator, the [ICO](https://ico.org.uk/make-a-complaint/), at any time, or to the data authority of the country you live in.
 
-**Changes.** Each version of this notice is dated. Before a change that matters takes effect, we tell you in the app.
+**Changes.** Each version of this notice is dated. Before a change that matters takes effect, we say so in the app.
