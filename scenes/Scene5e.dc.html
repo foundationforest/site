@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Scene 5: the film, version 7, with the arrow</title>
 <script src="./support.js"></script>
-<script src="/_blob/c80ed5b8e0977daeb7bf9cfeb000bf37"></script>
+<script src="/_blob/48c14193b1ffd20f00fcac02b96ed785"></script>
 </head>
 <body>
 <x-dc>
@@ -189,7 +189,7 @@ if (self.introing) return;
 self.start();
 };
 // with less motion asked for, it waits on its first picture until someone presses Play
-if (still) { self.userPaused = true; self.opened = true; self.started = true; self.seen = true; self.setState({ paused: true, qn: 99, bar: true }); return; }
+if (still) { self.userPaused = true; self.opened = true; self.started = true; self.seen = true; self.setState({ paused: true, qn: 99, bar: true }); if (window.IntersectionObserver) { self.io = new IntersectionObserver(function (es) { var e = es[es.length - 1]; self.seen = e.isIntersecting && e.intersectionRatio >= 0.5; if (!self.seen && self.p && self.p.playing) { self.p.pause(); self.userPaused = true; self.setState({ paused: true }); } }, { threshold: [0, 0.5, 1] }); self.io.observe(self.filmEl); } return; }
 // it plays when at least half of it is on screen, and waits when it is not
 if (window.IntersectionObserver) {
 self.io = new IntersectionObserver(function (es) {

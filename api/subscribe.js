@@ -17,6 +17,22 @@ function allowed(origin) {
   }
 }
 
+// A spam guard: one connection may sign up at most 5 addresses in 10 minutes and 20 in a day. It counts in this
+// function's memory, which lasts while the function stays running: enough for a script hammering the box, which keeps it
+// running. It forgets on a restart, and someone switching connections gets past it; the list itself (unsubscribe in
+// every email, Resend dropping addresses that bounce or complain) is the backstop. Holds connection addresses, never emails.
+const SHORT = 10 * 60 * 1000, LONG = 24 * 60 * 60 * 1000;
+const seen = new Map();
+function tooMany(ip, now = Date.now()) {
+  const times = (seen.get(ip) || []).filter((t) => now - t < LONG);
+  const recent = times.filter((t) => now - t < SHORT).length;
+  if (recent >= 5 || times.length >= 20) { seen.set(ip, times); return true; }
+  times.push(now);
+  seen.set(ip, times);
+  if (seen.size > 5000) for (const [k, v] of seen) if (!v.some((t) => now - t < LONG)) seen.delete(k);
+  return false;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
   if (!allowed(req.headers.origin)) return res.status(403).json({ ok: false });
@@ -25,6 +41,10 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   const email = String((body && body.email) || '').trim();
   if (email.length > 254 || !EMAIL.test(email)) return res.status(400).json({ ok: false, error: 'email' });
+  // counted only once the address looks right, so a few typos never lock anyone out
+  // Vercel sets this header to the caller's real address; a caller cannot fake it
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  if (ip && tooMany(ip)) { res.setHeader('Retry-After', '600'); return res.status(429).json({ ok: false, error: 'slow' }); }
 
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.error('subscribe: RESEND_API_KEY is not set'); return res.status(500).json({ ok: false }); }
@@ -38,14 +58,16 @@ module.exports = async (req, res) => {
     if (r.ok) return res.status(200).json({ ok: true });
     const text = await r.text();
     // Already a contact (say, from writing to support): just add them to the list. Signing up twice is fine.
-    if ((r.status === 409 || r.status === 422) && /already|exist/i.test(text)) {
+    // "already exists" only: an answer like "segment does not exist" is a failure, not a signup that was already there
+    const already = (t) => /already|exists/i.test(t) && !/not exist|n't exist|no such/i.test(t);
+    if ((r.status === 409 || r.status === 422) && already(text)) {
       // Thanks only once the address is really on the list.
       const added = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${SEGMENT}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}` },
       });
       // Already on the list too: signing up twice is still fine.
-      if (added.ok || ((added.status === 409 || added.status === 422) && /already|exist/i.test(await added.text()))) return res.status(200).json({ ok: true });
+      if (added.ok || ((added.status === 409 || added.status === 422) && already(await added.text()))) return res.status(200).json({ ok: true });
       console.error(`subscribe: Resend answered ${added.status} adding a contact to the list`);
       return res.status(502).json({ ok: false });
     }

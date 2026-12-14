@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 7: questions, version 28</title>
+<title>Scene 7: questions, version 29</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -72,7 +72,7 @@ body{margin:0}
 .s7-it.intro .s7-qt{transform:translate(43cqw,calc(38cqh - 5.9cqw)) scale(2.2) translateX(-50%)}
 .s7-foot .s7-sub .s7-in{top:0;height:100%;width:calc(100% - 7.6cqw);padding:0 0 0 3.4cqw;font-size:16px;transform:none}
 .s7-links{max-width:40cqw;overflow:hidden;transition:opacity .25s ease,max-width .45s cubic-bezier(.4,0,.2,1),margin .45s cubic-bezier(.4,0,.2,1)}
-.s7-foot:focus-within .s7-links{max-width:0;opacity:0;margin-right:-4.6cqw;pointer-events:none}
+.s7-foot:has(.s7-sub:focus-within) .s7-links{max-width:0;opacity:0;margin-right:-4.6cqw;pointer-events:none}
 .s7-it{transition:opacity .7s ease,transform .9s cubic-bezier(.3,.9,.3,1)}
 .s7-it:not(:first-child):not(.v){transform:translateY(.5em)}
 .s7-gsp{transform:translateY(.4em);transition:opacity .9s ease,transform 1s cubic-bezier(.3,.9,.3,1)}
@@ -112,6 +112,8 @@ body{margin:0}
 /* no typing line here: it only stays on slide 1 and inside the AI example on slide 3 */
 .s7-cr::after{display:none}
 .s7-gs,.s7-gsp{background:linear-gradient(180deg,#b3ebcb,#82d3a6);color:#123b2b}
+.s7-sub.again{box-shadow:inset 0 0 0 1.5px #f5b98f}
+.s7-sub.again .s7-btn{background:#f5b98f;color:#123b2b}
 </style>
 </helmet>
 <div class="s7-root {{open}}" ref="{{ rootRef }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
@@ -218,7 +220,7 @@ if (open === i) c += ' op';
 return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), c: c, ta: first ? H.slice(0, hn) : brk(f.q), tb: first ? H.slice(hn) : '', k: first && T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
-foot: T >= (N ? 4.85 : SETTLE + 1.3) ? 'v' : '', gs: T >= (N ? 4.35 : SETTLE + 1.3) ? 'v' : '', rootRef: this.rootRef, sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+foot: T >= (N ? 4.85 : SETTLE + 1.3) ? 'v' : '', gs: T >= (N ? 4.35 : SETTLE + 1.3) ? 'v' : '', rootRef: this.rootRef, sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : s.sub === 'again' ? 'again' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : s.sub === 'again' ? 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
 }

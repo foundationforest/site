@@ -89,7 +89,7 @@ body{margin:0}
 @container (max-width:700px){
 /* on a phone shorter than 800, the words and results shrink with the height so they never meet */
 .l-q{font-size:10.5cqw;padding:0 6cqw}
-.l-cloud{left:4cqw;width:92cqw;top:4cqh;height:50cqh;--cx:0px;--cy:21cqh}
+.l-cloud{left:4cqw;width:92cqw;top:4cqh;--ch:calc(93.9cqh - 201px);height:var(--ch);--cx:0px;--cy:calc((100cqh - var(--ch)) / 2 - 4cqh)}
 .l-ask{left:var(--px);top:var(--pyy);font-size:3.5cqw}.l-ask.big{font-size:4cqw}
 .l-words{left:6cqw;right:6cqw;width:auto;top:auto;bottom:4.5cqh;transform:none}
 .l-h{font-size:8cqw;white-space:nowrap;margin:0 0 .5em}
@@ -219,13 +219,13 @@ var looped = T >= FIRST, L = looped ? (T - FIRST) % LOOP : 0;
 // e runs from the demo's start; d from when the box is ready to type in, after the names
 var e = looped ? L - CL : T - DEMO0, d = e - SH, ct = looped ? L : T;
 var ASKS = [
-{ t: 'A dog sitter this weekend', x: '3%', y: '4%', px: '2%', py: '2%', r: '-1.5deg' },
-{ t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '13%', r: '1.8deg' },
-{ t: 'Someone to fix my AC today', x: '11%', y: '24%', px: '8%', py: '24%', r: '1deg' },
-{ t: 'A photographer for my wedding', x: '40%', y: '35%', px: '30%', py: '35%', r: '-1.2deg' },
-{ t: 'A driver for Saturday night', x: '2%', y: '46%', px: '1%', py: '46%', r: '-.8deg' },
-{ t: 'A math tutor for my daughter', x: '50%', y: '57%', px: '38%', py: '57%', r: '1.4deg' },
-{ t: 'A magician for my son’s party', x: '9%', y: '68%', px: '4%', py: '68%', r: '1deg' },
+{ t: 'A dog sitter this weekend', x: '3%', y: '4%', px: '2%', py: '0%', r: '-1.5deg' },
+{ t: 'A physio for my knee', x: '53%', y: '13%', px: '46%', py: '11.6%', r: '1.8deg' },
+{ t: 'Someone to fix my AC today', x: '11%', y: '24%', px: '8%', py: '23.1%', r: '1deg' },
+{ t: 'A photographer for my wedding', x: '40%', y: '35%', px: '30%', py: '34.7%', r: '-1.2deg' },
+{ t: 'A driver for Saturday night', x: '2%', y: '46%', px: '1%', py: '46.3%', r: '-.8deg' },
+{ t: 'A math tutor for my son', x: '50%', y: '57%', px: '42%', py: '57.9%', r: '1.4deg' },
+{ t: 'A ceramics workshop for two', x: '9%', y: '68%', px: '4%', py: '69.4%', r: '1deg' },
 { t: 'A local tour guide in Tokyo', x: '30%', y: '81%', px: '24%', py: '81%', r: '-1deg', big: 1 }
 ];
 // what the AI first comes back with: real offers, wrong taste

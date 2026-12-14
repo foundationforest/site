@@ -33,6 +33,8 @@ body{margin:0}
 /* a way on: once the story is told, a small arrow at the bottom bobs; tapping it goes to the next slide */
 .k-next{all:unset;position:absolute;left:50%;bottom:3cqh;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;display:grid;place-items:center;cursor:pointer;color:#f7f3e8;opacity:0;pointer-events:none;transition:opacity .9s ease}
 .k-next.v{opacity:.7;pointer-events:auto}.k-next.v:hover{opacity:1}
+.k-next:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #8fd9af;outline-offset:4px;border-radius:50%}
+@media (prefers-reduced-motion: reduce){.k-next svg{animation:none}}
 .k-next svg{width:100%;height:100%;animation:k-bob 2.4s ease-in-out infinite}
 @keyframes k-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
@@ -142,6 +144,7 @@ function app(key, target, dt, dur) { var v = pm[key]; pm[key] = v < target ? Mat
 var t0 = performance.now(), last = t0;
 function frame(now) {
 self.raf = requestAnimationFrame(frame);
+if (self.away) return;
 var cv = self.cvEl; if (!cv) return;
 var dt = Math.min(0.05, (now - last) / 1000); last = now;
 var s = self.step, el = (self.clock() - self.since) / 1000;
@@ -157,7 +160,7 @@ app('L', lp ? 1 : 0, dt, 1.4);
 }
 var dpr = Math.min(3, (window.devicePixelRatio || 1) * 1.5);
 var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
-if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
 var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
 var phone = w < 700, lo = 1;
 // on a phone every line types into its final place, and the globe sits where it will stay, so nothing moves when the loop begins

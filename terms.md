@@ -79,7 +79,7 @@ Our host takes any entry its price pays for, except what breaks these rules. Oth
 - fake reviews or reports;
 - spam, malware, or attacks on a host or anyone's device.
 
-**What we can do:** remove an entry from our host, remove a file for every folder that uses it, stop a folder posting to our host, and stop our index showing an entry or a profile. Whatever our index does not show is on a public list, with the reason. A stopped folder can still take its entries down and leave. We cannot read messages, which are locked: when told what a conversation holds, we can remove the whole of it. A removal reaches only our host and our index. We cannot touch your seed, copies others made, other hosts or other indexes.
+**What we can do:** remove an entry from our host, remove a file for every folder that uses it, stop a folder posting to our host, and stop our index showing a profile. Whatever our index does not show is on a public list, with the reason. A stopped folder can still take its entries down and leave. We cannot read messages, which are locked: when told what a conversation holds, we can remove the whole of it. What we remove from our host, we also stop our index showing. We cannot touch your seed, copies others made, other hosts or other indexes.
 
 ## Reviews, reports, handshakes and connections
 
@@ -96,7 +96,7 @@ Ratings on Forest are worth something because each comes from one checked person
 Write to support@forest.foundation, and a person at Forest reads it.
 
 - **To tell us about something illegal or against the house rules:** send its link and what is wrong. For a message, send its text or a screenshot, since we cannot open messages ourselves. If someone is in danger, call the police first.
-- **What happens:** we look within 7 days, sooner for anything that puts someone at risk. If it breaks the house rules or the law, we remove it from our host and our index, and we tell you what we decided.
+- **What happens:** we look within 7 days, sooner for anything that puts someone at risk. If it breaks the house rules or the law, we remove it from our host, stop our index showing it, and tell you what we decided.
 - **If we remove your entry or stop your folder,** we tell you why through a message to that profile, unless the law or someone's safety stops us.
 - **Disagree with a decision?** Write within 30 days and we look at it again, with anything new you send, and tell you the outcome.
 - **Any other complaint,** about our services or how we handle your data: the same address. We confirm we have it, then reply within 30 days.

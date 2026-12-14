@@ -140,7 +140,8 @@
       };
       c.__queue = function () { if (!queued) { queued = true; Promise.resolve().then(render); } };
       render();
-      if (c.componentDidMount) c.componentDidMount();
+      // a board that cannot start fully (no 3D in this browser, say) still shows its words and links
+      if (c.componentDidMount) { try { c.componentDidMount(); } catch (e) { if (window.console) console.error('Board ' + id + ' could not start fully:', e); } }
       if (opts && opts.held) hold(c);
       var start = performance.now();
       (function reveal() {

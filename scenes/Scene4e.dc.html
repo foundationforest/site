@@ -260,6 +260,7 @@ fontsOk.then(go, go); setTimeout(go, 1500);
 
 function frame() {
 self.raf = requestAnimationFrame(frame);
+if (self.away && !self.held) return;
 var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
 if (w !== lastW || h !== lastH) { lastW = w; lastH = h; fit(w, h); }
 if (self.held && ready && built === L && bubbles.length) { if (!self.warm) { self.warm = true; try { R.compile(S, CAM); } catch (e) {} R.render(S, CAM); } return; }

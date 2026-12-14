@@ -128,7 +128,9 @@
   }
   function needs(sec) { (sec.getAttribute('data-needs') || '').split(' ').forEach(need); }
 
-  var started = {}, built = {};
+  var started = {}, built = {}, onScreen = {};
+  // a scene with no part on screen is marked away, so its pictures stop drawing (its clock keeps going)
+  function mark(id) { if (built[id]) built[id].away = onScreen[id] === false; }
   function start(sec) {
     var id = sec.getAttribute('data-board');
     if (started[id]) return;
@@ -136,13 +138,14 @@
     if (built[id]) { window.DC.wake(built[id]); return; }
     needs(sec);
     built[id] = window.DC.mount(id, sec.querySelector('.mount'));
+    mark(id);
   }
   // built ahead, held on its first moment. The first scene keeps its own clock, so it is never built ahead.
   function prepare(sec) {
     var id = sec.getAttribute('data-board');
     if (started[id] || built[id] || sec === scenes[0]) return;
     needs(sec);
-    try { built[id] = window.DC.mount(id, sec.querySelector('.mount'), { held: true }); } catch (e) { built[id] = null; }
+    try { built[id] = window.DC.mount(id, sec.querySelector('.mount'), { held: true }); mark(id); } catch (e) { built[id] = null; }
   }
   // one at a time, in order, after the first scene's opening, each in a quiet moment if one comes soon, so all are ready
   // a few seconds in and the scene on screen keeps playing as smoothly as it can
@@ -173,6 +176,10 @@
       });
     }, { threshold: [0, 0.5, 0.6, 1] });
     scenes.forEach(function (sec) { seen.observe(sec); });
+    var away = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var id = e.target.getAttribute('data-board'); onScreen[id] = e.isIntersecting; mark(id); });
+    }, { threshold: [0] });
+    scenes.forEach(function (sec) { away.observe(sec); });
   }
 
   // Start once the fonts are in (at most a second and a half), so no scene is first drawn in a stand-in font.
