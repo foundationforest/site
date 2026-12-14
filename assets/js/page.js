@@ -32,10 +32,11 @@
   // A phone draws its stage at the screen's real size, with no zoom, so the words come out sharp: the boards are
   // sized in parts of their stage, so they look the same. A wider screen, or a big tablet held upright (whose real
   // size would pass for a laptop's), draws the stage at its set size and zooms it to fit.
-  var st = { native: false, sh: 0, my: 0 };
+  var st = { native: false, sh: 0, my: 0 }, seenW = 0, seenH = 0;
   function stage() {
     var W = scenes[0].clientWidth, H = scenes[0].clientHeight;
     if (!W || !H) return;
+    seenW = W; seenH = H;
     var s = H / W > 1.15 ? TALL : WIDE;
     if (s === TALL) {
       var lo = s.min / s.w, hi = s.max / s.w, sw = W, sh = H;
@@ -115,6 +116,16 @@
     if (window.innerWidth !== lastW) { lastW = window.innerWidth; settle(); }
   });
   window.addEventListener('orientationchange', function () { stage(); settle(); });
+  // A phone browser can settle on its final size after the page has measured it, sometimes without telling the page
+  // (Chrome on an iPhone, on a first visit): the stage then stays the size of a taller screen until a reload. So the
+  // screen's real size is watched too, and the stage is measured again whenever it changes (not while typing, where
+  // the keyboard code above decides).
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (keyboard) return;
+      if (scenes[0].clientWidth !== seenW || scenes[0].clientHeight !== seenH) stage();
+    }).observe(scenes[0]);
+  }
 
   // ---------- loading and starting the scenes ----------
   var loaded = {};
