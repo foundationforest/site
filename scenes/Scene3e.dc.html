@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
 <style>
 body{margin:0}
-.l-q{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .3s ease}
-.l-q.v{opacity:1}
+.l-q{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + .35em));text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.l-q.v{opacity:1;transform:translateY(-50%)}
 .l-q.gone{opacity:0;transform:translateY(-110%) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.4,0,.2,1)}
 .l-rest{opacity:0}
 .l-cr{position:relative}.l-cr::after{content:"";position:absolute;left:.1em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.l-cr.on::after{opacity:1}.l-cr.bl::after{animation:l-bl 1.06s step-end infinite}
@@ -24,7 +24,8 @@ body{margin:0}
 .l-ask.v{opacity:1;transform:rotate(var(--r))}
 .l-ask.v.out{opacity:0;transform:rotate(var(--r)) translateY(-1.4em) scale(.92);transition:opacity .4s ease,transform .55s ease}
 .l-words{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:42cqw}
-.l-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.l-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.l-h.v{opacity:1;transform:none}
 .l-row{margin:0 0 1.05em;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;line-height:1.15}
 .l-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
 .l-pain.in{opacity:1;transform:none}.l-pain.struck{background-size:100% .07em;color:#ad9a6c}
@@ -122,7 +123,7 @@ body{margin:0}
 
 <button class="l-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="l-words">
-<h2 class="l-h" aria-label="Find who’s actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
+<h2 class="l-h {{hc}}" aria-label="Find who’s actually good."><span>{{ha}}</span><span class="l-cr {{hk}}"></span><span class="l-rest">{{hb}}</span></h2>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
 <p class="l-row"><span class="l-pain {{r.pc}}">{{r.pain}}</span><span class="l-ans {{r.ac}}">{{r.ans}}</span></p>
 </sc-for>
@@ -252,8 +253,8 @@ var REAL = [
 function typed(text, start, sp, t, flow) { var tt = start, n = 0; for (var q = 0; q < text.length; q++) { if (!(flow && text[q] === ' ')) tt += sp; if (q > 0 && /[,.?]/.test(text[q - 1])) tt += 0.14; if (t < tt) break; n = q + 1; } return n; }
 // the AI's last line arrives word by word, the way an answer streams in
 function words(text, start, per) { return text.split(' ').map(function (w, i, a) { return { t: w + (i < a.length - 1 ? ' ' : ''), v: d >= start + i * per ? 'v' : '' }; }); }
-var Q = 'Looking for something?', qn = typed(Q, 0.4, 0.05, T, 1);
-var H = "Find who’s actually good.", hs = 5.5, hn = typed(H, hs, 0.045, T, 1);
+var Q = 'Looking for something?', qn = Q.length;
+var H = "Find who’s actually good.", hs = 5.5, hn = H.length;
 var ROWS = [['Bots and fake reviews', 'Only real, verified people.'], ['Whoever pays most comes first', 'The best reviewed come first.'], ['A different app for everything', 'All inside the AI you already use.']];
 // the party: typed big, sent, answered, interrupted, answered again
 var P1 = 'Plan me a Mexican party for 50', P2a = 'Bro?', P2b = ' A real Mexican party.';
@@ -270,7 +271,7 @@ st: this.setSt, labRef: this.labRef, nx: T >= 13.6 ? 'v' : '', next: this.goNext
 q: looped || T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
 cl: (looped || T >= 4.6) ? 'side' : '',
 asks: ASKS.map(function (a, i) { return { t: a.t, x: a.x, y: a.y, px: a.px, py: a.py, r: a.r, c: (a.big ? 'big ' : '') + (ct >= askAt(i) ? 'v' : '') + (e >= i * 0.05 ? ' out' : '') }; }),
-ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.2 ? '' : (hn < H.length ? 'on' : 'on bl'),
+hc: T >= hs ? 'v' : '', ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.2 ? '' : (hn < H.length ? 'on' : 'on bl'),
 rows: ROWS.map(function (r, i) { var a = 7.0 + i * 2.4; return { pain: r[0], ans: r[1], pc: (T >= a ? 'in ' : '') + (T >= a + 1.0 ? 'struck' : ''), ac: T >= a + 1.3 ? 'v' : '' }; }),
 out: (e < 0.5 || d >= 22.0) ? 'out' : '', py: (s.py || 0) + 'px',
 pill: e < 4.2 ? '' : (d < 3.0 ? 'big' : (d < 11.3 ? 'top' : 'gone')), lab: labC,

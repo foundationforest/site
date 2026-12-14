@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scene 5: the film, version 7, with the arrow</title>
+<title>Scene 5: the film, version 8, with the arrow</title>
 <script src="./support.js"></script>
 <script src="/_blob/48c14193b1ffd20f00fcac02b96ed785"></script>
 </head>
@@ -50,7 +50,8 @@ body{margin:0}
 .f5-next svg{width:100%;height:100%;animation:f5-bob 2.4s ease-in-out infinite}
 @keyframes f5-bob{0%,100%{transform:translateY(-.15em)}50%{transform:translateY(.3em)}}
 @container (max-width:700px){
-.f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:22cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8}
+.f5-q{display:block;position:absolute;left:6cqw;right:6cqw;top:22cqh;margin:0;text-align:center;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:9cqw;color:#f7f3e8;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.f5-q.v{opacity:1;transform:none}
 .f5-film{inset:auto;left:0;right:0;top:calc(22cqh + 20cqw);aspect-ratio:4/3}
 .f5-words{display:block;position:absolute;left:6cqw;right:6cqw;top:calc(22cqh + 101.25cqw);margin:0;text-align:center;font-weight:500;font-size:4.9cqw;line-height:1.35;text-wrap:balance;color:#f2efe4;opacity:0}
 .f5-play{font-size:4.6cqw;top:calc(22cqh + 57.5cqw)}
@@ -64,7 +65,7 @@ body{margin:0}
 </style>
 </helmet>
 <div class="f5-root" ref="{{ root }}" style="position: relative; width: 1440px; height: 900px; container-type: size; box-sizing: border-box; background: #123b2b; color: #f7f3e8; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
-<p class="f5-q" aria-label="How can this work?"><span>{{qa}}</span><span class="f5-cr {{qk}}"></span><span class="f5-rest">{{qb}}</span></p>
+<p class="f5-q {{qc}}" aria-label="How can this work?"><span>{{qa}}</span><span class="f5-cr {{qk}}"></span><span class="f5-rest">{{qb}}</span></p>
 <button class="f5-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="f5-film" ref="{{ film }}" onClick="{{ toggle }}" role="img" aria-label="Forest, a short film: how platforms work, how Forest opens them up, and who it needs next"></div>
 <p class="f5-words" ref="{{ words }}" aria-hidden="true"></p>
@@ -181,7 +182,7 @@ var n = 0, Q = 'How can this work?';
 self.setState({ qk: 'on', bar: true });
 self.sndT = setTimeout(function () { self.setState({ mini: true }); }, 3000);
 var step = function () { n++; while (Q[n - 1] === ' ' && n < Q.length) n++; self.setState({ qn: n }); if (n < Q.length) self.qT = setTimeout(step, 50); else { self.setState({ qk: 'on bl' }); self.qT = setTimeout(function () { self.setState({ qk: '' }); }, 1300); } };
-self.qT = setTimeout(step, 400);
+self.qT = setTimeout(function () { self.setState({ qn: Q.length, qv: true }); }, 300);
 };
 self.go = function () {
 if (!self.opened) return self.intro();
@@ -189,7 +190,7 @@ if (self.introing) return;
 self.start();
 };
 // with less motion asked for, it waits on its first picture until someone presses Play
-if (still) { self.userPaused = true; self.opened = true; self.started = true; self.seen = true; self.setState({ paused: true, qn: 99, bar: true }); if (window.IntersectionObserver) { self.io = new IntersectionObserver(function (es) { var e = es[es.length - 1]; self.seen = e.isIntersecting && e.intersectionRatio >= 0.5; if (!self.seen && self.p && self.p.playing) { self.p.pause(); self.userPaused = true; self.setState({ paused: true }); } }, { threshold: [0, 0.5, 1] }); self.io.observe(self.filmEl); } return; }
+if (still) { self.userPaused = true; self.opened = true; self.started = true; self.seen = true; self.setState({ paused: true, qn: 99, qv: true, bar: true }); if (window.IntersectionObserver) { self.io = new IntersectionObserver(function (es) { var e = es[es.length - 1]; self.seen = e.isIntersecting && e.intersectionRatio >= 0.5; if (!self.seen && self.p && self.p.playing) { self.p.pause(); self.userPaused = true; self.setState({ paused: true }); } }, { threshold: [0, 0.5, 1] }); self.io.observe(self.filmEl); } return; }
 // it plays when at least half of it is on screen, and waits when it is not
 if (window.IntersectionObserver) {
 self.io = new IntersectionObserver(function (es) {
@@ -242,7 +243,7 @@ self.setState({ end: false, paused: false });
 }
 var Q = 'How can this work?', qn = Math.min(Q.length, s.qn || 0);
 if (!this.goNext) this.goNext = function (e) { var t = e && e.currentTarget, sec = t && t.closest ? t.closest('section') : null, nx = sec ? sec.nextElementSibling : null; while (nx && nx.tagName !== 'SECTION') nx = nx.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth' }); };
-return { nx: (s.near || s.end) ? 'v' : '', next: this.goNext, sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mid ? 'mid ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, sndRef: this.setSnd, barRef: this.setBar, fillRef: this.setFill, bar: s.bar ? 'v' : '', toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
+return { nx: (s.near || s.end) ? 'v' : '', next: this.goNext, sound: this.onSound, snd: (s.snd ? 'on ' : '') + (s.mid ? 'mid ' : '') + (s.mini || s.snd ? 'mini' : ''), sndLabel: s.snd ? 'Turn off sound' : 'Turn on sound', qc: s.qv ? 'v' : '', qa: Q.slice(0, qn), qb: Q.slice(qn), qk: s.qk || '', film: this.setFilm, root: this.setRoot, words: this.setWords, sndRef: this.setSnd, barRef: this.setBar, fillRef: this.setFill, bar: s.bar ? 'v' : '', toggle: this.onToggle, replay: this.onReplay, rp: s.end ? 'v' : '', pl: s.paused && !s.end ? 'v' : '' };
 }
 }
 </script>

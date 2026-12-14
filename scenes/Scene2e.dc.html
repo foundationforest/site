@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..600,100;1,9..144,500..600,100&amp;display=swap">
 <style>
 body{margin:0}
-.o-q{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .3s ease}
-.o-q.v{opacity:1}
+.o-q{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + .35em));text-align:center;margin:0;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:5.4cqw;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.o-q.v{opacity:1;transform:translateY(-50%)}
 .o-q.gone{opacity:0;transform:translateY(-110%) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.4,0,.2,1)}
 .o-rest{opacity:0}
 .o-cr{position:relative}.o-cr::after{content:"";position:absolute;left:.1em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.o-cr.on::after{opacity:1}.o-cr.bl::after{animation:o-bl 1.06s step-end infinite}
@@ -46,7 +46,8 @@ body{margin:0}
 .pc-p{margin-top:auto;padding-top:.45em;font-weight:700;font-size:1.02em}
 .pc-per{font-weight:500;color:#4b6a5b;font-size:.72em}
 .o-words{position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);width:50cqw}
-.o-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.o-h{margin:0 0 .7em;white-space:nowrap;font-size:3.6cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.o-h.v{opacity:1;transform:none}
 .o-row{margin:0 0 1.05em;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;line-height:1.15}
 .o-pain{display:inline-block;font-size:1.76cqw;font-weight:500;letter-spacing:-.01em;padding:0 .1em;margin-left:-.1em;color:#e4c47e;opacity:0;transform:translateY(-.2em) scale(1.22);transform-origin:0 60%;background:linear-gradient(#e4c47e,#e4c47e) no-repeat 0 56%/0% .07em;transition:opacity .16s ease-out,transform .4s cubic-bezier(.2,1.3,.4,1),background-size .38s cubic-bezier(.6,0,.2,1),color .6s ease}
 .o-pain.in{opacity:1;transform:none}.o-pain.struck{background-size:100% .07em;color:#ad9a6c}
@@ -97,7 +98,7 @@ body{margin:0}
 
 <button class="o-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="o-words">
-<h2 class="o-h" aria-label="Get found for being good."><span>{{ha}}</span><span class="o-cr {{hk}}"></span><span class="o-rest">{{hb}}</span></h2>
+<h2 class="o-h {{hc}}" aria-label="Get found for being good."><span>{{ha}}</span><span class="o-cr {{hk}}"></span><span class="o-rest">{{hb}}</span></h2>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
 <p class="o-row"><span class="o-pain {{r.pc}}">{{r.pain}}</span><span class="o-ans {{r.ac}}">{{r.ans}}</span></p>
 </sc-for>
@@ -145,8 +146,8 @@ var self = this;
 if (!this.setCloud) this.setCloud = function (e) { if (e) self.cloudEl = e; };
 var s = this.state || {}, T = s.T === undefined ? 15.2 : s.T, O = this.offers(), n = O.length;
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { if (text[q] !== ' ') t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
-var Q = 'Offering something?', qn = typed(Q, 0.4, 0.05);
-var H = 'Get found for being good.', hs = 5.5, hn = typed(H, hs, 0.045);
+var Q = 'Offering something?', qn = Q.length;
+var H = 'Get found for being good.', hs = 5.5, hn = H.length;
 var ROWS = [['Building a website, posting everywhere', 'Post once.'], ['Buying ads, chasing followers', 'Good reviews get you found.'], ['High fees', 'Keep what you earn.']];
 // the words arrive once and stay. The right side loops: the offers float, then one at a time a tag comes forward and becomes its post
 var A = 14.0, P = 2.4, REST = 1.4, CYC = n * P + REST;
@@ -157,7 +158,7 @@ var out = {
 cloud: this.setCloud, nx: T >= 13.6 ? 'v' : '', next: this.goNext,
 q: T < 0.3 ? '' : (T < 2.4 ? 'v' : 'gone'), qa: Q.slice(0, qn), qb: Q.slice(qn), qk: T < 0.3 || T >= 2.4 ? '' : (qn < Q.length ? 'on' : 'on bl'),
 cl: T >= 4.6 ? 'side' : '',
-ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.4 ? '' : (hn < H.length ? 'on' : 'on bl'),
+hc: T >= hs ? 'v' : '', ha: H.slice(0, hn), hb: H.slice(hn), hk: T < hs - 0.3 || T >= hs + 2.4 ? '' : (hn < H.length ? 'on' : 'on bl'),
 rows: ROWS.map(function (r, i) { var a = 7.0 + i * 2.4; return { pain: r[0], ans: r[1], pc: (T >= a ? 'in ' : '') + (T >= a + 1.0 ? 'struck' : ''), ac: T >= a + 1.3 ? 'v' : '' }; }),
 items: O.map(function (o, i) {
 var c = (cyc || T >= 2.5 + i * 0.14) ? 'v' : '';

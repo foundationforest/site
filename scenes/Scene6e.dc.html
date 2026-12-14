@@ -26,7 +26,9 @@ body{margin:0}
 .s6-left{grid-area:a;align-self:end;position:relative;z-index:3;transform:translate(var(--lx,0px),var(--ly,0px)) scale(1.16);transform-origin:50% 50%}
 .s6-end{grid-area:e;align-self:start;margin-top:1.24cqw;position:relative;z-index:3}
 .s6-left.set{transform:none;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
-.s6-h{margin:0 0 1.9cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;font-size:3.6cqw;width:max-content}
+.s6-h{margin:0 0 1.9cqw;font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:600;letter-spacing:-.035em;line-height:1.04;font-size:3.6cqw;width:max-content;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+/* the title arrives whole, on a soft rise (Dec 14); typing stays on slide 1 and inside the AI example on slide 3 */
+.s6-h.v{opacity:1;transform:none}
 .s6-rest{opacity:0}
 .s6-cr{position:relative}.s6-cr::after{content:"";position:absolute;left:.1em;top:.17em;width:.05em;height:.8em;background:currentColor;opacity:0}.s6-cr.on::after{opacity:1}.s6-cr.bl::after{animation:s6-bl 1.06s step-end infinite}
 @keyframes s6-bl{50%{opacity:0}}
@@ -140,7 +142,7 @@ body{margin:0}
 <button class="s6-next {{nx}}" onClick="{{ next }}" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="s6-wrap {{wc}}">
 <div class="s6-left {{lc}}" ref="{{ left }}">
-<h2 class="s6-h" aria-label="Where it stands."><span>{{ha}}</span><span class="s6-cr {{hk}}"></span><span class="s6-rest">{{hb}}</span></h2>
+<h2 class="s6-h {{hc}}" aria-label="Where it stands."><span>{{ha}}</span><span class="s6-cr {{hk}}"></span><span class="s6-rest">{{hb}}</span></h2>
 <div class="s6-ghost" aria-hidden="true"><span class="s6-gl"><span class="s6-gw">The</span> <span class="s6-gw">first</span> <span class="s6-gw">version</span> <span class="s6-gw">is</span> <span class="s6-gw">up</span> <span class="s6-gw">and</span> <span class="s6-gw">running.</span></span><span class="s6-gl"><span class="s6-gw">Every</span> <span class="s6-gw">layer</span> <span class="s6-gw">is</span> <span class="s6-gw">open.</span></span><span class="s6-gl"><span class="s6-gw">Look</span> <span class="s6-gw">inside.</span></span></div>
 <p class="s6-p s6-p0 {{p1}}" aria-label="The first version is up and running. Every layer is open. Look inside."><span class="s6-w l0">The</span> <span class="s6-w l0">first</span> <span class="s6-w l0">version</span> <span class="s6-w l0">is</span> <span class="s6-w l0">up</span> <span class="s6-w l0">and</span> <span class="s6-w l0">running.</span> <span class="s6-w l1">Every</span> <span class="s6-w l1">layer</span> <span class="s6-w l1">is</span> <span class="s6-w l1">open.</span> <span class="s6-w l2">Look</span> <span class="s6-w l2">inside.</span></p>
 </div>
@@ -367,7 +369,7 @@ window.open(r.url, '_blank', 'noopener');
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { if (text[q] !== ' ') t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
 // one flow: the title types in the middle with the first line under it, they glide to their place, then the
 // then the layers arrive as one wave from the top (see wave() above)
-var H = 'Where it stands.', hs = 0.15, hn = typed(H, hs, 0.045), LN = [1.3, 2.5, 3.7], GL = 4.85;
+var H = 'Where it stands.', hs = 0.15, hn = H.length, LN = [1.3, 2.5, 3.7], GL = 4.85;
 var RN = ROWS.length, WV = this.wave(T, RN), WEND = WV.wend, LIVE = WV.live;
 this.live = T >= LIVE;
 var wave = WV.on;
@@ -378,7 +380,7 @@ var open = wave || T < WEND ? -1 : (s.mine ? s.open : -1), P2 = narrow ? WEND + 
 this.cur = s.mine ? s.open : -1;
 return {
 root: this.setRoot, nx: T >= LIVE && !(narrow && open >= 0) ? 'v' : '', next: this.goNext, stack: this.setStack, touch: this.onTouch, leave: this.onLeave,
-ha: H.slice(0, hn), hb: H.slice(hn), hk: T >= GL ? '' : (hn < H.length ? 'on' : 'on bl'), lc: T >= GL ? 'set' : '', left: this.setLeft,
+hc: T >= hs ? 'v' : '', ha: H.slice(0, hn), hb: H.slice(hn), hk: T >= GL ? '' : (hn < H.length ? 'on' : 'on bl'), lc: T >= GL ? 'set' : '', left: this.setLeft,
 p1: (T >= LN[0] ? 'a0 ' : '') + (T >= LN[1] ? 'a1 ' : '') + (T >= LN[2] ? 'a2 ' : '') + (T >= GL ? 'mg' : ''), p2: T >= P2 ? 'v' : '', p3: T >= P3 ? 'v' : '',
 sc: (wave ? 'wv' : '') + (T >= WEND && T < LIVE ? ' arr' : '') + (T >= LIVE ? ' live' : '') + (open >= 0 || wave ? ' op' : '') + (this.three ? ' k3d' : ''), wc: open >= 0 || wave ? 'op' : '',
 rows: ROWS.map(function (r, i) {
