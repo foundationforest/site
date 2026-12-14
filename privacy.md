@@ -8,12 +8,12 @@ Forest is run by Open Forest Foundation Community Interest Company ("Open Forest
 
 Write to support@forest.foundation about anything here.
 
-This notice covers the Forest app (app.forest.foundation), the site (forest.foundation) and the services we run: the verifier, the host, the index and the connector for AI apps. Forest's code is open, so anyone can run their own copy of these. Someone else's copy follows their notice, not this one.
+This notice covers the Forest app (app.forest.foundation), the site (forest.foundation) and the services we run: the verifier, the host, the index, the morning emails and the connector for AI apps. Forest's code is open, so anyone can run their own copy of these. Someone else's copy follows their notice, not this one.
 
 ## The short version
 
 - **Your seed stays with you.** The secret all your keys come from lives on your device, behind your passkey. We never receive it, so we cannot tell which profiles are yours.
-- **There are no accounts.** We keep no name, email or password for you. Stripe keeps an email if you pay, and we keep yours if you write to us.
+- **There are no accounts.** We keep no name, email or password for you. Stripe keeps an email if you pay, and we keep yours if you write to us or turn on morning emails.
 - **A check gives you a signature.** It is a note our verifier signs and your device keeps. With it, a profile can show that it belongs to a checked person without saying who.
 - **Your face is the one sensitive thing kept.** Didit, our check provider, keeps a template of your face (numbers, no photo) for up to five years, so nobody is counted twice. You can delete it.
 - **What you post is public. Messages are locked.** Our host stores your messages and cannot read them.
@@ -64,8 +64,7 @@ What you post on a host is public on purpose. Each profile is a folder on a host
 - **About you, by others:** a review or a report about your profile lives in its writer's folder, and only its writer can delete it.
 - **Messages:** locked on the sender's device, so only the people in the conversation can open them. Our host keeps the locked messages while it runs. It can tell which folders take part and when, never what is said. It cannot tell one person's messages from another's, so it cannot delete only yours: write to us with the conversation's address to have the whole of it removed.
 - **What our host keeps:** your entries and files until you replace or delete them, or your folder leaves, and what it drops is overwritten. A deleted entry leaves a public mark that something was removed there, with no content. Of a folder that was deleted or moved it keeps the last signed note (the folder's id and a time, nothing else), so an old copy cannot bring the folder back, and its balance of credits.
-- **Notifications, if you turn them on:** our host keeps your device's push address beside the folder, and sends it an empty ping. Your device's push service (Apple, Google, Mozilla or Microsoft) sees that our host pinged you, and when.
-- **Why the law lets us:** our contract with you, to store and serve what you post. Your consent, for notifications.
+- **Why the law lets us:** our contract with you, to store and serve what you post.
 
 ## Search and trust
 
@@ -82,14 +81,15 @@ Our index (index.forest.foundation) reads what hosts serve publicly and says whi
 
 ## AI apps, the app and the site
 
-- **AI apps.** When you connect an AI app, such as Claude or ChatGPT, your Forest app hands our connector a key for each profile you share, locked with a secret that only your AI app carries. The connector opens it only while it answers your AI app, logs nothing, and deletes it when you end the connection or after 90 days unused. It never gets a key to your Profiles folder, where your signatures and credits are. The AI app reads the conversations and listings of the profiles you shared, the other person's messages included, and its maker handles that text under its own terms. The same holds the other way: if someone you write to has connected an AI app, it reads your messages to them.
+- **AI apps.** When you connect an AI app, such as Claude or ChatGPT, your Forest app hands our connector (mcp.forest.foundation) a key for each profile you share, locked with a secret that only your AI app carries. The connector opens it only while it answers your AI app, logs nothing, and deletes it when you end the connection or after 90 days unused. It never gets a key to your Profiles folder, where your signatures and credits are. The AI app reads the conversations and listings of the profiles you shared, the other person's messages included, and its maker handles that text under its own terms. The same holds the other way: if someone you write to has connected an AI app, it reads your messages to them.
 - **The app** keeps what it needs on your device, locked with a key from your seed: which passkeys you used, what a check gave back, and your credits.
+- **Morning emails, if you turn them on.** One email a morning says there is news in your profiles, never who or what. Our notification service keeps your email, its time zone and language, when you confirmed it, the day of the last email, and, for each profile, a random address and whether it has news. It never learns your folders' ids. Nothing is sent until you confirm by the link we email you, an address not confirmed within 7 days is dropped, and every email has a link to stop. Since we run both this service and our host, we could match an email to a folder; we do not. Resend sends the emails and does not track opens or clicks. Why the law lets us: your consent.
 - **No tracking.** The app and the site use no cookies or trackers for ads or analytics, so there is nothing to accept. Paying and the checks happen on Stripe's and Didit's own pages, which follow their own rules.
-- **The launch list.** If you leave your email on forest.foundation, Resend keeps it on our list, with your consent, so we can write to you about Forest. Unsubscribe and we stop for good: we keep only the address, marked, so that we never write to it again.
+- **The launch list.** If you leave your email on forest.foundation, Resend keeps it on our list, with your consent, so we can write to you about Forest. Unsubscribe and we stop for good: we keep only the address, marked, so that we never write to it again. To stop spam, the sign-up form counts sign-ups from each network address, in memory, and forgets the count within a day.
 
 ## Who else handles data, and where
 
-These companies handle data for us, each under a contract that limits what it may do. Stripe, the push services and a government's register also act for themselves, under their own notices.
+These companies handle data for us, each under a contract that limits what it may do. Stripe and a government's register also act for themselves, under their own notices.
 
 | Who | What for | What they handle | Where |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ These companies handle data for us, each under a contract that limits what it ma
 | [Stripe](https://stripe.com/privacy) | Payments | How you pay, email, name, country, network address | United States and elsewhere |
 | [Railway](https://railway.com) | Runs the verifier, host, index and connector | Everything those services handle. Its own logs can hold each request's network address, time and page address | United States |
 | [Vercel](https://vercel.com) | Serves the app and the site | Your network address and the page you ask for | United States, and servers near you |
-| [Resend](https://resend.com) | Our mailbox, and the launch list | Your email address and what you write | United States |
+| [Resend](https://resend.com) | Our mailbox, the launch list and morning emails | Your email address and what you write | United States |
 | A government's register, an identity app or a phone's wallet | The strong way of the ID check | What it is asked to confirm: your name and birth date | Theirs |
 
 - **Outside the UK:** for the EU, the UK's adequacy rules cover the transfer. For the US, the UK-US data bridge where the company is certified, and the UK's standard transfer clauses otherwise.
@@ -119,7 +119,7 @@ These companies handle data for us, each under a contract that limits what it ma
 | Your entries and files | Our host | Until you replace or delete them, or your folder leaves |
 | Locked messages | Our host | While we run the host, or until a conversation is removed on request |
 | A deleted or moved folder's last note, balances, spent pieces and payment ids | Our host | While we run the host |
-| A push address | Our host | Until you turn notifications off or the folder leaves |
+| Your email for morning emails, and what goes with it | Our notification service | Until you turn them off. 7 days if you never confirm it |
 | Copies of public entries | Our index | Until they change or are deleted at their host |
 | A folder's link | Our index | While a review or a report hangs on it, and otherwise five years after its folder last counted |
 | When a profile was first seen checked | Our index | While a folder shows that check |
@@ -127,6 +127,7 @@ These companies handle data for us, each under a contract that limits what it ma
 | Payment details | Stripe | As Stripe's notice says. Six years for accounts |
 | Request logs | Railway, Vercel | Up to 30 days, and up to a day |
 | An email on the launch list | Resend | Until you unsubscribe. Then the address alone, marked as not to be written to |
+| Sign-up counts by network address | The site | Up to a day |
 | Emails you send us | Our mailbox, at Resend | Two years after your matter is closed |
 
 ## Your rights

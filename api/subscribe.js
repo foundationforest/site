@@ -21,15 +21,18 @@ function allowed(origin) {
 // function's memory, which lasts while the function stays running: enough for a script hammering the box, which keeps it
 // running. It forgets on a restart, and someone switching connections gets past it; the list itself (unsubscribe in
 // every email, Resend dropping addresses that bounce or complain) is the backstop. Holds connection addresses, never emails.
+// The privacy notice promises the count is forgotten within a day, so every call first drops whatever is older than that.
 const SHORT = 10 * 60 * 1000, LONG = 24 * 60 * 60 * 1000;
 const seen = new Map();
 function tooMany(ip, now = Date.now()) {
-  const times = (seen.get(ip) || []).filter((t) => now - t < LONG);
-  const recent = times.filter((t) => now - t < SHORT).length;
-  if (recent >= 5 || times.length >= 20) { seen.set(ip, times); return true; }
+  for (const [k, v] of seen) {
+    const kept = v.filter((t) => now - t < LONG);
+    if (kept.length) seen.set(k, kept); else seen.delete(k);
+  }
+  const times = seen.get(ip) || [];
+  if (times.filter((t) => now - t < SHORT).length >= 5 || times.length >= 20) return true;
   times.push(now);
   seen.set(ip, times);
-  if (seen.size > 5000) for (const [k, v] of seen) if (!v.some((t) => now - t < LONG)) seen.delete(k);
   return false;
 }
 
@@ -78,3 +81,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ ok: false });
   }
 };
+

@@ -70,7 +70,8 @@ Our host takes any entry its price pays for, except what breaks these rules. Oth
 - anything illegal in the UK, or where you or the people it reaches are;
 - child sexual abuse material, or anything that sexualises children, which we report to the authorities;
 - sexual or pornographic content, and offers of sexual services;
-- terrorist content, threats, or calls to violence;
+- terrorist content, or a profile run by or for a group banned as terrorist in the UK;
+- threats, or calls to violence;
 - fraud and scams: fake listings, phishing, taking payment for what you will not deliver;
 - weapons, drugs, counterfeit or stolen goods, or anything you need a licence to sell and do not have;
 - harassment, or hate against people for who they are;
