@@ -210,9 +210,12 @@ if (!this.labRef) this.labRef = function (el) { if (el) self.labEl = el; };
 // the glide: snapshot the label and its names as they stand big, let the new class land, then animate from the snapshot
 if (!this.glide) this.glide = function () { var el = self.labEl; if (!el || !el.animate) return; var ex = el.querySelector('.l-ex');
 function snap(n) { var c = getComputedStyle(n); return { transform: c.transform, left: c.left, top: c.top, marginTop: c.marginTop, marginLeft: c.marginLeft, fontSize: c.fontSize, color: c.color }; }
-var a = snap(el), ab = getComputedStyle(el).bottom, b = ex ? snap(ex) : null;
+function mx(t) { var m = /matrix\(([^)]+)\)/.exec(t), v = m ? m[1].split(',').map(parseFloat) : null; return v ? [v[4], v[5], v[0]] : [0, 0, 1]; }
+var a = snap(el), ab = getComputedStyle(el).bottom, W = el.offsetWidth, b = ex ? snap(ex) : null;
 var tries = 0; (function go() { if (!el.classList.contains('mid')) { if (++tries < 30) requestAnimationFrame(go); return; } var o = { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)' }, a2 = snap(el);
-el.animate([{ transform: a.transform, left: a.left, bottom: ab, fontSize: a.fontSize, color: a.color }, { transform: a2.transform, left: a2.left, bottom: getComputedStyle(el).bottom, fontSize: a2.fontSize, color: a2.color }], o);
+var p0 = mx(a.transform), p1 = mx(a2.transform), q = parseFloat(a2.fontSize) / parseFloat(a.fontSize);
+var x1 = parseFloat(a2.left) + el.offsetWidth / 2 + p1[0] - parseFloat(a.left) - W / 2, y1 = parseFloat(ab) - parseFloat(getComputedStyle(el).bottom) + p1[1];
+el.animate([{ transform: 'translate(' + p0[0] + 'px,' + p0[1] + 'px) scale(' + p0[2] + ')', left: a.left, bottom: ab, fontSize: a.fontSize, color: a.color }, { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(' + q + ')', left: a.left, bottom: ab, fontSize: a.fontSize, color: a2.color }], o);
 if (ex) { var b2 = snap(ex); ex.animate([b, b2], o); } })(); };
 // the words arrive once and stay; after that only the right side loops: the asks, then the party
 var DEMO0 = 14.3, SH = 3.7, DLEN = 26.5, FIRST = DEMO0 + DLEN, CL = 2.4, LOOP = CL + DLEN;
