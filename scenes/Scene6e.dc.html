@@ -47,8 +47,11 @@ body{margin:0}
 .s6-gl{display:block;margin-bottom:.12em;white-space:nowrap}
 .s6-gw{display:inline-block}
 /* the two layers that charge, in the layers' green, and the one ask, in bold white: plain words, not links */
-.s6-hl{color:#8fd9af;font-weight:700;white-space:nowrap}
-.s6-share{color:#f7f3e8;font-weight:700;white-space:nowrap}
+.s6-hl{color:#8fd9af;font-weight:700}
+.s6-share{color:#f7f3e8;font-weight:700}
+.s6-ln{color:#f7f3e8;font-weight:700;text-decoration:underline;text-decoration-color:#8fd9af;text-decoration-thickness:.1em;text-underline-offset:.22em;transition:color .25s ease}
+.s6-ln:hover{color:#8fd9af}
+.s6-ln:focus-visible{outline:2px solid #8fd9af;outline-offset:2px;border-radius:3px}
 /* the stack: seven rows and, under them, the room the open one takes */
 .s6-root{--e:4.4cqw}
 .s6-stack{--h:5.6cqw;grid-area:s;align-self:center;position:relative;z-index:4;width:47cqw;height:calc(7 * var(--h) + var(--e))}
@@ -159,8 +162,8 @@ body{margin:0}
 </div>
 
 <div class="s6-end">
-<p class="s6-p {{p2}}">Everything on it is a test: the offers are <strong class="s6-hl">made up</strong>, and it all gets <strong class="s6-hl">deleted</strong> before the real launch.</p>
-<p class="s6-p {{p3}}">Try it yourself or through your AI, then <strong class="s6-share">tell us</strong> on GitHub what to fix. That’s how it gets ready.</p>
+<p class="s6-p {{p2}}">Offers marked (test) are made up, and<br> it’s all deleted before the real launch.</p>
+<p class="s6-p {{p3}}">Try to break it, then <a class="s6-ln" href="https://github.com/foundationforest" target="_blank" rel="noopener">tell us on GitHub</a>.</p>
 </div>
 </div>
 

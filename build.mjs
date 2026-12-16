@@ -295,14 +295,14 @@ function words() {
     { p: 'What the short film on the page says:' },
     ...need([...film.matchAll(/subs:\[(\[.*?\])\]/g)].map((m) => ({ p: js(`[${m[1]}]`).map((x) => x[2]).join(' ') })), "the film's words"),
     { h2: 'Where it stands' },
-    { p: [grab(s6, /class="s6-p s6-p0[^"]*" aria-label="([^"]+)"/, "slide 6's first line"), ...need([...s6.matchAll(/<p class="s6-p \{\{p[23]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
+    { p: [grab(s6, /class="s6-p s6-p0[^"]*" aria-label="([^"]+)"/, "slide 6's first line"), ...need([...s6.matchAll(/<p class="s6-p \{\{p[23]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, '$2 ($1)').replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
     { ul: js(grab(s6, /this\.R = (\[[\s\S]*?\n\])\)/, 'the layers')).map((r) => `${r.n}: ${r.t} ${r.url}`) },
     { h2: 'Questions' },
     ...need([...s7.matchAll(/^\{ q: '([^']+)', a: '([^']*)'(?:, l: '([^']*)', h: '([^']*)')?/gm)], 'the questions').flatMap((m) => [{ h3: m[1] }, { p: m[3] ? `${m[2]}${m[3]}: ${m[4]}` : m[2] }]),
     { h2: 'Links' },
     { ul: ['The app: https://app.forest.foundation', 'The code: https://github.com/foundationforest', `Privacy: ${SITE}/privacy`, `Terms: ${SITE}/terms`] },
   ];
-  const link = (t) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,]/g, (u) => `<a href="${u}">${u}</a>`);
+  const link = (t) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,)]/g, (u) => `<a href="${u}">${u}</a>`);
   const text = doc.map((b) => b.h1 ? `# ${b.h1}` : b.h2 ? `## ${b.h2}` : b.h3 ? `### ${b.h3}` : b.quote ? `> ${b.quote}` : b.ul ? b.ul.map((x) => `- ${x}`).join('\n') : b.swaps ? b.swaps.map(([no, yes]) => `- ~~${no}~~ ${yes}`).join('\n') : b.p).join('\n\n') + '\n';
   const html = doc.map((b) => b.h1 ? `<h1>${esc(b.h1)}</h1>` : b.h2 ? `<h2>${esc(b.h2)}</h2>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : b.quote ? `<p><strong>${esc(b.quote)}</strong></p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${link(x)}</li>`).join('')}</ul>` : b.swaps ? `<ul>${b.swaps.map(([no, yes]) => `<li><s>${esc(no)}</s> ${esc(yes)}</li>`).join('')}</ul>` : `<p>${link(b.p)}</p>`).join('\n');
   return { text, html };
