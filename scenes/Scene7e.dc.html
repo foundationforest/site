@@ -210,8 +210,17 @@ if (!window.ForestSubscribe) return self.setState({ sub: 'done' });
 self.setState({ sub: 'sending' });
 window.ForestSubscribe(mail).then(function (ok) { if (ok && inp) { inp.value = ''; inp.blur(); } self.setState({ sub: ok ? 'done' : 'again' }); clearTimeout(self.subT); self.subT = setTimeout(function () { self.setState({ sub: '' }); }, ok ? 4500 : 3000); });
 };
-// "copy this": what it copies (a prompt, the main README, or both) is not decided yet, so for now it does nothing
-if (!this.onCopy) this.onCopy = function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+// "copy this": it copies Forest's context for your own AI: a short ask, this page in plain words and the GitHub front page,
+// which the site builds into /context.txt. Fetched ahead, so the copy happens on the click itself. Before it arrives (or with no
+// site around it), the short ask with the two links goes instead; if the browser will not copy, the text opens in a new tab
+if (!this.ctxP && window.fetch) this.ctxP = fetch('/context.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { if (t && t.indexOf('Forest') >= 0) self.ctx = t; }, function () {});
+if (!this.onCopy) this.onCopy = function (ev) {
+if (ev && ev.stopPropagation) ev.stopPropagation();
+var text = self.ctx || "I'm reading about Forest, an open network where strangers find and trust each other with no platform in the middle. It is a test network for now. Read https://forest.foundation/llms.txt and the map at https://github.com/foundationforest, then answer my questions in plain words. Say so when something is not covered there or is not live yet.";
+var done = function () { self.setState({ copied: true }); clearTimeout(self.cpT); self.cpT = setTimeout(function () { self.setState({ copied: false }); }, 2500); };
+var away = function () { if (self.ctx) window.open('/context.txt', '_blank', 'noopener'); };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, away); else away();
+};
 var cpWord = function (f) { return f.cp ? f.cp + (s.copied ? ' \u2713' : '') : ''; };
 var o = open === null ? null : F[open];
 return {
