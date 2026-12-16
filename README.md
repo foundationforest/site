@@ -8,12 +8,12 @@ The page is seven screens, one scene each, designed on the design canvas "Forest
 
 | File | Scene |
 | --- | --- |
-| `scenes/Scene1e.dc.html` | The story: the web was meant to be open |
+| `scenes/Scene1e.dc.html` | The story: the web was built to be open |
 | `scenes/Scene2e.dc.html` | Offering something? Get found for being good |
 | `scenes/Scene3e.dc.html` | Looking for something? Find who's actually good |
 | `scenes/Scene4e.dc.html` | Start for free in under 5 minutes |
 | `scenes/Scene5e.dc.html` | How can this work? (the film, with sound) |
-| `scenes/Scene6e.dc.html` | Where it stands, and the seven layers with their code |
+| `scenes/Scene6e.dc.html` | Where it stands, the seven layers with their code, and the email box for the real launch |
 | `scenes/Scene7e.dc.html` | Questions, and the footer with the email box |
 
 **To change a scene:** change its board on the canvas, then copy the board's file over the one here and push. Nothing else needs to change. The canvas's phone boards (the same names ending in `Phone`) are the same files at a phone's size, so they aren't needed here.

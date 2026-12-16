@@ -17,6 +17,7 @@ body{margin:0}
    flat like shelves, drawn once in 3D and kept as pictures, so moving them costs nothing.
    It arrives all at once, so someone scrolling fast still reads it: the title, the two paragraphs and the seven layers. Then one
    wave runs down the stack, opening each layer in turn and closing it again, so it is plain that each one opens.
+   Under the second paragraph sits the footer's email box, for someone who would rather hear about the real launch.
    Every move eases in and out: nothing snaps. At rest nothing is open: the pointer opens one layer, always downward, and
    leaving the stack closes it; on a phone a tap opens it. Each layer's mark and arrow lead to its code. */
 .s6-wrap{position:absolute;inset:0;display:grid;grid-template-columns:33cqw 47cqw;grid-template-rows:auto auto;grid-template-areas:'a s' 'e s';column-gap:4cqw;justify-content:center;align-content:center;padding:0 6cqw;box-sizing:border-box}
@@ -49,6 +50,19 @@ body{margin:0}
 .s6-ln{color:#f7f3e8;font-weight:700;text-decoration:underline;text-decoration-color:#8fd9af;text-decoration-thickness:.1em;text-underline-offset:.22em;transition:color .25s ease}
 .s6-ln:hover{color:#8fd9af}
 .s6-ln:focus-visible{outline:2px solid #8fd9af;outline-offset:2px;border-radius:3px}
+/* the email box, the footer's own: on a laptop a box for your email and a cream "Keep me posted" beside it */
+.s6-sub{display:flex;align-items:center;gap:.6cqw;margin:1.5cqw 0 0;opacity:0;transition:opacity .8s ease}
+.s6-sub.v{opacity:1}
+.s6-in{width:15.5cqw;box-sizing:border-box;font:500 1.1cqw 'Figtree',system-ui,sans-serif;color:#f7f3e8;background:rgba(247,243,232,.06);border:1px solid rgba(143,217,175,.24);border-radius:999px;padding:.72em 1.1em;outline:none;transition:border-color .25s ease}
+.s6-in::placeholder{color:rgba(233,230,216,.5)}
+.s6-in:focus{border-color:#8fd9af}
+.s6-btn{all:unset;cursor:pointer;font:700 1.1cqw 'Figtree',system-ui,sans-serif;color:#123b2b;background:#f7f3e8;border-radius:999px;padding:.78em 1.3em;white-space:nowrap;transition:translate .25s ease}
+.s6-btn:hover{translate:0 -1px}
+.s6-btn:focus-visible{outline:2px solid #8fd9af;outline-offset:2px}
+.s6-sub.again .s6-in{border-color:#f5b98f}
+.s6-sub.again .s6-btn{background:#f5b98f}
+.s6-sub.done .s6-btn{background:#8fd9af}
+.s6-ph,.s6-ba{display:none}
 /* the stack: seven rows and, under them, the room the open one takes */
 .s6-root{--e:4.4cqw}
 .s6-stack{--h:5.6cqw;grid-area:s;align-self:center;position:relative;z-index:4;width:47cqw;height:calc(7 * var(--h) + var(--e))}
@@ -124,6 +138,23 @@ body{margin:0}
 .s6-go{gap:2.2cqw;padding:3.4cqw 0 3.4cqw 3cqw}
 .s6-go .gh{width:4.1cqw;height:4.1cqw}
 .s6-go .ar{width:4.4cqw;height:4.4cqw}
+/* on a phone the email box is the footer's pill: it says "Keep me posted" until you tap it, and the arrow inside it sends */
+.s6-sub{position:relative;width:58cqw;height:11.4cqw;margin-top:4.6cqw;box-sizing:border-box;gap:0;padding:0 1.5cqw 0 4.6cqw;border-radius:999px;border:1px solid rgba(143,217,175,.34);cursor:text;transition:border-color .25s ease,width .45s cubic-bezier(.4,0,.2,1),opacity 1s ease}
+.s6-sub:focus-within,.s6-sub:has(.s6-in:not(:placeholder-shown)){width:100%}
+.s6-sub:focus-within{border-color:rgba(143,217,175,.7)}
+.s6-sub .s6-in{position:absolute;left:0;top:0;width:calc(100% - 11cqw);height:100%;min-width:0;box-sizing:border-box;padding:0 0 0 4.6cqw;border:0;background:none;border-radius:0;-webkit-appearance:none;appearance:none;font-size:max(16px,4.1cqw);transition:opacity .2s ease}
+.s6-sub .s6-in:not(:focus)::placeholder{color:transparent}
+.s6-ph{display:block;position:absolute;left:4.6cqw;top:50%;transform:translateY(-50%);font-size:4.1cqw;font-weight:600;color:#e2dfd1;pointer-events:none;white-space:nowrap;transition:opacity .2s ease}
+.s6-in:focus ~ .s6-ph,.s6-in:not(:placeholder-shown) ~ .s6-ph{opacity:0}
+.s6-sub.done .s6-in{opacity:0}
+.s6-sub.done .s6-ph{opacity:1;color:#8fd9af}
+.s6-sub.again{border-color:#f5b98f}
+.s6-btn{flex-shrink:0;margin-left:auto;width:8.4cqw;height:8.4cqw;padding:0;border-radius:50%;display:grid;place-items:center}
+.s6-bl{display:none}
+.s6-ba{display:block;grid-area:1/1;width:4.4cqw;height:4.4cqw;transition:opacity .2s ease,transform .25s ease}
+.s6-sa{opacity:0;transform:translateX(-.25em)}
+.s6-sub:not(.done):focus-within .s6-se,.s6-sub:has(.s6-in:not(:placeholder-shown)) .s6-se{opacity:0}
+.s6-sub:not(.done):focus-within .s6-sa,.s6-sub:has(.s6-in:not(:placeholder-shown)) .s6-sa{opacity:1;transform:none}
 }
 /* shorter phones: a little less air, so it all fits */
 @container (max-width:700px) and (min-aspect-ratio:10/19){
@@ -159,6 +190,11 @@ body{margin:0}
 
 <div class="s6-end">
 <p class="s6-p {{p2}}">Every layer is open. Look inside, try it,<br> break it, and <a class="s6-ln" href="https://github.com/foundationforest" target="_blank" rel="noopener">help us fix it on GitHub</a>.</p>
+<form class="s6-sub {{p2}} {{subC}}" onSubmit="{{ sub }}" onClick="{{ pillTap }}">
+<input class="s6-in" onFocus="{{ inF }}" onBlur="{{ inB }}" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email, to hear about the real launch">
+<button class="s6-btn" type="submit" onClick="{{ subTap }}" aria-label="{{subLabel}}"><span class="s6-bl">{{subLabel}}</span><svg class="s6-ba s6-se" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{arrow}}"></path></svg><svg class="s6-ba s6-sa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span class="s6-ph" aria-hidden="true">{{phText}}</span>
+</form>
 </div>
 </div>
 
@@ -332,7 +368,7 @@ var a = [], b = [], y = [], t = [], acc = 0;
 for (var i = 0; i < RN; i++) { a[i] = 1; b[i] = T >= WEND ? 0 : swell(u - i); y[i] = acc; if (i < L) acc += b[i]; t[i] = 0.8 * sm((b[i] - 0.35) / 0.65); }
 return { on: T >= A0 && T < WEND, wend: WEND, live: WEND + 0.3, p2: A0 + (L + 1.4) * STEP, a: a, b: b, y: y, t: t };
 }
-componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.timer); clearTimeout(this.watchT); clearTimeout(this.bootT); clearTimeout(this.againT); if (this.ro) this.ro.disconnect(); }
+componentWillUnmount() { clearTimeout(this.subT); clearTimeout(this.armT); cancelAnimationFrame(this.raf); clearInterval(this.timer); clearTimeout(this.watchT); clearTimeout(this.bootT); clearTimeout(this.againT); if (this.ro) this.ro.disconnect(); }
 renderVals() {
 var self = this, s = this.state || {}, T = s.T === undefined ? 99 : s.T;
 var ROWS = this.R || (this.R = [
@@ -374,11 +410,29 @@ var wave = WV.on;
 // where they belong; on a laptop they sit beside the layers and keep their place in the flow
 var narrow = this.rootEl && this.rootEl.clientWidth < 700;
 var open = wave || T < WEND ? -1 : (s.mine ? s.open : -1);
+// the email box, as in the footer: the site hands the address to its email list (window.ForestSubscribe), and with nowhere
+// to send it, it just says thanks. On a phone the first tap anywhere on the pill, its round button too, only opens it
+if (!this.onSubTap) this.onSubTap = function (ev) { var b = ev && (ev.currentTarget || ev.target); if (b && b.closest) b = b.closest('button'); var f = b && b.form, inp = f && f.querySelector('.s6-in'), root = b && b.closest ? b.closest('.s6-root') : null;
+if (!inp || !root || root.clientWidth >= 700 || self.armed || inp.value) return; if (ev.preventDefault) ev.preventDefault(); inp.focus(); };
+if (!this.onPill) this.onPill = function (ev) { var t = ev && ev.target; if (!t || !t.closest || t.closest('button') || t.closest('input')) return; var f = t.closest('form'), inp = f && f.querySelector('.s6-in'); if (inp) inp.focus(); };
+if (!this.onInF) this.onInF = function () { self.armed = true; clearTimeout(self.armT); };
+if (!this.onInB) this.onInB = function (ev) { var inp = ev && (ev.currentTarget || ev.target); clearTimeout(self.armT); self.armT = setTimeout(function () { if (!inp || !inp.value) self.armed = false; }, 400); };
+if (!this.onSub) this.onSub = function (ev) {
+if (ev && ev.preventDefault) ev.preventDefault();
+var f = ev && ev.target, inp = f && f.querySelector && f.querySelector('input'), mail = inp ? inp.value.trim() : '';
+if (!mail || (self.state || {}).sub === 'sending') return;
+if (!window.ForestSubscribe) return self.setState({ sub: 'done' });
+self.setState({ sub: 'sending' });
+window.ForestSubscribe(mail).then(function (ok) { if (ok && inp) { inp.value = ''; inp.blur(); } self.setState({ sub: ok ? 'done' : 'again' }); clearTimeout(self.subT); self.subT = setTimeout(function () { self.setState({ sub: '' }); }, ok ? 4500 : 3000); });
+};
 this.cur = s.mine ? s.open : -1;
 return {
-root: this.setRoot, nx: T >= LIVE && !(narrow && open >= 0) ? 'v' : '', next: this.goNext, stack: this.setStack, touch: this.onTouch, leave: this.onLeave,
+root: this.setRoot, nx: T >= LIVE && open < 0 ? 'v' : '', next: this.goNext, stack: this.setStack, touch: this.onTouch, leave: this.onLeave,
 hc: T >= hs ? 'v' : '', ha: H.slice(0, hn), hb: H.slice(hn), hk: T >= GL ? '' : (hn < H.length ? 'on' : 'on bl'), lc: T >= GL ? 'set' : '', left: this.setLeft,
 p1: T >= hs ? 'v' : '', p2: T >= hs ? 'v' : '',
+sub: this.onSub, subTap: this.onSubTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : s.sub === 'again' ? 'again' : '',
+phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted',
+arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : s.sub === 'again' ? 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2',
 sc: (wave ? 'wv' : '') + (T >= WEND && T < LIVE ? ' arr' : '') + (T >= LIVE ? ' live' : '') + (open >= 0 || wave ? ' op' : '') + (this.three ? ' k3d' : ''), wc: open >= 0 || wave ? 'op' : '',
 rows: ROWS.map(function (r, i) {
 var on = true, c = r.k + (on ? ' on lv' : '') + (open === i ? ' open' : '') + ((open >= 0 && i > open) || !on ? ' dn' : '');
