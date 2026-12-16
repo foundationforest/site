@@ -47,8 +47,8 @@ body{margin:0}
 .s6-gl{display:block;margin-bottom:.12em;white-space:nowrap}
 .s6-gw{display:inline-block}
 /* the two layers that charge, in the layers' green, and the one ask, in bold white: plain words, not links */
-.s6-hl{color:#8fd9af;font-weight:700}
-.s6-share{color:#f7f3e8;font-weight:700}
+.s6-hl{color:#8fd9af;font-weight:700;white-space:nowrap}
+.s6-share{color:#f7f3e8;font-weight:700;white-space:nowrap}
 /* the stack: seven rows and, under them, the room the open one takes */
 .s6-root{--e:4.4cqw}
 .s6-stack{--h:5.6cqw;grid-area:s;align-self:center;position:relative;z-index:4;width:47cqw;height:calc(7 * var(--h) + var(--e))}
@@ -143,8 +143,8 @@ body{margin:0}
 <div class="s6-wrap {{wc}}">
 <div class="s6-left {{lc}}" ref="{{ left }}">
 <h2 class="s6-h {{hc}}" aria-label="Where it stands."><span>{{ha}}</span><span class="s6-cr {{hk}}"></span><span class="s6-rest">{{hb}}</span></h2>
-<div class="s6-ghost" aria-hidden="true"><span class="s6-gl"><span class="s6-gw">The</span> <span class="s6-gw">first</span> <span class="s6-gw">version</span> <span class="s6-gw">is</span> <span class="s6-gw">up</span> <span class="s6-gw">and</span> <span class="s6-gw">running.</span></span><span class="s6-gl"><span class="s6-gw">Every</span> <span class="s6-gw">layer</span> <span class="s6-gw">is</span> <span class="s6-gw">open.</span></span><span class="s6-gl"><span class="s6-gw">Look</span> <span class="s6-gw">inside.</span></span></div>
-<p class="s6-p s6-p0 {{p1}}" aria-label="The first version is up and running. Every layer is open. Look inside."><span class="s6-w l0">The</span> <span class="s6-w l0">first</span> <span class="s6-w l0">version</span> <span class="s6-w l0">is</span> <span class="s6-w l0">up</span> <span class="s6-w l0">and</span> <span class="s6-w l0">running.</span> <span class="s6-w l1">Every</span> <span class="s6-w l1">layer</span> <span class="s6-w l1">is</span> <span class="s6-w l1">open.</span> <span class="s6-w l2">Look</span> <span class="s6-w l2">inside.</span></p>
+<div class="s6-ghost" aria-hidden="true"><span class="s6-gl"><span class="s6-gw">The</span> <span class="s6-gw">test</span> <span class="s6-gw">network</span> <span class="s6-gw">is</span> <span class="s6-gw">up</span> <span class="s6-gw">and</span> <span class="s6-gw">running.</span></span><span class="s6-gl"><span class="s6-gw">Every</span> <span class="s6-gw">layer</span> <span class="s6-gw">is</span> <span class="s6-gw">open.</span></span><span class="s6-gl"><span class="s6-gw">Look</span> <span class="s6-gw">inside.</span></span></div>
+<p class="s6-p s6-p0 {{p1}}" aria-label="The test network is up and running. Every layer is open. Look inside."><span class="s6-w l0">The</span> <span class="s6-w l0">test</span> <span class="s6-w l0">network</span> <span class="s6-w l0">is</span> <span class="s6-w l0">up</span> <span class="s6-w l0">and</span> <span class="s6-w l0">running.</span> <span class="s6-w l1">Every</span> <span class="s6-w l1">layer</span> <span class="s6-w l1">is</span> <span class="s6-w l1">open.</span> <span class="s6-w l2">Look</span> <span class="s6-w l2">inside.</span></p>
 </div>
 
 <div class="s6-stack {{sc}}" ref="{{ stack }}" onPointerDown="{{ touch }}" onPointerLeave="{{ leave }}">
@@ -159,8 +159,8 @@ body{margin:0}
 </div>
 
 <div class="s6-end">
-<p class="s6-p {{p2}}">For now it’s a <strong class="s6-hl">test network</strong>: it’s free, the offers marked as tests are made up, and everything on it is deleted when the test ends. After that, only <strong class="s6-hl">storage</strong> and <strong class="s6-hl">verification</strong> will charge.</p>
-<p class="s6-p {{p3}}">It’s still early, but it gets more useful with<br> everyone who joins. Help us by <strong class="s6-share">sharing it</strong>.</p>
+<p class="s6-p {{p2}}">Everything on it is a test: the offers are <strong class="s6-hl">made up</strong>, and it all gets <strong class="s6-hl">deleted</strong> before the real launch.</p>
+<p class="s6-p {{p3}}">Try it yourself or through your AI, then <strong class="s6-share">tell us</strong> on GitHub what to fix. That’s how it gets ready.</p>
 </div>
 </div>
 

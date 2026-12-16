@@ -18,7 +18,7 @@ The page is seven screens, one scene each, designed on the design canvas "Forest
 
 **To change a scene:** change its board on the canvas, then copy the board's file over the one here and push. Nothing else needs to change. The canvas's phone boards (the same names ending in `Phone`) are the same files at a phone's size, so they aren't needed here.
 
-**While Forest is a test network,** `scenes/Scene6e.dc.html` differs from its board in two places, changed here and not on the canvas. Its second line on the left says what the test network is (the board's line is "Only storage and verification charge, enough to keep the foundation running."). And its Ranking layer links `services/tree/main/index` (the board links the front of the services repo). When the test ends, fix that link on the board, then copy the board over the file again.
+**While Forest is a test network,** slide 6 says so. Its three lines on the left were rewritten for it on 15 December 2026, on the board and here alike. The two lines they replaced, in case they are wanted at the real launch: "Only storage and verification charge, enough to keep the foundation running." and "It's still early, but it gets more useful with everyone who joins. Help us by sharing it."
 
 **If a board loads a new file** from the canvas (an address starting `/_blob/`, like a new cut of the film), the build stops and says which. Put the file in `assets/` and add a line for it to `ASSETS` in `build.mjs`.
 
