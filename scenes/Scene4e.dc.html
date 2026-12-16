@@ -112,7 +112,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
 var T0 = 7.5, LP = 17.6;
 this.vt = still ? 20.5 : 0; this.last = performance.now();
 setTimeout(function () { self.setState({ T: self.vt }); }, 40);
-if (!still) this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); }, 40);
+if (!still) this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; if (self.vt > 1.4 && self.vt < 2.0) self.vt = 2.0; self.last = now; self.setState({ T: self.vt }); }, 40);
 
 // the film's motion curves
 var cl = function (x) { return Math.min(1, Math.max(0, x)); };

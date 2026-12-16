@@ -295,7 +295,7 @@ function words() {
     { p: 'What the short film on the page says:' },
     ...need([...film.matchAll(/subs:\[(\[.*?\])\]/g)].map((m) => ({ p: js(`[${m[1]}]`).map((x) => x[2]).join(' ') })), "the film's words"),
     { h2: 'Where it stands' },
-    { p: [grab(s6, /class="s6-p s6-p0[^"]*" aria-label="([^"]+)"/, "slide 6's first line"), ...need([...s6.matchAll(/<p class="s6-p \{\{p[23]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, '$2 ($1)').replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
+    { p: [...need([...s6.matchAll(/<p class="s6-p \{\{p[12]\}\}">(.*?)<\/p>/g)].map((m) => m[1].replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, '$2 ($1)').replace(/<[^>]+>/g, '')), "slide 6's lines")].join(' ') },
     { ul: js(grab(s6, /this\.R = (\[[\s\S]*?\n\])\)/, 'the layers')).map((r) => `${r.n}: ${r.t} ${r.url}`) },
     { h2: 'Questions' },
     ...need([...s7.matchAll(/^\{ q: '([^']+)', a: '([^']*)'(?:, l: '([^']*)', h: '([^']*)')?/gm)], 'the questions').flatMap((m) => [{ h3: m[1] }, { p: m[3] ? `${m[2]}${m[3]}: ${m[4]}` : m[2] }]),

@@ -200,7 +200,7 @@ setTimeout(measure, 60); setTimeout(measure, 700);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(measure, 30); });
 setTimeout(function () { self.setState({ T: self.vt }); }, 40);
 if (still) return;
-this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; self.last = now; self.setState({ T: self.vt }); }, 40);
+this.timer = setInterval(function () { var now = performance.now(); self.vt += (now - self.last) / 1000; if (self.vt > 1.4 && self.vt < 2.4) self.vt = 2.4; self.last = now; self.setState({ T: self.vt }); }, 40);
 }
 componentWillUnmount() { clearInterval(this.timer); if (this.ro) this.ro.disconnect(); }
 renderVals() {
