@@ -53,15 +53,24 @@ function mark(chevrons = 3, cls = 'mark') {
   return `<svg class="${cls}" viewBox="0 0 40 ${h + 2}" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 }
 
-// Block level for these pages: headings, paragraphs, "- " bullet lists, "1. " numbered lists and
-// | tables |. A table has a header row, a --- row under it, and rows of as many cells.
+// Block level for these pages: headings, paragraphs, "- " bullet lists (a bullet indented by two spaces sits under the
+// bullet above it), "1. " numbered lists, | tables | and "> " boxes. A table has a header row, a --- row under it, and
+// rows of as many cells. A box is a run of lines that each start with ">": what follows the ">" is read like the page.
 function parseDocument(text, name) {
   const lines = text.split('\n');
   const out = [];
-  let para = null, list = null;
+  let para = null, list = null, last = null;
   const cells = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
+    if (line.startsWith('>')) {
+      para = list = null;
+      const inside = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) inside.push(lines[i++].trim().replace(/^>\s?/, ''));
+      i--;
+      out.push({ type: 'box', blocks: parseDocument(inside.join('\n'), name) });
+      continue;
+    }
     if (!line) { para = null; if (list) list.open = false; continue; }
     const heading = line.match(/^(#{1,3})\s+(.*)$/);
     const bullet = line.match(/^-\s+(.*)$/);
@@ -80,11 +89,16 @@ function parseDocument(text, name) {
     } else if (bullet || number) {
       para = null;
       const type = bullet ? 'ul' : 'ol';
+      const item = last = { text: (bullet ?? [0, number[2]])[1], under: [] };
+      if (bullet && /^\s{2,}/.test(lines[i]) && list?.open && list.items.length) {
+        list.items[list.items.length - 1].under.push(item);
+        continue;
+      }
       if (list?.type !== type || !list.open) out.push(list = { type, start: bullet ? 1 : Number(number[1]), items: [], open: true });
       list.open = true;
-      list.items.push((bullet ?? [0, number[2]])[1]);
+      list.items.push(item);
     } else if (list?.open) {
-      list.items[list.items.length - 1] += ' ' + line;
+      last.text += ' ' + line;
     } else if (para) {
       para.text += ' ' + line;
     } else {
@@ -98,8 +112,10 @@ function parseDocument(text, name) {
 function renderDocument(blocks, name) {
   const ids = new Set();
   let where = '';
-  return blocks.map((b) => {
+  const item = (t) => `<li>${inline(t.text)}${t.under.length ? `<ul>${t.under.map(item).join('')}</ul>` : ''}</li>`;
+  const one = (b) => {
     switch (b.type) {
+      case 'box': return `<aside class="box">${b.blocks.map(one).join('\n')}</aside>`;
       case 'h1': return `<h1>${inline(b.text)}</h1>`;
       case 'h2': {
         const id = slug(b.text);
@@ -110,8 +126,8 @@ function renderDocument(blocks, name) {
       }
       case 'h3': return `<h3>${inline(b.text)}</h3>`;
       case 'p': return `<p>${inline(b.text)}</p>`;
-      case 'ul': return `<ul>${b.items.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`;
-      case 'ol': return `<ol${b.start === 1 ? '' : ` start="${b.start}"`}>${b.items.map((t) => `<li>${inline(t)}</li>`).join('')}</ol>`;
+      case 'ul': return `<ul>${b.items.map(item).join('')}</ul>`;
+      case 'ol': return `<ol${b.start === 1 ? '' : ` start="${b.start}"`}>${b.items.map(item).join('')}</ol>`;
       case 'table': {
         // The wrapper scrolls sideways on a narrow screen, and can be scrolled with the keyboard.
         const th = b.head.map((c) => (c ? `<th scope="col">${inline(c)}</th>` : '<td></td>')).join('');
@@ -119,7 +135,8 @@ function renderDocument(blocks, name) {
         return `<div class="table" role="region" aria-label="${attr(where)}" tabindex="0"><table class="t${b.head.length}"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
       }
     }
-  }).join('\n');
+  };
+  return blocks.map(one).join('\n');
 }
 
 // ---------- the landing page: scenes/ ----------

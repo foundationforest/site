@@ -1,6 +1,13 @@
 # Terms
 
-Last updated 13 December 2026.
+Last updated 15 December 2026.
+
+> **Forest is open as a test network.** This box comes off at launch.
+>
+> - **Open now:** the free face check. Nothing is for sale: the ID check and credit packs come at launch.
+> - **Offers marked as tests are made up by us,** so there is something to find. Do not pay anyone for one.
+> - **Before launch we delete what the test made:** every face kept by Didit, our check provider, our own records of each check, and everything posted, sent or listed on our services. The signature your check gives you, your posts, your messages and your credits do not carry over, and you take the face check again then. Your seed, the secret on your device, stays yours.
+> - **The rest of this page describes Forest at launch.** Where it says something lasts, or promises notice before a change, the test is the exception: it can change or end at any time.
 
 ## Who we are and what these terms cover
 
@@ -22,19 +29,19 @@ You must be 18 or older to take a check, make a profile, post or send messages. 
 Your profiles belong to you, not to us, and that has a cost: nobody can recover them for you.
 
 - **Your seed** is the secret all your keys come from. It lives on your device, behind your passkey, and can be written down as 24 words. We never have it.
-- **Lose both** your passkeys and your 24 words, and your profiles, your signatures and anything locked to your keys are gone for good. You also cannot get a new ID signature until five years after our check provider first kept your face. Keep a backup.
-- **A profile** is one of your identities, one for each market and role. Nothing public links your profiles to each other. You can move a profile to another host and keep its id.
+- **Lose both** your passkeys and your 24 words, and your profiles, your signatures and anything locked to your keys are gone for good. Expect a new seed to be refused an ID signature until five years after our check provider first kept your face. Keep a backup.
+- **A profile** is one of your identities, one for each market and role. Nothing public says which profiles are yours, though the same trust numbers on two profiles, or their timing, can hint at it. You can move a profile to another host and keep its id.
 - **You answer for what your keys sign,** including what an AI app does with the keys you hand it.
 - **What you post stays yours.** You give us a free, worldwide, non-exclusive licence to store, copy and show it to anyone while it is on our host or in our index, since entries are public by design. Others may copy public entries, and we cannot pull back copies made elsewhere.
 
 ## The checks and signatures
 
-A signature says a check found one real person, counted once. It never vouches for what that person does.
+A signature says a check found one real person, and the checks are built to count each person once. It never vouches for what that person does.
 
 - **The face check** is free, once for each seed, with up to three selfies. It refuses a face that looks clearly under 18 to the camera, and you can take the ID check instead.
-- **The ID check** costs $5 and needs a valid government ID. It refuses anyone whose ID says under 18, and deletes a face we hold for them. It gives you an ID signature, and a face signature if you have none.
+- **The ID check** costs $5 and needs a valid government ID. It refuses anyone whose ID says under 18, and deletes a face we hold for them. It gives you an ID signature, and a face signature if you have none. On the strong way, where your government's register or an identity app confirms your name and birth date, it gives a strong signature as well.
 - **Machines decide.** Didit, our check provider, decides whether a check passes, and our verifier signs only for a check Didit approved. Nobody changes a refusal by hand. You can try again, or write to us.
-- **One person, one seed with ID signatures.** After an ID check, our verifier keeps scrambled copies of your name, birth date and ID numbers for five years, so no other seed can get an ID signature for you until then. The privacy notice says how a match is settled.
+- **One ID, one seed.** After an ID check, our verifier keeps scrambled copies of your name, birth date and ID numbers for five years. Until then another seed is refused an ID signature with the same ID, and with the same name and birth date unless the faces differ. The privacy notice says how a match is settled.
 - **Forbidden:** using someone else's document or face, a fake or altered document, or any trick to be counted twice. It may also be a crime. We may stop hosting profiles we find were checked that way.
 - **Signatures do not expire,** and deleting your face does not cancel them. An ID signature describes your document on the day of the check.
 - **What a signature does not mean:** we do not check skills, licences, records or honesty. Each reader decides what a signature is worth, and other indexes may weigh it differently from ours.
@@ -44,7 +51,7 @@ A signature says a check found one real person, counted once. It never vouches f
 You pay only for a check that gives you a new signature.
 
 - **Price:** $5, in US dollars, including any tax we must charge. The app shows it before you pay.
-- **A hold first.** Stripe holds the price when you pay. One payment covers up to three tries in the 22 hours after you pay. The price is taken only when a check gives you a new signature. Otherwise the hold is released within 24 hours of paying. Some banks take a few more days to show it.
+- **A hold first.** Stripe holds the price when you pay. One payment covers up to three tries in the 22 hours after you pay. The price is taken only when a check gives you a new signature. Otherwise the hold is released, normally within 24 hours of paying, and Stripe drops any hold by itself after about 7 days. Some banks take a few more days to show it.
 - **No refunds.** A check that passes is paid for and is not refunded. A check that does not pass is never charged.
 - **Your right to cancel.** As a consumer you normally have 14 days to cancel a service. Before paying, you ask us to start the check at once and accept that you lose that right once the check is done. Until then you can cancel in the app, and the hold is released.
 - **Receipt:** Stripe emails you one when the price is taken.
@@ -87,7 +94,7 @@ Our host takes any entry its price pays for, except what breaks these rules. Oth
 Ratings on Forest are worth something because each comes from one checked person about a real deal, so they must stay honest.
 
 - **What each one means.** A handshake is a signed note you give someone you deal with. It lets them review or report you, so give it before the deal. It cannot be taken back, and it shows who dealt with whom and when. A review is about a real deal you had with a profile. A report says a profile is fake or a scam. A connection, in People, is two people each saying they know the other. Reviews, reports and connections are public, under your profile.
-- **How our index counts them.** A review or a report counts only with a handshake from the profile it is about, one of each from one writer about one profile, and only from checked profiles. It takes no reports about People profiles. We do not edit ratings, sell placement, or hide reviews for pay.
+- **How our index counts them.** A review or a report counts only with a handshake from the profile it is about, one of each from one writer about one profile, and only from checked profiles. It takes no reports about People profiles. A report about one of your market profiles lowers your trust on all your profiles: your own app carries it there, without showing which are yours, and a profile that skips this shows as outdated. We do not edit ratings, sell placement, or hide reviews for pay.
 - **Deleting a profile does not delete its record.** Reviews and reports about you sit in their writers' folders and keep counting after you delete your folder, and a new folder in the same market shows the same profile. Only the writer can delete what they wrote.
 - **Not allowed:** reviewing yourself or a profile you control; a review you were paid or given anything for, unless it says so plainly; false reviews or reports, or ones written to harm a rival; pressuring someone to change or remove one.
 - **Write only what you believe is true.** A report names a profile, but it is still your word about a real person.
