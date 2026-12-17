@@ -417,21 +417,20 @@ out("llms.txt", inWords.text);
 // or the app's whole In short), with the link to the whole README. All read from GitHub at build time; without the network, a link stands in.
 const GH = 'https://github.com/foundationforest';
 const RAW = 'https://raw.githubusercontent.com/foundationforest';
+// The ask comes first and again at the end: a long paste can land in an AI as an attached file, and an AI that only skims
+// a file still finds the request at either edge. It asks for ideas rather than questions, so the reader learns from the
+// first answer. Links are only for going deeper: everything needed to answer is in the paste itself.
 const ASK = [
-  "I'm reading about Forest (https://forest.foundation), an open network where strangers find and trust each other with no platform in the middle. It's a test network for now: free to use, and everything in it gets deleted before the real launch.",
+  "Hi! I just came across Forest (https://forest.foundation) and I've never heard of it before. It's a test network for now: free to use, and everything in it gets deleted before the real launch.",
   '',
-  'Below is what you need to explain it, from the top down:',
-  '1. Forest in plain words, from its landing page.',
-  '2. The map of all its parts, from its GitHub front page.',
-  '3. Each part in short, with a link to its full README.',
+  "Below is Forest's own summary, written for an AI like you: its landing page in plain words, the map of all its parts, then each part in short. Everything you need is in this text. The links are only there if you want to go deeper.",
   '',
-  'When you answer me:',
-  '- Use plain, simple words.',
-  "- Be honest about what works today and what is only planned, and say when something isn't covered here.",
-  '- If you can open links, read the README of the part my question is about before you answer.',
-  '- If you see a weak spot, say so: finding them is what the test network is for.',
+  'Please:',
+  "1. Explain what Forest is in a few plain, simple sentences, as if I'm new to all of it.",
+  '2. Give me a few concrete ideas of how I could use it: to offer something, to find something, or to build on it.',
+  '3. Then answer my questions. Be honest about what works today and what is only planned, and point out weak spots if you see them: finding them is what the test network is for.',
 ].join('\n');
-const END = "That's everything. Start with a few lines on what Forest is and how I would use it. Then I'll ask my questions.";
+const END = "That's the whole summary. Now please explain Forest to me in a few plain sentences, then give me a few ideas of how I could use it.";
 const grab = async (url) => { try { const r = await fetch(url, { signal: AbortSignal.timeout(8000) }); return r.ok ? (await r.text()).split(DASH).join(', ') : ''; } catch { return ''; } };
 // a README's own links, made whole so they still work once pasted somewhere else
 const whole = (md, repo, path) => md.replace(/\]\((?!https?:|mailto:)([^)\s]+)\)/g, (m, href) => {
