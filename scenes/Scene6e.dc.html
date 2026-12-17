@@ -18,8 +18,8 @@ body{margin:0}
    It arrives as one, fading in together, so someone scrolling fast still reads it: the title, three short paragraphs, the layers.
    Then the layers open one at a time, top to bottom, each closing as the next opens, so it is plain that each one opens.
    Under the last paragraph, a box for your email with an arrow that sends it, the same on a laptop and a phone.
-   Every move eases in and out, at one pace: nothing snaps. At rest nothing is open: a click or a tap opens a layer and
-   again closes it, so the rows never slide under the pointer. Each layer's mark and arrow lead to its code. */
+   Every move eases in and out, at one pace: nothing snaps. At rest nothing is open. With a mouse, a layer opens under the
+   pointer and a click on it opens its code on GitHub; on a phone, a tap opens a layer and again closes it. */
 .s6-wrap{position:absolute;inset:0;display:grid;grid-template-columns:33cqw 47cqw;grid-template-rows:auto auto;grid-template-areas:'a s' 'e s';column-gap:4cqw;justify-content:center;align-content:center;padding:0 6cqw;box-sizing:border-box}
 .s6-wrap{opacity:0;transition:opacity .9s ease}
 .s6-wrap.in{opacity:1}
@@ -377,13 +377,15 @@ this.lastTouch = 0;
 this.onTouch = function (ev) { if (ev && ev.pointerType && ev.pointerType !== 'mouse') self.lastTouch = Date.now(); };
 var touched = function () { return Date.now() - self.lastTouch < 900; };
 var mouse = function (ev) { return !(ev && ev.pointerType && ev.pointerType !== 'mouse') && !touched(); };
-// nothing opens under the pointer, so the rows never slide under it
-this.onLeave = function () {};
-this.over = ROWS.map(function () { return function () {}; });
-// a click or a tap opens a layer, or closes the open one; it also stops the wave. The mark and arrow are a link to its code
+// with a mouse, a layer opens under the pointer, one at a time, and all close when the pointer leaves the stack;
+// either one stops the wave
+this.onLeave = function (ev) { if (mouse(ev) && self.cur >= 0) { self.setState({ open: -1, mine: true }); setTimeout(self.paint, 0); } };
+this.over = ROWS.map(function (r, i) { return function (ev) { if (mouse(ev) && self.cur !== i) { self.setState({ open: i, mine: true }); setTimeout(self.paint, 0); } }; });
+// a click with a mouse opens the layer's code on GitHub; a tap opens or closes the layer. The mark and arrow are a link of their own
 this.tap = ROWS.map(function (r, i) { return function (ev) {
 if (ev && ev.target && ev.target.closest && ev.target.closest('a')) return;
-self.setState({ open: self.cur === i ? -1 : i, mine: true }); setTimeout(self.paint, 0);
+if (!mouse(ev)) { self.setState({ open: self.cur === i ? -1 : i, mine: true }); setTimeout(self.paint, 0); return; }
+window.open(r.url, '_blank', 'noopener');
 }; });
 }
 function typed(text, start, sp) { var t = start, k = 0; for (var q = 0; q < text.length; q++) { if (text[q] !== ' ') t += sp; if (q > 0 && (text[q - 1] === ',' || text[q - 1] === '.')) t += 0.14; if (T < t) break; k = q + 1; } return k; }
