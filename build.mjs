@@ -411,10 +411,10 @@ const out = (path, text) => {
 out('index.html', page);
 out("llms.txt", inWords.text);
 
-// "copy this", in the FAQ: one text someone pastes into their own AI. It stays small enough for a free plan (about 5,000
+// "copy this", in the FAQ: one text someone pastes into their own AI. It stays small enough for a free plan (about 7,000
 // tokens; ChatGPT's free plan holds about 27,000 in a whole chat) and links to the rest. From the top down: a short ask,
-// this page in plain words, the GitHub front page (the map), then what each part is, from the "What" line of its README's
-// In short, with the link to the whole README. All read from GitHub at build time; without the network, a link stands in.
+// this page in plain words, the GitHub front page (the map), then each part in short (a standard's "What" line; a service's
+// or the app's whole In short), with the link to the whole README. All read from GitHub at build time; without the network, a link stands in.
 const GH = 'https://github.com/foundationforest';
 const RAW = 'https://raw.githubusercontent.com/foundationforest';
 const ASK = [
@@ -453,6 +453,16 @@ const what = (md) => {
   const it = md.split(/\n## What it is\n/)[1];
   return [lead(md), it ? lead('x\n\n' + it.split(/\n## /)[0]) : ''].filter(Boolean).join(' ');
 };
+// a README's whole In short, less the build commands (a "Try it" line that runs npm): what it is, why, what it promises
+// and where it stops. A page without one gives its "What" stand-in
+const short = (md) => {
+  const sec = md.split(/\n## In short\n/)[1];
+  if (!sec) return what(md);
+  return sec.split(/\n## /)[0].trim().split(/\n(?=- )/).filter((b) => !(/^- \*\*Try it:\*\*/.test(b) && /npm /.test(b))).join('\n').trim();
+};
+// The standards give their "What" line (their promises are for builders, and the front page carries the gist); the services
+// and the app give their whole In short, since that is where people's questions are: what is kept, how ranking works,
+// what an AI can do with your profiles. All of it stays under what a free ChatGPT takes in one message (about 12 pages).
 const PARTS = [
   ['Standards: the rules every app and service shares', 'standards', [['Keys', 'keys'], ['Verifiers', 'verifiers'], ['Hosts', 'hosts'], ['Hosts: conversations', 'hosts/conversations'], ['Indexes', 'indexes'], ['Payments', 'payments']]],
   ['Services: the copies we run', 'services', [['Verifier', 'verifier'], ['Host', 'host'], ['Index', 'index'], ['Notify', 'notify']]],
@@ -462,11 +472,11 @@ const PARTS = [
 const parts = [];
 for (const [h, repo, kids] of PARTS) {
   const top = await grab(`${RAW}/${repo}/main/README.md`);
-  const text = top ? whole(kids === null ? what(top) : lead(top), repo, 'README.md') : '';
+  const text = top ? whole(kids === null ? short(top) : lead(top), repo, 'README.md') : '';
   parts.push(`## ${h}`, `${GH}/${repo}`, ...(text ? ['', text] : []), '');
   for (const [name, dir] of kids || []) {
     const md = await grab(`${RAW}/${repo}/main/${dir}/README.md`);
-    const t = md ? whole(what(md), repo, `${dir}/README.md`) : '';
+    const t = md ? whole(repo === 'standards' ? what(md) : short(md), repo, `${dir}/README.md`) : '';
     parts.push(`### ${name}`, `${GH}/${repo}/tree/main/${dir}`, ...(t ? ['', t] : []), '');
   }
 }
@@ -475,7 +485,7 @@ out('context.txt', [
   ASK, '', '---', '',
   '# 1. Forest in plain words', 'From its landing page, https://forest.foundation', '', down(inWords.text.trim()), '', '---', '',
   '# 2. The map of all its parts', `From its GitHub front page, ${GH}`, '', map ? down(map.trim()) : `The map of every part: ${GH}`, '', '---', '',
-  '# 3. Each part, in short', `What each part is, and where it lives. Each one's README has the rest: how it works, its promises, its limits and an FAQ. Forest's own words are defined once, in ${GH}/standards/blob/main/WORDS.md.`, '',
+  '# 3. Each part, in short', `The opening of each part's README. The full README has the rest: how it works, every promise and limit in full, and an FAQ. Forest's own words are defined once, in ${GH}/standards/blob/main/WORDS.md.`, '',
   ...parts, '---', '', END, '',
 ].join('\n'));
 out('landing.css', read('assets/site.css') + '\n/* ---------- the boards, each kept to its own screen ---------- */\n' + boards.map((b) => `/* ${b.id}: ${b.label} */\n${b.css}`).join('\n'));
