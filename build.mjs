@@ -411,13 +411,73 @@ const out = (path, text) => {
 out('index.html', page);
 out("llms.txt", inWords.text);
 
-// "copy this", in the FAQ: one text with Forest's context for someone's own AI. A short ask, this page in plain words, and the
-// GitHub front page, the map of every part, read here at build time. Without the network, a link to the map stands in.
-const ASK = "I'm reading about Forest, an open network where strangers find and trust each other with no platform in the middle. It is a test network for now. Below is its landing page in plain words, then the map of its parts from its GitHub front page, then the meaning of its own words. Use them to answer my questions in plain words. Say so when something is not covered here or is not live yet, and point me to the README at https://github.com/foundationforest that goes deeper.";
+// "copy this", in the FAQ: one text someone pastes into their own AI. It stays small enough for a free plan (about 5,000
+// tokens; ChatGPT's free plan holds about 27,000 in a whole chat) and links to the rest. From the top down: a short ask,
+// this page in plain words, the GitHub front page (the map), then what each part is, from the "What" line of its README's
+// In short, with the link to the whole README. All read from GitHub at build time; without the network, a link stands in.
+const GH = 'https://github.com/foundationforest';
+const RAW = 'https://raw.githubusercontent.com/foundationforest';
+const ASK = [
+  "I'm reading about Forest (https://forest.foundation), an open network where strangers find and trust each other with no platform in the middle. It's a test network for now: free to use, and everything in it gets deleted before the real launch.",
+  '',
+  'Below is what you need to explain it, from the top down:',
+  '1. Forest in plain words, from its landing page.',
+  '2. The map of all its parts, from its GitHub front page.',
+  '3. Each part in short, with a link to its full README.',
+  '',
+  'When you answer me:',
+  '- Use plain, simple words.',
+  "- Be honest about what works today and what is only planned, and say when something isn't covered here.",
+  '- If you can open links, read the README of the part my question is about before you answer.',
+  '- If you see a weak spot, say so: finding them is what the test network is for.',
+].join('\n');
+const END = "That's everything. Start with a few lines on what Forest is and how I would use it. Then I'll ask my questions.";
 const grab = async (url) => { try { const r = await fetch(url, { signal: AbortSignal.timeout(8000) }); return r.ok ? (await r.text()).split(DASH).join(', ') : ''; } catch { return ''; } };
-const map = await grab('https://raw.githubusercontent.com/foundationforest/.github/main/profile/README.md');
-const wordsMd = await grab('https://raw.githubusercontent.com/foundationforest/standards/main/WORDS.md');
-out('context.txt', [ASK, '', '---', '', inWords.text.trim(), '', '---', '', map ? map.trim() : 'The map of every part: https://github.com/foundationforest', '', '---', '', wordsMd ? wordsMd.trim() : 'Forest\'s own words: https://github.com/foundationforest/standards/blob/main/WORDS.md', ''].join('\n'));
+// a README's own links, made whole so they still work once pasted somewhere else
+const whole = (md, repo, path) => md.replace(/\]\((?!https?:|mailto:)([^)\s]+)\)/g, (m, href) => {
+  if (href.startsWith('#')) return `](${GH}/${repo}/blob/main/${path}${href})`;
+  const u = new URL(href, `https://x/${path}`);
+  const file = u.pathname.slice(1);
+  const dir = file.replace(/(^|\/)README\.md$/, '');
+  return dir !== file ? `](${GH}/${repo}/tree/main/${dir}${u.hash})` : `](${GH}/${repo}/${/\.[a-z]+$|(^|\/)LICENSE$/i.test(file) ? 'blob' : 'tree'}/main/${file}${u.hash})`;
+});
+// one level down, so each pasted page sits under this text's own headings
+const down = (md) => md.replace(/^(#{1,5}) /gm, '#$1 ');
+// the first paragraph under a page's title
+const lead = (md) => (md.split(/\n\n/).find((b, i) => i > 0 && b.trim() && !b.startsWith('#')) || '').replace(/\s*\n\s*/g, ' ').trim();
+// the "What" line of a README's In short; a page without one gives its first paragraph, and that of What it is
+const what = (md) => {
+  const sec = md.split(/\n## In short\n/)[1];
+  const m = sec && sec.split(/\n## /)[0].match(/^- \*\*What:\*\*\s*([\s\S]*?)(?=\n- |\n\n|$)/m);
+  if (m) return m[1].replace(/\s*\n\s*/g, ' ').trim();
+  const it = md.split(/\n## What it is\n/)[1];
+  return [lead(md), it ? lead('x\n\n' + it.split(/\n## /)[0]) : ''].filter(Boolean).join(' ');
+};
+const PARTS = [
+  ['Standards: the rules every app and service shares', 'standards', [['Keys', 'keys'], ['Verifiers', 'verifiers'], ['Hosts', 'hosts'], ['Hosts: conversations', 'hosts/conversations'], ['Indexes', 'indexes'], ['Payments', 'payments']]],
+  ['Services: the copies we run', 'services', [['Verifier', 'verifier'], ['Host', 'host'], ['Index', 'index'], ['Notify', 'notify']]],
+  ['Shapes: what a listing and a review hold, in each market', 'shapes', []],
+  ['The app and its connector', 'app', null],
+];
+const parts = [];
+for (const [h, repo, kids] of PARTS) {
+  const top = await grab(`${RAW}/${repo}/main/README.md`);
+  const text = top ? whole(kids === null ? what(top) : lead(top), repo, 'README.md') : '';
+  parts.push(`## ${h}`, `${GH}/${repo}`, ...(text ? ['', text] : []), '');
+  for (const [name, dir] of kids || []) {
+    const md = await grab(`${RAW}/${repo}/main/${dir}/README.md`);
+    const t = md ? whole(what(md), repo, `${dir}/README.md`) : '';
+    parts.push(`### ${name}`, `${GH}/${repo}/tree/main/${dir}`, ...(t ? ['', t] : []), '');
+  }
+}
+const map = await grab(`${RAW}/.github/main/profile/README.md`);
+out('context.txt', [
+  ASK, '', '---', '',
+  '# 1. Forest in plain words', 'From its landing page, https://forest.foundation', '', down(inWords.text.trim()), '', '---', '',
+  '# 2. The map of all its parts', `From its GitHub front page, ${GH}`, '', map ? down(map.trim()) : `The map of every part: ${GH}`, '', '---', '',
+  '# 3. Each part, in short', `What each part is, and where it lives. Each one's README has the rest: how it works, its promises, its limits and an FAQ. Forest's own words are defined once, in ${GH}/standards/blob/main/WORDS.md.`, '',
+  ...parts, '---', '', END, '',
+].join('\n'));
 out('landing.css', read('assets/site.css') + '\n/* ---------- the boards, each kept to its own screen ---------- */\n' + boards.map((b) => `/* ${b.id}: ${b.label} */\n${b.css}`).join('\n'));
 out('js/scenes.js', '// The boards\' logic, from scenes/*.dc.html. Built by build.mjs: edit the boards, not this file.\n' + boards.map((b) => b.js).join('\n'));
 
