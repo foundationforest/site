@@ -413,10 +413,11 @@ out("llms.txt", inWords.text);
 
 // "copy this", in the FAQ: one text with Forest's context for someone's own AI. A short ask, this page in plain words, and the
 // GitHub front page, the map of every part, read here at build time. Without the network, a link to the map stands in.
-const ASK = "I'm reading about Forest, an open network where strangers find and trust each other with no platform in the middle. It is a test network for now. Below is its landing page in plain words, then the map of its parts from its GitHub front page. Use them to answer my questions in plain words. Say so when something is not covered here or is not live yet, and point me to the README at https://github.com/foundationforest that goes deeper.";
-let map = '';
-try { const r = await fetch('https://raw.githubusercontent.com/foundationforest/.github/main/profile/README.md', { signal: AbortSignal.timeout(8000) }); if (r.ok) map = (await r.text()).split(DASH).join(', '); } catch {}
-out('context.txt', [ASK, '', '---', '', inWords.text.trim(), '', '---', '', map ? map.trim() : 'The map of every part: https://github.com/foundationforest', ''].join('\n'));
+const ASK = "I'm reading about Forest, an open network where strangers find and trust each other with no platform in the middle. It is a test network for now. Below is its landing page in plain words, then the map of its parts from its GitHub front page, then the meaning of its own words. Use them to answer my questions in plain words. Say so when something is not covered here or is not live yet, and point me to the README at https://github.com/foundationforest that goes deeper.";
+const grab = async (url) => { try { const r = await fetch(url, { signal: AbortSignal.timeout(8000) }); return r.ok ? (await r.text()).split(DASH).join(', ') : ''; } catch { return ''; } };
+const map = await grab('https://raw.githubusercontent.com/foundationforest/.github/main/profile/README.md');
+const wordsMd = await grab('https://raw.githubusercontent.com/foundationforest/standards/main/WORDS.md');
+out('context.txt', [ASK, '', '---', '', inWords.text.trim(), '', '---', '', map ? map.trim() : 'The map of every part: https://github.com/foundationforest', '', '---', '', wordsMd ? wordsMd.trim() : 'Forest\'s own words: https://github.com/foundationforest/standards/blob/main/WORDS.md', ''].join('\n'));
 out('landing.css', read('assets/site.css') + '\n/* ---------- the boards, each kept to its own screen ---------- */\n' + boards.map((b) => `/* ${b.id}: ${b.label} */\n${b.css}`).join('\n'));
 out('js/scenes.js', '// The boards\' logic, from scenes/*.dc.html. Built by build.mjs: edit the boards, not this file.\n' + boards.map((b) => b.js).join('\n'));
 

@@ -1,11 +1,11 @@
 # Privacy notice
 
-Last updated 15 December 2026.
+Last updated 16 December 2026.
 
 > **Forest is open as a test network.** This box comes off at the real launch.
 >
 > - **Open now:** the free face check. Nothing is for sale: the ID check and credit packs come at the real launch.
-> - **Offers marked as tests are made up by us,** so there is something to find. Do not pay anyone for one.
+> - **Offers marked as tests are made up by us,** so there is something to find, and so are the test people behind them. One may write to you once, or leave you one review marked "(test)". Do not pay anyone for a test offer.
 > - **Before the real launch we delete what the test made:** every face kept by Didit, our check provider, our own records of each check, and everything posted, sent or listed on our services. The signature your check gives you, your posts, your messages and your credits do not carry over, and you take the face check again then. Your seed, the secret on your device, stays yours.
 > - **The rest of this page describes Forest at the real launch.** Where it says something lasts, or promises notice before a change, the test is the exception: it can change or end at any time.
 
@@ -41,7 +41,7 @@ A check is your choice. Without one you can still read everything on Forest, but
 | What only you keep | The 128 numbers, beside your signature | What was read from your ID, beside your signature |
 | Why the law lets us | Your explicit consent | Your explicit consent. For the scrambled copies, our legitimate interest in counting each person once |
 
-- **Your number.** Your device makes a number from your seed for our verifier, and sends it with each request. It is not a secret. Someone who learns it cannot see who you are or make any proof, but can ask to delete your face, or undo your own ask. So your app shows every ask for 28 days, and you can undo one you did not make.
+- **Your number.** Your device makes a number from your seed for our verifier, and sends it with each request. It is not a secret. Someone who learns it cannot see who you are or make any proof, but can delete your face. Your signatures keep working if they do.
 - **Age.** Forest is for people 18 and older. The ID check refuses anyone whose ID says under 18. A camera can be a year or two off, so the face check refuses a face that looks clearly under 18: one Didit estimates to be under 16. The estimate is not kept. If the ID check shows that a face we hold belongs to someone under 18, that face and our copy of its signature are deleted within minutes; a signature already on a device cannot be taken back. If we learn it any other way, we delete them when we learn.
 - **Counted once.** After an ID check our verifier keeps scrambled copies of your first name, first last name and birth date, and of each number on your ID with its country, until five years after Didit first kept your face. They cannot be read back: they only tell whether the same details come back on another seed. An ID number that comes back is refused. A name and birth date that come back are settled by face: the same face is refused and a different face passes. If the earlier person's face is gone, the match is refused, unless both IDs are of one country and type and show different national numbers.
 - **A lost seed.** So if you lose your seed, expect a new one to be refused an ID signature until those five years end, whether or not you delete your face.
@@ -50,7 +50,7 @@ A check is your choice. Without one you can still read everything on Forest, but
 - **US state laws.** Where a US state's law on face data applies to you, Didit deletes your template sooner.
 - **If a deadline slips.** The times in this notice are what normally happens. When Didit or Stripe does not answer us, we keep trying until it does.
 
-**Deleting your face** is how you take back your yes. In the app, open your checks and choose to delete your face. Nothing changes for 28 days, so you can undo it. Then Didit erases the template and anything else it still holds of your checks. Your signatures keep working, and the scrambled copies stay until their five years end.
+**Deleting your face** is how you take back your yes. In the app, open your checks and choose to delete your face. It cannot be undone: Didit erases the template and anything else it still holds of your checks, usually that day. Your signatures keep working, and the scrambled copies stay until their five years end.
 
 ## Paying
 
@@ -125,7 +125,7 @@ These companies handle data for us, each under a contract that limits what it ma
 | Your seed, keys and signatures, with their details | Your device | Until you remove them |
 | A check's photos, video and what was read from an ID | Didit | An hour after you pass. A day at most if you do not |
 | Your name, birth date and ID's country | Didit | About a day after your newest check |
-| The template of your face | Didit | Until you delete it (28 days after you ask), or five years after Didit first kept it. Sooner where a US state's law says so |
+| The template of your face | Didit | Until you delete it, or five years after Didit first kept it. Sooner where a US state's law says so |
 | The scrambled copies | Our verifier | Until five years after Didit first kept your face |
 | Your number, your signatures as hashes, tries and gifts | Our verifier | While we run the verifier, so it can hand back a lost signature and give each number one free face check. Ask us and we delete them |
 | A refused check's reason | Our verifier | A day |

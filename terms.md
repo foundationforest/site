@@ -1,11 +1,11 @@
 # Terms
 
-Last updated 15 December 2026.
+Last updated 16 December 2026.
 
 > **Forest is open as a test network.** This box comes off at the real launch.
 >
 > - **Open now:** the free face check. Nothing is for sale: the ID check and credit packs come at the real launch.
-> - **Offers marked as tests are made up by us,** so there is something to find. Do not pay anyone for one.
+> - **Offers marked as tests are made up by us,** so there is something to find, and so are the test people behind them. One may write to you once, or leave you one review marked "(test)". Do not pay anyone for a test offer.
 > - **Before the real launch we delete what the test made:** every face kept by Didit, our check provider, our own records of each check, and everything posted, sent or listed on our services. The signature your check gives you, your posts, your messages and your credits do not carry over, and you take the face check again then. Your seed, the secret on your device, stays yours.
 > - **The rest of this page describes Forest at the real launch.** Where it says something lasts, or promises notice before a change, the test is the exception: it can change or end at any time.
 

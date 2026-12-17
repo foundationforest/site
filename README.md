@@ -34,7 +34,7 @@ Each scene starts the first time half of it is on screen, and scrolling moves on
 
 ## How it's built
 
-- **build.mjs** turns all of this into `dist/`. Vercel runs it on every push (see `vercel.json`): a push to `main` updates forest.foundation, and a push to any other branch makes a preview. It has no dependencies. It also writes `/llms.txt`, the page in plain words for an AI, and `/context.txt`, what "copy this" in the FAQ copies: a short ask, the page in plain words and the GitHub front page, read at build time.
+- **build.mjs** turns all of this into `dist/`. Vercel runs it on every push (see `vercel.json`): a push to `main` updates forest.foundation, and a push to any other branch makes a preview. It has no dependencies. It also writes `/llms.txt`, the page in plain words for an AI, and `/context.txt`, what "copy this" in the FAQ copies: a short ask, the page in plain words, the GitHub front page and the Words page, read at build time.
 - **assets/js/dc.js** runs the boards on the page; **assets/js/page.js** starts each scene when you reach it.
 - **assets/** also holds the fonts (Figtree and Fraunces, under the SIL Open Font License), three.js, the film and its sound, the styles, the icons and the link preview image.
 - The page uses no cookies or trackers. Its scripts come only from this site (`vercel.json` sets the rules).
