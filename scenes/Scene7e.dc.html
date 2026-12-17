@@ -61,6 +61,17 @@ body{margin:0}
 /* on a phone the footer is one line: the email box says "Keep me posted" until you tap it, and the arrow inside it sends */
 .s7-ph{display:none}
 .s7-ba{display:none}
+/* once it's sent, both boxes look like slide 6's: "You're on the list." in green in the field, a green rim, a green button with a check */
+.s7-sub.done .s7-btn{background:#8fd9af;color:#123b2b}
+@container (min-width:701px){
+.s7-sub{position:relative}
+.s7-btn{position:relative}
+.s7-sub.done .s7-in{border-color:#8fd9af;color:transparent}
+.s7-sub.done .s7-in::placeholder{color:transparent}
+.s7-sub.done .s7-ph{display:block;position:absolute;left:1.1cqw;top:50%;transform:translateY(-50%);font:600 1.0cqw 'Figtree',system-ui,sans-serif;color:#8fd9af;white-space:nowrap;pointer-events:none}
+.s7-sub.done .s7-bl{visibility:hidden}
+.s7-sub.done .s7-env{display:block;position:absolute;left:50%;top:50%;width:1.25cqw;height:1.25cqw;transform:translate(-50%,-50%)}
+}
 @container (max-width:700px){
 .s7-list{position:absolute;left:7cqw;right:7cqw;top:7cqh}
 .s7-it,.s7-it.v,.s7-it.intro{position:static;width:auto;max-width:none;white-space:normal;text-align:left;text-wrap:pretty;transform:none;border-top:1px solid rgba(143,217,175,.16)}
@@ -98,7 +109,9 @@ body{margin:0}
 .s7-ph{display:block;position:absolute;left:3.4cqw;top:50%;transform:translateY(-50%);font-size:calc(max(16px, 4.1cqw) * .79);font-weight:500;color:rgba(233,230,216,.5);pointer-events:none;white-space:nowrap;transition:opacity .2s ease}
 .s7-in:focus ~ .s7-ph,.s7-in:not(:placeholder-shown) ~ .s7-ph{opacity:0}
 .s7-sub.done .s7-in{opacity:0}
-.s7-sub.done .s7-ph{opacity:1;color:#8fd9af}
+.s7-sub.done .s7-ph{opacity:1;color:#8fd9af;font-weight:600}
+.s7-sub.done{width:100%;border-color:#8fd9af}
+.s7-foot:has(.s7-sub.done) .s7-links{max-width:0;opacity:0;margin-right:-4.6cqw;pointer-events:none}
 .s7-btn{flex-shrink:0;margin-left:auto;width:5.8cqw;height:5.8cqw;padding:0;border-radius:50%;display:grid;place-items:center}
 .s7-bl{display:none}
 .s7-ba{display:block;grid-area:1/1;width:3.1cqw;height:3.1cqw;stroke-width:2;transition:opacity .2s ease,transform .25s ease}
@@ -236,7 +249,7 @@ if (open === i) c += ' op';
 return { q: f.q, a: f.a, l: f.l || '', h: f.h || '#', lc: f.l ? '' : 'n', b: f.b || '', cp: cpWord(f), cc: f.cp ? '' : 'n', e: f.e || '', copy: self.onCopy, x: f.x, y: f.y, open: toggle(i), up: lift(i), rn: first ? '' : 'n', c: c, u: first ? 'up' + (T >= hs - 0.1 ? ' v' : '') : '', ta: first ? H.slice(0, hn) : brk(f.q), tb: first ? H.slice(hn) : '', k: !first ? 'n' : T >= hs - 0.2 && T < SETTLE ? (hn < H.length ? 'on' : 'on bl') : '' };
 }),
 popOn: o ? 'on' : '', popQ: o ? o.q : '', popA: o ? o.a : '', popL: o && o.l ? o.l : '', popH: o && o.h ? o.h : '#', popLc: o && o.l ? '' : 'n', popB: o && o.b ? o.b : '', popCp: o ? cpWord(o) : '', popCc: o && o.cp ? '' : 'n', popE: o && o.e ? o.e : '', copy: this.onCopy, close: this.onClose,
-foot: T >= (N ? 4.85 : SETTLE + 1.3) ? 'v' : '', gs: T >= (N ? 4.35 : SETTLE + 1.3) ? 'v' : '', rootRef: this.rootRef, sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : s.sub === 'again' ? 'again' : '', phText: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : s.sub === 'again' ? 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'Thanks!' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
+foot: T >= (N ? 4.85 : SETTLE + 1.3) ? 'v' : '', gs: T >= (N ? 4.35 : SETTLE + 1.3) ? 'v' : '', rootRef: this.rootRef, sub: this.onSub, tap: this.onTap, pillTap: this.onPill, inF: this.onInF, inB: this.onInB, subC: s.sub === 'done' ? 'done' : s.sub === 'again' ? 'again' : '', phText: s.sub === 'done' ? 'You’re on the list.' : s.sub === 'again' ? 'Try again' : 'Keep me posted', arrow: s.sub === 'done' ? 'M5 12.5l4.5 4.5L19 7.5' : s.sub === 'again' ? 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5' : 'M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6zM3.4 7.4l8.6 6.2 8.6-6.2', subLabel: s.sub === 'done' ? 'You’re on the list.' : s.sub === 'again' ? 'Try again' : s.sub === 'sending' ? 'Sending' : 'Keep me posted'
 };
 }
 }
