@@ -52,30 +52,37 @@ module.exports = async (req, res) => {
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.error('subscribe: RESEND_API_KEY is not set'); return res.status(500).json({ ok: false }); }
 
+  // Resend's own reason for a refusal, with any address blanked out: the log never holds an email
+  const why = async (r) => { let t = ''; try { t = await r.text(); } catch {} return t.replace(/[^\s"'<>]+@[^\s"'<>]+/g, '[email]').slice(0, 300); };
+  const already = (t) => /already|exists/i.test(t) && !/not exist|n't exist|no such/i.test(t);
+  const auth = { Authorization: `Bearer ${key}` };
+  // Puts an existing contact on the list. Already on it is fine: signing up twice is still a signup.
+  const toList = async () => {
+    const a = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${SEGMENT}`, { method: 'POST', headers: auth });
+    if (a.ok) return true;
+    const t = await why(a);
+    if ((a.status === 409 || a.status === 422) && already(t)) return true;
+    console.error(`subscribe: Resend answered ${a.status} adding a contact to the list: ${t}`);
+    return false;
+  };
+
   try {
+    // First the contact, then the list: two plain steps, so a change in how Resend takes a list on creation cannot break it.
     const r = await fetch('https://api.resend.com/contacts', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, unsubscribed: false, segments: [{ id: SEGMENT }] }),
+      headers: { ...auth, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, unsubscribed: false }),
     });
-    if (r.ok) return res.status(200).json({ ok: true });
-    const text = await r.text();
-    // Already a contact (say, from writing to support): just add them to the list. Signing up twice is fine.
-    // "already exists" only: an answer like "segment does not exist" is a failure, not a signup that was already there
-    const already = (t) => /already|exists/i.test(t) && !/not exist|n't exist|no such/i.test(t);
-    if ((r.status === 409 || r.status === 422) && already(text)) {
-      // Thanks only once the address is really on the list.
-      const added = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${SEGMENT}`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}` },
-      });
-      // Already on the list too: signing up twice is still fine.
-      if (added.ok || ((added.status === 409 || added.status === 422) && already(await added.text()))) return res.status(200).json({ ok: true });
-      console.error(`subscribe: Resend answered ${added.status} adding a contact to the list`);
-      return res.status(502).json({ ok: false });
+    if (!r.ok) {
+      const t = await why(r);
+      // Already a contact (say, from writing to support): just add them to the list.
+      if (!((r.status === 409 || r.status === 422 || r.status === 400) && already(t))) {
+        console.error(`subscribe: Resend answered ${r.status} creating a contact: ${t}`);
+        return res.status(502).json({ ok: false });
+      }
     }
-    console.error(`subscribe: Resend answered ${r.status}`);
-    return res.status(502).json({ ok: false });
+    // Thanks only once the address is really on the list.
+    return (await toList()) ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false });
   } catch (e) {
     console.error('subscribe: could not reach Resend');
     return res.status(502).json({ ok: false });

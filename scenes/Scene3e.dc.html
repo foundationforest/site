@@ -36,8 +36,9 @@ body{margin:0}
 .l-lab{--s:2.7;--o:2.7em;--fs:.8em;position:absolute;left:1.9em;bottom:calc(100% + .55em);font-size:var(--fs);font-weight:600;letter-spacing:.01em;color:rgba(247,243,232,.72);white-space:nowrap;opacity:0;transform-origin:50% 100%;transition:opacity .5s ease}
 /* first big and centered on the stage, the names centered under it, rising softly in; then both glide into one line at label
    size, the names moving up beside "Your AI", above where the box then appears; then the line rides up with the box */
-.l-lab.big{left:50%;opacity:1;color:#f7f3e8;font-size:calc(var(--fs) * var(--s));bottom:calc(100% + .55em / var(--s));transform:translate(-50%,calc(var(--py) + var(--o) / var(--s))) scale(1);animation:l-lin .9s cubic-bezier(.2,.9,.3,1) both}
-@keyframes l-lin{from{opacity:0;transform:translate(-50%,calc(var(--py) + (var(--o) + 1em) / var(--s))) scale(.88)}to{opacity:1;transform:translate(-50%,calc(var(--py) + var(--o) / var(--s))) scale(1)}}
+.l-lab.big{left:50%;opacity:1;color:#f7f3e8;font-size:calc(var(--fs) * var(--s));bottom:calc(100% + .55em / var(--s));transform:translate(-50%,calc(var(--py) + var(--o) / var(--s))) scale(1);animation:l-lin .9s cubic-bezier(.2,.9,.3,1) backwards}
+/* no zoom in the rise, and nothing held once it lands: zoomed or held text is drawn as a picture, and a browser can leave it blurry */
+@keyframes l-lin{from{opacity:0;transform:translate(-50%,calc(var(--py) + (var(--o) + 1em) / var(--s))) scale(1)}to{opacity:1;transform:translate(-50%,calc(var(--py) + var(--o) / var(--s))) scale(1)}}
 /* the glide from big to label size is played by script (see glide), so it runs the same on the canvas and the page */
 .l-lab.mid{opacity:1;transform:translate(0,var(--py));transition:none}
 .l-lab.v{opacity:1;transform:none;transition:transform .8s cubic-bezier(.65,0,.25,1)}
