@@ -411,8 +411,8 @@ const out = (path, text) => {
 out('index.html', page);
 out("llms.txt", inWords.text);
 
-// "copy this", in the FAQ: one text someone pastes into their own AI. It stays small enough for a free plan (about 7,000
-// tokens; ChatGPT's free plan holds about 27,000 in a whole chat) and links to the rest. From the top down: a short ask,
+// "copy this", in the FAQ: one text someone pastes into their own AI. It stays well inside a free plan (about 8,500
+// tokens as the READMEs stand; ChatGPT's free plan holds about 27,000 in a whole chat) and links to the rest. From the top down: a short ask,
 // this page in plain words, the GitHub front page (the map), then each part in short (a standard's "What" line; a service's
 // or the app's whole In short), with the link to the whole README. All read from GitHub at build time; without the network, a link stands in.
 const GH = 'https://github.com/foundationforest';
@@ -428,7 +428,7 @@ const ASK = [
   'Please:',
   "1. Explain what Forest is in a few plain, simple sentences, as if I'm new to all of it.",
   '2. Give me a few concrete ideas of how I could use it: to offer something, to find something, or to build on it.',
-  '3. Then answer my questions. Be honest about what works today and what is only planned, and point out weak spots if you see them: finding them is what the test network is for.',
+  '3. Then answer my questions honestly, and keep three things apart: what works today; what is only a test network setting and changes at the real launch (the list "On the test network"); and the limits of the design itself ("Where it is weakest", and each part\'s "Stops"). Point out real weak spots if you see them: finding them is what the test network is for.',
 ].join('\n');
 const END = "That's the whole summary. Now please explain Forest to me in a few plain sentences, then give me a few ideas of how I could use it.";
 const grab = async (url) => { try { const r = await fetch(url, { signal: AbortSignal.timeout(8000) }); return r.ok ? (await r.text()).split(DASH).join(', ') : ''; } catch { return ''; } };
@@ -452,12 +452,13 @@ const what = (md) => {
   const it = md.split(/\n## What it is\n/)[1];
   return [lead(md), it ? lead('x\n\n' + it.split(/\n## /)[0]) : ''].filter(Boolean).join(' ');
 };
-// a README's whole In short, less the build commands (a "Try it" line that runs npm): what it is, why, what it promises
+// a README's whole In short, less the build commands (a "Try it" line that runs npm) and the pointer to the test network
+// list, which the front page above already carries in full: what it is, why, what it promises
 // and where it stops. A page without one gives its "What" stand-in
 const short = (md) => {
   const sec = md.split(/\n## In short\n/)[1];
   if (!sec) return what(md);
-  return sec.split(/\n## /)[0].trim().split(/\n(?=- )/).filter((b) => !(/^- \*\*Try it:\*\*/.test(b) && /npm /.test(b))).join('\n').trim();
+  return sec.split(/\n## /)[0].trim().split(/\n(?=- )/).filter((b) => !(/^- \*\*Try it:\*\*/.test(b) && /npm /.test(b)) && !/^- \*\*On the test network:\*\*/.test(b)).join('\n').trim();
 };
 // The standards give their "What" line (their promises are for builders, and the front page carries the gist); the services
 // and the app give their whole In short, since that is where people's questions are: what is kept, how ranking works,
